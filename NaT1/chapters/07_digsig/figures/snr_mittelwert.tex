@@ -1,0 +1,16 @@
+% Mittelwert vs. Leistung: sin hat Mittelwert 0, sin^2 hat Mittelwert 1/2 (gestrichelt, orange). Farbe orange = Mittelwert.
+\begin{tikzpicture}[x=0.36cm,y=0.62cm,lab/.style={font=\scriptsize}]
+\definecolor{org}{HTML}{E8813A}
+\draw[-latex] (0,0) -- (6.9,0) node[lab,right] {$t$};
+\draw[primary,thick,domain=0:6.28,samples=60,smooth] plot (\x,{sin(\x r)});
+\draw[org,dashed,very thick] (0,0) -- (6.4,0);
+\node[lab,above right] at (0,0.9) {$m(t)$};
+\node[lab,text=org,below] at (3.1,-1) {Mittelwert $0$};
+\begin{scope}[yshift=-2.9cm]
+\draw[-latex] (0,0) -- (6.9,0) node[lab,right] {$t$};
+\draw[primary,thick,domain=0:6.28,samples=60,smooth] plot (\x,{sin(\x r)*sin(\x r)});
+\draw[org,dashed,very thick] (0,0.5) -- (6.4,0.5);
+\node[lab,above right] at (0,0.9) {$m^2(t)$};
+\node[lab,text=org,below] at (3.1,-0.05) {Mittelwert $m_p^2/2$};
+\end{scope}
+\end{tikzpicture}

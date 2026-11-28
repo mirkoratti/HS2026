@@ -82,7 +82,7 @@ Fourier-Transformierte der Impulsantwort $h(t)$; beschreibt, wie das LTI-System 
 \begin{tabular}{ll}
 	$|H(\omega)|$: Amplitudengang & $\varphi(\omega) = \arg \left(H(\omega)\right)$: Phasengang.\\[1em]
 	$|H(\omega)| \, [\text{dB}] = 20 \cdot \log{|H(\omega)|}$ & 
-	$|Y(\omega)| \, [\text{dB}_R] = |H(\omega)| \, [\text{dB}_R] + |H(\omega)| \, [\text{dB}]$
+	$|Y(\omega)| \, [\text{dB}_R] = |X(\omega)| \, [\text{dB}_R] + |H(\omega)| \, [\text{dB}]$
 \end{tabular}
 
 
@@ -166,6 +166,6 @@ Der Quadraturfilter ist ein Allpassfilter, dieser lässt die Amplitude unveränd
 	\efbox[linecolor=red]{$h(t) = \frac{1}{\pi \cdot t}$}
 \end{minipage}\medbreak
 
-\[{x}(t) = x(t) * \frac{1}{\pi t} = \frac{1}{\pi} \int_{-\infty}^{+\infty} \frac{x(\tau)}{t-\tau}\, d\tau 
+\[\hat{x}(t) = x(t) * \frac{1}{\pi t} = \frac{1}{\pi} \int_{-\infty}^{+\infty} \frac{x(\tau)}{t-\tau}\, d\tau 
 \qquad 
-{X}(\omega) = X(\omega) \cdot H(\omega) = -j \cdot \operatorname{sgn}(\omega) \cdot X(\omega)\]
+\hat{X}(\omega) = X(\omega) \cdot H(\omega) = -j \cdot \operatorname{sgn}(\omega) \cdot X(\omega)\]

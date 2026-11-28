@@ -44,10 +44,10 @@ Wenn erstes Nyquist-Kriterium erfüllt ist, kann Intersymbol-Interferenz elimini
 	&
 	\begin{minipage}{\linewidth}
 		\textbf{Im Frequenzbereich}\\
-		\boxedeq{\begin{split} \frac{1}{T} \sum_{n=-\infty}^{\infty} S_p(\omega - n\cdot \frac{2\pi}{T}) \cdot \delta(t-n\cdot T) = s_{p0} \end{split}}\\
+		\boxedeq{\begin{split} \frac{1}{T} \sum_{n=-\infty}^{\infty} S_p(\omega - n\cdot \frac{2\pi}{T}) = s_{p0} \end{split}}\\
 		\includegraphics{chapters/08_digsigtransmit/figures/1nyquistfrequencydomain.pdf}\\
 		Das Spektrum muss summiert konstant sein!\\
-		Minimale Bandbreite: $B_{min} = \frac{1}{T} = \frac{f_s}{2}$
+		Minimale Bandbreite: $B_{min} = \frac{1}{2T} = \frac{f_s}{2}$
 	\end{minipage}
 \end{tabularx}
 \subsubsection{Zweites Nyquist-Kriterium S. 122}
@@ -60,7 +60,7 @@ Von der Gruppe der Raised-Cosine Pulsen erfüllen nur diejenigen mit Roll-off Fa
 \begin{tabularx}{\linewidth}{m{.5\linewidth} m{.5\linewidth}}
 	\boxedeq{\begin{split} s_{rc} = \frac{\sin\frac{\pi}{T}t}{\frac{\pi}{T}t} \cdot \frac{\cos\alpha \frac{\pi}{T}t}{1-(2\alpha \frac{\pi}{T}t /\pi)^2} \end{split}}
 	&
-	Roll-off Faktor $\alpha$ : $0 \geq \alpha \geq 1$
+	Roll-off Faktor $\alpha$ : $0 \leq \alpha \leq 1$
 \end{tabularx}
 
 \begin{tabularx}{\linewidth}{m{.65\linewidth} m{.35\linewidth}}

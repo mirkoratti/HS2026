@@ -48,17 +48,28 @@ $m(t)$ wird mit einer Folge von Rechteckpulsen (Breite $\tau$, Periode $T_s$) mu
 {\small \textrightarrow\ kleineres $\tau$: kleineres $c_0$, flachere Hüllkurve; $\tau \to 0$ ist die ideale Abtastung}
 
 \subsubsection{Sample {\&} Hold (ZOH), Flat-Top Sampling S. 90}
-ZOH $\rightarrow$ Zero Order Hold. $H_{ZOH}(\omega) = \tau \cdot \frac{sin(\frac{\tau \omega}{2})}{\frac{\tau \omega}{2 }} \;\;\; , \;\;\; \tau \leq T_s$\\
-\includegraphics{chapters/07_digsig/figures/flattopsampling.pdf}
+Il campione viene \textbf{letto e tenuto fisso} per $\tau \le T_s$ (ZOH = Zero Order Hold, come in un D/A reale): al posto dell'impulso ogni campione diventa un \textbf{rettangolo} (Flat-Top).\\[.3em]
+\efbox[linecolor=red]{$m_{SH}(t) = m_s(t) \ast \mathrm{rect}_{\tau/2}(t)$}
+\quad $\Rightarrow$ \quad
+\efbox[linecolor=red]{$M_{SH}(\omega) = M_s(\omega) \cdot H_{ZOH}(\omega)$}
+\quad $H_{ZOH}(\omega) = \tau \cdot \dfrac{\sin(\omega\tau/2)}{\omega\tau/2}$, \qquad $\tau \le T_s$
+\\[.4em]
+\textrightarrow\ Faltung im Zeitbereich $\Leftrightarrow$ Produkt im Frequenzbereich: die $\mathrm{sinc}$ multipliziert das \textbf{ganze} Spektrum $\Rightarrow$ Verzerrung\\
+\input{chapters/07_digsig/figures/flatTopSampling.tex}
+\definecolor{ardesia}{HTML}{4A4D52}\definecolor{papier}{HTML}{F6F5F1}
+\efbox[linecolor=ardesia,backgroundcolor=papier]{\begin{minipage}{.96\linewidth}
+\textbf{Natural vs. Flat-Top}\\[.1em]
+{\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{l X}
+	Natural & Multiplikation mit $p(t)$: Kopie $n$ mal Konstante $c_n$ $\Rightarrow$ Form bleibt, \textbf{keine} Verzerrung \\
+	Flat-Top & Faltung mit Rechteck: Kopien mal $H_{ZOH}(\omega)$ $\Rightarrow$ Band verzerrt \\
+\end{tabularx}}
+\end{minipage}}\\[.3em]
+{\small \textrightarrow\ Korrektur: Entzerrer $1/H_{ZOH}(\omega)$ im Basisband, oder $\tau \to 0$ (ideale Abtastung)}\\
+{\small \textrightarrow\ $\tau = T_s$: Nullstellen bei $n\,\omega_s$, $|H(\omega_s/2)|/|H(0)| = 0{,}64$ ($-3{,}9$ dB)}
 
 \paragraph{Rekonstruktion im Vergleich}
-{\renewcommand{\arraystretch}{1.7}
-\begin{tabularx}{\linewidth}{l l l X}
-	\textbf{Methode} & \textbf{Impuls ersetzt $\delta(t - kT_s)$} & \textbf{Filter} & \textbf{$|H(f_s/2)|/|H(0)|$} \\ \hline
-	sinc (ideal) & $\dfrac{\sin\left(\pi \frac{t-kT_s}{T_s}\right)}{\pi \frac{t-kT_s}{T_s}}$ & Rechteck bis $f_s/2$ & $1$ \\
-	linear & $x_{tri}\left(\dfrac{t-kT_s}{2T_s}\right)$ & $T_s \cdot \left(\dfrac{\sin(\omega T_s/2)}{\omega T_s/2}\right)^2$ & $0.41$ ($-7.8$ dB) \\
-	ZOH & $x_{rect}\left(\dfrac{t-kT_s}{\tau_p}\right)$ & $\tau_p \cdot \dfrac{\sin(\omega \tau_p/2)}{\omega \tau_p/2}$ & $0.64$ ($-3.9$ dB), bei $\tau_p = T_s$ \\
-\end{tabularx}}\\
+\input{chapters/07_digsig/figures/rekonstruktionVergleich.tex}
 {\small \textrightarrow\ ZOH: Kopien bei $\pm n f_s$ nur gedämpft $\Rightarrow$ analoges Rekonstruktionsfilter nötig}\\
 {\small \textrightarrow\ kürzere $\tau_p$: weniger Dämpfung im Basisband, Filter bleibt gleich anspruchsvoll}
 
@@ -92,7 +103,8 @@ Antialiasing-TP \textbf{vor} dem A/D-Wandler (auch gegen Störsignale).\\
 \paragraph{Abtasttheorem für Bandpasssignale S. 85 (Subsampling)}
 Nach dem Sampling wiederholt sich das Spektrum bei jedem $k \cdot f_s$; Band $[f_l, f_u]$ \textbf{und} Spiegelband $[-f_u, -f_l]$ wandern mit. Die Kopien müssen in die Lücken passen, ein Basisband ist nicht nötig. \textbf{Nur möglich}, wenn das Band \textbf{nicht im Basisband} liegt ($f_l > 0$, es berührt nicht $f = 0$); sonst bleibt $f_s > 2 f_u$.\\[.2em]
 \input{chapters/07_digsig/figures/subsampling.tex}
-{\small \textbf{Warum?} Kopie $n-1$ des Spiegelbands endet vor $f_l$ $\Rightarrow$ $f_s \le \frac{2 f_l}{n-1}$; Kopie $n$ beginnt nach $f_u$ $\Rightarrow$ $f_s \ge \frac{2 f_u}{n}$}\\[.4em]
+{\small \textbf{Warum?} Kopie $n-1$ des Spiegelbands endet vor $f_l$ $\Rightarrow$ $f_s \le \frac{2 f_l}{n-1}$; Kopie $n$ beginnt nach $f_u$ $\Rightarrow$ $f_s \ge \frac{2 f_u}{n}$}\\
+{\small \textbf{In parole semplici:} l'asse delle frequenze è diviso in ``stanze'' larghe $f_s/2$ (Nyquist-Zonen); $n$ è il \textbf{numero della stanza} in cui sta tutta la banda $[f_l, f_u]$ ($n=1$: banda base, $n=2$: la seconda, \dots). Se la banda attraversa il confine tra due stanze c'è Aliasing.}\\[.4em]
 \definecolor{ardesia}{HTML}{4A4D52}\definecolor{papier}{HTML}{F6F5F1}
 \efbox[linecolor=ardesia,backgroundcolor=papier]{\begin{minipage}{.96\linewidth}
 \textbf{Rezept}\\[.1em]
@@ -122,35 +134,70 @@ Berechnung der Zwischenwerte: \efbox[linecolor=red]{$m(t)=\sum_{n=-\infty}^{\inf
 \subsection{Quantisierung S. 93}
 Nach dem Sampling liegen die zeitdiskreten Abtastwerte noch immer \textbf{amplitudenkontinuierlich} vor!
 \subsubsection{Gleichförmige Quantisierung S.93}
-
-\begin{tabularx}{\linewidth}{p{.25\linewidth} p{.2\linewidth} p{.25\linewidth} p{.2\linewidth}}
-	Skalierung von $m(t)$:    & $|m_n(t)| \le 1$ & Wortlänge der Samples: & n Bits \\
-	Quantisierungsintervalle: & $L = 2^n$     & Intervallbreite:       & $\Delta = 2/L = 2^{-(n-1)}$
-\end{tabularx}\\
+\noindent
+\begin{minipage}[c]{.40\linewidth}
+	\centering
+	\input{chapters/07_digsig/figures/quantisierung.tex}\\
+	{\small Beispiel $n_b = 3$: $n_\Delta = 8$ Intervalle}
+\end{minipage}\hfill
+\begin{minipage}[c]{.58\linewidth}
+	{\renewcommand{\arraystretch}{1.5}
+	\begin{tabularx}{\linewidth}{l X}
+		1. Skalierung & $|m(t)| \le m_p$ \quad (Normierung: $m_p = 1$) \\
+		2. Gesamtbereich & $2 m_p$ \quad (von $-m_p$ bis $+m_p$) \\
+		3. Intervalle & $n_\Delta = L = 2^{n_b}$ \quad ($n_b$ = Bits pro Sample) \\
+		4. Breite & $\textcolor{accent2}{\Delta} = \dfrac{2 m_p}{n_\Delta}$ \quad $\overset{m_p=1}{=}\ 2^{-(n_b-1)}$ \\
+		5. Max.\ Fehler & $\textcolor{accent2}{\pm\Delta/2}$ \quad (Rundung auf Intervallmitte) \\
+		6. Bitrate & $d_{bps} = n_b \cdot f_s$ \\
+	\end{tabularx}}
+\end{minipage}\\[.5em]
+\definecolor{ardesia}{HTML}{4A4D52}\definecolor{papier}{HTML}{F6F5F1}
+\efbox[linecolor=ardesia,backgroundcolor=papier]{\begin{minipage}{.96\linewidth}
+\textbf{Rezept: Wortbreite $n_b$ bei geforderter Genauigkeit}\\[.1em]
+{\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{l X}
+	1. & Fehler $\le x\,\%$ von $2 m_p$: \quad $\Delta/2 \le x \cdot 2 m_p \;\Rightarrow\; n_\Delta \ge \dfrac{1}{2x}$ \\
+	2. & $n_b = \lceil \log_2 n_\Delta \rceil$ \quad (\textbf{immer aufrunden}: $2^7 = 128 < 200 \le 2^8 = 256$) \\
+\end{tabularx}}
+\end{minipage}}\\[.3em]
+{\small \textrightarrow\ Gegeben sind nur Intervalle $n_\Delta$ und $f_s$: Bitdauer $T_b = \dfrac{T_s}{n_b} = \dfrac{1}{n_b f_s}$ (ohne Overhead)}\\
 
 \paragraph{Quantisierungsrauschen}
 \begin{tabularx}{\linewidth}{p{.3\textwidth} p{.65\textwidth}}
 	Fehlersignal $q_e(nT)$:	& Abweichung vom effektiven Wert zum quantisierten Wert. Char. von weissem Rauschen $->$ gleichverteilt im Intervall $-\Delta/2 ... \Delta/2$\\
 	Maximaler Fehler:		&  $-\Delta/2 < q_e(nT_s) < \Delta/2$ \hspace{2cm} \efbox[linecolor=red]{$P_{qe}=N=\frac{1}{\Delta} \int_{-\Delta/2}^{\Delta/2} q_e^2dq_e = \frac{\Delta^2}{12}$}
 \end{tabularx}\\
-{\small \textrightarrow\ $m_d = m_s + q_e$; $q_e$ wirkt als weisses Rauschen nur bei $n \ge 8$ bit und stochastischem Signal}\\
+{\small \textrightarrow\ $m_d = m_s + q_e$; $q_e$ wirkt als weisses Rauschen nur bei $n_b \ge 8$ bit und stochastischem Signal}\\
 
 \paragraph{SNR Signal-Rausch Verhältnis S. 93}
-\begin{tabularx}{\linewidth}{p{.45\linewidth} p{.5\linewidth}}
-	\begin{minipage}{\linewidth}
-			\begin{list}{$\bullet$}{\setlength{\itemsep}{0cm} \setlength{\parsep}{0cm}
-				\setlength{\topsep}{0cm}} 
-			\item Signal wird maximal ausgesteuert mit\\ $|m(t)|_max = 1$
-			\item $|m(t)|$ ist über Intervall $[-1...1]$ gleichverteilt
-		\end{list}
-	\end{minipage}
-&
-\begin{minipage}{\linewidth}
-	\boxedeq{\begin{split} SNR_q=\frac{S}{N_q}=\frac{m^2_{RMS}}{\frac{\Delta^2}{12}} = \frac{P_m}{P_{qe}}= \frac{(\frac{1}{C})^2}{\frac{(\frac{1}{2^{n-1}})^2}{12}} = \frac{3}{C^2} \cdot 2^{2n} \\
-	SNR_{q,dB} = n \cdot \qty{6.02}{\dB} + 10 \cdot log_{10} (\frac{3}{C^2}) \qty{ }{\dB} \end{split}}
-\end{minipage}
-\end{tabularx}\\
-{\small \textrightarrow\ Sinus: $C = \sqrt{2} \Rightarrow +1.76$ dB \quad · \quad gleichverteilt: $C = \sqrt{3} \Rightarrow 0$ dB, also $SNR_q \approx n \cdot 6$ dB}
+\noindent
+\begin{minipage}[c]{.40\linewidth}
+	\centering
+	\input{chapters/07_digsig/figures/snr_quadrate.tex}
+\end{minipage}\hfill
+\begin{minipage}[c]{.58\linewidth}
+	{\renewcommand{\arraystretch}{1.7}
+	\begin{tabularx}{\linewidth}{l X}
+		$S$ & $= \overline{m^2(t)}$, Mittelwert des \emph{Quadrats}; Sinus voll ausgesteuert ($m_p = n_\Delta \Delta/2$): $S = m_p^2/2 = n_\Delta^2 \Delta^2/8$ \\
+		$N_q$ & $= \Delta^2/12$ \quad ($\textcolor{accent2}{\Delta}$ kürzt sich: zählt nur die Anzahl Stufen) \\
+		$SNR_q$ & $= S/N_q$, Leistungsverhältnis, grösser = besser \\
+		& \efbox[linecolor=red]{$SNR_q = \dfrac{3}{2}\, n_\Delta^2 = \dfrac{3}{2}\cdot 2^{2n_b}$} \quad \textbf{nur Sinus, voll ausgesteuert} \\
+	\end{tabularx}}
+\end{minipage}\\[.3em]
+\efbox[linecolor=accent2]{\begin{minipage}{.97\linewidth}
+\textbf{$SNR_q$ in Leistung und in dB} \quad ($C = m_p/m_{RMS}$, $SNR_{q,dB} = 10\log_{10} SNR_q$)\\[.1em]
+{\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}l l l l@{}}
+	\textbf{Allgemein} & beliebiges $C$ & $SNR_q = \frac{3}{C^2}\cdot 2^{2n_b}$ & $SNR_{q,dB} = n_b \cdot \qty{6.02}{\dB} + 10\log_{10}\frac{3}{C^2}$ \\
+	Sinus & $C=\sqrt{2}$ & $\frac{3}{2}\cdot 2^{2n_b}$ & $\qty{1.76}{\dB} + n_b \cdot \qty{6.02}{\dB}$ \\
+	gleichverteilt & $C=\sqrt{3}$ & $2^{2n_b}$ & $n_b \cdot \qty{6.02}{\dB}$ \\
+\end{tabular}}\\[.1em]
+{\small \textrightarrow\ Jedes Bit mehr: doppelt so viele Stufen, $N_q$ viermal kleiner $\Rightarrow +\qty{6}{\dB}$ (Herleitung: $10\log_{10} 2^{2n_b} = n_b \cdot 20\log_{10}2 \approx n_b \cdot \qty{6.02}{\dB}$)}
+\end{minipage}}\\[.3em]
+\definecolor{ardesia}{HTML}{4A4D52}\definecolor{papier}{HTML}{F6F5F1}
+\efbox[linecolor=ardesia,backgroundcolor=papier]{\begin{minipage}{.96\linewidth}
+\textbf{Rezept: $n_b$ bei geforderter $SNR_q$ (Sinus)} \quad $n_b \ge \dfrac{SNR_{q,dB} - \qty{1.76}{\dB}}{\qty{6.02}{\dB}}$, \quad \textbf{immer aufrunden}, dann $n_\Delta = 2^{n_b}$
+\end{minipage}}
 
 \subsubsection{Ungleichförmige Quantisierung S. 94}
 	\begin{list}{$\bullet$}{\setlength{\itemsep}{0cm} \setlength{\parsep}{0cm}
@@ -180,7 +227,6 @@ $f_s = 8$ kHz $\cdot$ 8 bit = 1 Vorzeichen + 7 Amplitude $\cdot$ Band $300\ldots
 	Zweierkomplement: & positiv \texttt{0x0000}\ldots\texttt{0x7FFF}, negativ \texttt{0x8000}\ldots\texttt{0xFFFF} \\
 \end{tabular}}\\
 {\small \textrightarrow\ Zweierkomplement = linear mit invertiertem MSB}
-\vfill
 
 \subsection{Deltamodulator S. 99}
 \includegraphics[width=.95\linewidth]{chapters/07_digsig/figures/deltamodulator.pdf}\\

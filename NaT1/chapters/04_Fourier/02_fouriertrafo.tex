@@ -15,9 +15,20 @@ e \textbf{quanto sono forti}.
         (come lo vedi sull'analizzatore di spettro).
 \end{itemize}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}c l l@{}}
+	\textbf{Grösse} & \textbf{Bedeutung} & \textbf{Einheit} \\
+	\hline
+	$x(t)$, $X(\omega)$ & come $f$, $F$ e $g$, $G$ nella tabella delle proprietà & \\
+	$\laplace$ \; $\Laplace$ & il pallino pieno indica sempre il lato frequenza & \\
+	$\omega$ & Kreisfrequenz: $\omega = 2\pi f$ & rad/s \\
+\end{tabular}}
+\end{center}
+
 Die Fourier Transformation erweitert die spektrale Analyse auf \textbf{deterministische Energiesignale}. Herleitung siehe Skript.
 
-Damit die Fourier Transformierte existiert muss die Funktion $x(t)$ absolut integrierbar ($\int_{-\infty}^{\infty} |x(t)| dt \leq \infty$) sein, sowie deren Fourier Transformierte $X(\omega)$ (sonst kann man sie nicht mehr zurück transformieren). Ist $f(t)$ eine Linearkombination von absolut integrierbaren Funktionen wie $x(t)$ und die resultierenden $F(\omega)$ von Funktionen wie $X(\omega)$ , dann ist $f(t)$ ebenfalls transformierbar (Linearität).
+Damit die Fourier Transformierte existiert muss die Funktion $x(t)$ absolut integrierbar ($\int_{-\infty}^{\infty} |x(t)| dt < \infty$) sein, sowie deren Fourier Transformierte $X(\omega)$ (sonst kann man sie nicht mehr zurück transformieren). Ist $f(t)$ eine Linearkombination von absolut integrierbaren Funktionen wie $x(t)$ und die resultierenden $F(\omega)$ von Funktionen wie $X(\omega)$ , dann ist $f(t)$ ebenfalls transformierbar (Linearität).
 \begin{table}[H]
 	\begin{tabularx}{\textwidth}{X X}
 		\begin{minipage}{\linewidth}
@@ -30,7 +41,7 @@ Damit die Fourier Transformierte existiert muss die Funktion $x(t)$ absolut inte
 		\begin{minipage}{\linewidth}
 			Rücktransformierte
 			\begin{equation*}
-				x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega) \cdot e^{-j\omega t}d\omega
+				x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega) \cdot e^{j\omega t}d\omega
 			\end{equation*}
 	\end{minipage}
 	\end{tabularx}
@@ -52,7 +63,7 @@ Damit die Fourier Transformierte existiert muss die Funktion $x(t)$ absolut inte
 	\hline
 	\multicolumn{2}{|l}{"Ahnlichkeit / (Zeitskalierung)}             &      		$\begin{aligned}f(\alpha t) \; &\laplace \; \frac{1}{|\alpha|}F \left (\frac{\omega}{\alpha} \right)
 		\quad\alpha \in\mathbb{R}\setminus \{0\}\\
-		F(\alpha\omega) \; &\Laplace \; f\left(\frac{t}{\alpha}\right)\end{aligned}$\\ 
+		F(\alpha\omega) \; &\Laplace \; \frac{1}{|\alpha|}f\left(\frac{t}{\alpha}\right)\end{aligned}$\\ 
 	\hline
 	\multicolumn{2}{|l}{Vertauschungssatz (Dualität)}              & 
 	\begin{math}
@@ -76,7 +87,7 @@ Damit die Fourier Transformierte existiert muss die Funktion $x(t)$ absolut inte
 	\hline
 	\multirow{2}{*}{Ableitung} & Zeitbereich & $\frac{\partial^n f(t)}{\partial t^n} \; \laplace \; (j\omega)^n F(\omega) \qquad (n \in \mathbb{N}_0)$ \\ 
 	\cline{2-3} 
-	& Frequenzbereich &  $t^n f(t) \; \laplace \; j^n \frac{\partial F(\omega)}{\partial \omega^n}$\\ 
+	& Frequenzbereich &  $t^n f(t) \; \laplace \; j^n \frac{\partial^n F(\omega)}{\partial \omega^n}$\\ 
 	\hline
 	\hline
 	\multicolumn{2}{|l}{Integration im Zeitbereich} & $\int\limits_{-\infty}^{t}f(\tau)d\tau \; \laplace \;
@@ -86,9 +97,9 @@ Damit die Fourier Transformierte existiert muss die Funktion $x(t)$ absolut inte
 	\multicolumn{2}{|l}{Modulation} & 
 	\begin{math}
 		\begin{aligned}
-			\cos(\alpha t) \cdot f(t)  \; &\laplace \;  \frac{1}{2}\cdot
-			\left[F(\omega-\alpha) + F(\omega+\alpha)\right]\\
-			\sin(\alpha t) \cdot f(t) \; &\laplace \; \frac{1}{2j}\cdot \left[F(\omega-\alpha) - F(\omega+\alpha)\right]
+			\cos(\omega_c t) \cdot f(t)  \; &\laplace \;  \frac{1}{2}\cdot
+			\left[F(\omega-\omega_c) + F(\omega+\omega_c)\right]\\
+			\sin(\omega_c t) \cdot f(t) \; &\laplace \; \frac{1}{2j}\cdot \left[F(\omega-\omega_c) - F(\omega+\omega_c)\right]
 		\end{aligned}
 	\end{math}	\\ 
 	\hline
@@ -111,9 +122,9 @@ Damit die Fourier Transformierte existiert muss die Funktion $x(t)$ absolut inte
 	\hline
 	\hline
 	\multicolumn{2}{|l}{\begin{minipage}{.5\linewidth}unendlich lange Folge von $\delta$-Impulsen (im Zeit und Frequenzbereich)\end{minipage}} 
-	& $\sum\limits_{n=-\infty}^{\infty} \delta(t-n\cdot t_0) \; \laplace \;
-	\sum\limits_{n=-\infty}^{\infty} \frac{2\pi}{t_0}\cdot\delta\left(\omega-n\cdot
-	\frac{2\pi}{t_0}\right)$ \\ 
+	& $\sum\limits_{n=-\infty}^{\infty} \delta(t-n\cdot T) \; \laplace \;
+	\sum\limits_{n=-\infty}^{\infty} \frac{2\pi}{T}\cdot\delta\left(\omega-n\cdot
+	\frac{2\pi}{T}\right)$ \\
 	\hline
 \end{tabular}
 
@@ -172,11 +183,11 @@ Gaussimpuls & $e^{-at^2},\ a>0$ & $\sqrt{\dfrac{\pi}{a}}\;e^{-\omega^2/(4a)}$ \\
 \end{minipage}
 \medbreak
 
-\begin{minipage}{15cm}
+\begin{minipage}{\linewidth}
 	Spektrum Einton Winkelmodulation\vspace{-1em}
 	\boxedeq{%
-	\sum_{n=-\infty}^{\infty} c_n \cdot cos((\omega_c + n\omega_m) \cdot t) \;\; \Laplace \;\;
-	\sum_{n=-\infty}^{\infty}c_n\pi(\delta(\omega - (\omega_c+n\omega_m))+\delta(\omega+(\omega_c+n\omega_m)))
+	\sum_{n=-\infty}^{\infty} A_c J_n(\beta) \cdot \cos((\omega_c + n\omega_m) \cdot t) \;\; \Laplace \;\;
+	\sum_{n=-\infty}^{\infty} A_c J_n(\beta)\,\pi(\delta(\omega - (\omega_c+n\omega_m))+\delta(\omega+(\omega_c+n\omega_m)))
 	}
 \end{minipage}
 \medbreak

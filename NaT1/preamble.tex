@@ -135,6 +135,8 @@
 % Disable paragraph indentation (international style, most
 % lecturers write this way too).
 \setlength{\parindent}{0pt}
+% Don't stretch vertical space to fill pages (avoids big gaps)
+\raggedbottom
 
 % ============================================================
 % CUSTOM MATH OPERATORS
@@ -170,6 +172,7 @@
 % SECTION TITLES (template style: colored titles + rule under \section)
 % ============================================================
 \usepackage{titlesec}
+\usepackage{needspace}  % keep a heading together with the start of its content
 
 \setcounter{secnumdepth}{4}  % number headings down to \paragraph
 \setcounter{tocdepth}{2}     % but only list sections/subsections (x.x) in the TOC
@@ -196,10 +199,10 @@
 %\renewcommand{\section}[1]{\OriginalSection{#1}\vspace{-0.0em}}
 
 \let\OriginalSubSection=\subsection
-\renewcommand{\subsection}[1]{\OriginalSubSection{#1}\vspace*{-0.8em}}
+\renewcommand{\subsection}[1]{\OriginalSubSection{#1}\vspace*{-0.2em}}
 
 \let\OriginalSubSubSection=\subsubsection
-\renewcommand{\subsubsection}[1]{\OriginalSubSubSection{#1}\vspace*{-0.8em}}
+\renewcommand{\subsubsection}[1]{\OriginalSubSubSection{#1}\vspace*{-0.2em}}
 
 % ============================================================
 % TABLE OF CONTENTS

@@ -1,0 +1,58 @@
+% Flat-Top Sampling (ZOH) kompakt: Zeitbereich (links) <-> Frequenzbereich (rechts), Zeilen: m_s, rect, m_SH.
+% tau = T_s : H(w) = tau * sinc(w/w_s) -> Nullstellen bei n*w_s, |H(w_s/2)|/|H(0)| = 0,64. Frequenzachse in Einheiten von omega_s, omega_M = 0,32 omega_s.
+\begin{center}
+\resizebox{.86\linewidth}{!}{\begin{tikzpicture}[lab/.style={font=\small},tk/.style={font=\scriptsize},ax/.style={-latex,thin}]
+\definecolor{org}{HTML}{E8813A}
+\definecolor{kA}{HTML}{8CCFCB}\definecolor{kAd}{HTML}{2E8F8A}
+\definecolor{ard}{HTML}{4A4D52}
+\definecolor{grn}{HTML}{2E7D32}
+\def\pM{0.32}
+\node[lab,anchor=east] at (1.5,0.3) {$m_s(t)$};                         \node[lab,anchor=east] at (9.5,0.3) {$M_s(\omega)$};
+\node[lab,anchor=east] at (1.5,-2.2) {$\ast\ \mathrm{rect}_{\tau/2}(t)$}; \node[lab,anchor=east] at (9.5,-2.2) {$\times\ H_{ZOH}(\omega)$};
+\node[lab,anchor=east] at (1.5,-4.7) {$=\ m_{SH}(t)$};                  \node[lab,anchor=east] at (9.5,-4.7) {$=\ M_{SH}(\omega)$};
+% ---------- Zeitbereich ----------
+\begin{scope}[shift={(1.7,0)},x=0.9cm,y=1cm]
+  \draw[ax] (-0.1,0) -- (5.4,0) node[right,lab] {$t$};
+  \draw[org!70,dashed,domain=0:5,samples=50,smooth] plot (\x,{0.45*cos(360*\pM*\x)});
+  \foreach \c in {0.5,1.5,2.5,3.5,4.5} \draw[-latex,thick,org] (\c,0) -- (\c,{0.45*cos(360*\pM*\c)});
+  \draw[<->] (0.5,0.8) -- (1.5,0.8) node[midway,above,tk] {$T_s$};
+\end{scope}
+\begin{scope}[shift={(1.7,-2.5)},x=0.9cm,y=1cm]
+  \draw[ax] (-0.1,0) -- (5.4,0) node[right,lab] {$t$};
+  \fill[ard!35,draw=ard] (2,0) rectangle (3,0.6);
+  \draw[<->] (2,0.85) -- (3,0.85) node[midway,above,tk] {$\tau\,(=T_s)$};
+\end{scope}
+\begin{scope}[shift={(1.7,-5)},x=0.9cm,y=1cm]
+  \draw[ax] (-0.1,0) -- (5.4,0) node[right,lab] {$t$};
+  \draw[org!70,dashed,domain=0:5,samples=50,smooth] plot (\x,{0.45*cos(360*\pM*\x)});
+  \foreach \c in {0.5,1.5,2.5,3.5,4.5}
+    \filldraw[fill=org!25,draw=org,thick] (\c-0.5,0) rectangle (\c+0.5,{0.45*cos(360*\pM*\c)});
+\end{scope}
+% ---------- Frequenzbereich (Einheit omega_s, Höhe 1 = Spitze von M) ----------
+\begin{scope}[shift={(13.3,0)},x=1.5cm,y=1.3cm]
+  \draw[ax] (-2.55,0) -- (2.55,0) node[right,lab] {$\omega$};
+  \foreach \n in {-2,-1,1,2} \fill[kA,fill opacity=0.8,draw=kAd] (\n-\pM,0) -- (\n,1) -- (\n+\pM,0) -- cycle;
+  \fill[org!50,draw=org,thick] (-\pM,0) -- (0,1) -- (\pM,0) -- cycle;
+  \foreach \n/\t in {-2/-2\omega_s,-1/-\omega_s,1/\omega_s,2/2\omega_s} \node[tk,below] at (\n,0) {$\t$};
+\end{scope}
+\begin{scope}[shift={(13.3,-2.5)},x=1.5cm,y=1.3cm]
+  \draw[ax] (-2.55,0) -- (2.55,0) node[right,lab] {$\omega$};
+  \draw[grn,very thick,domain=-2.45:2.45,samples=120] plot (\x,{abs(sin(deg(pi*(\x+0.00001)))/(pi*(\x+0.00001)))});
+  \fill[grn] (0.5,0.6366) circle (1.4pt); \node[tk,right,text=grn] at (0.52,0.66) {$0{,}64$};
+  \node[tk,above,text=grn] at (0,1) {$|H_{ZOH}|$};
+  \foreach \n/\t in {-2/-2\omega_s,-1/-\omega_s,1/\omega_s,2/2\omega_s} \node[tk,below] at (\n,0) {$\t$};
+\end{scope}
+\begin{scope}[shift={(13.3,-5)},x=1.5cm,y=1.3cm]
+  \draw[ax] (-2.55,0) -- (2.55,0) node[right,lab] {$\omega$};
+  \draw[dashed,grn!70,domain=-2.45:2.45,samples=120] plot (\x,{abs(sin(deg(pi*(\x+0.00001)))/(pi*(\x+0.00001)))});
+  \foreach \n in {-2,-1,1,2}
+    \fill[kA,fill opacity=0.8,draw=kAd] (\n-\pM,0) -- plot[domain=\n-\pM:\n+\pM,samples=33] (\x,{(1-abs(\x-\n)/\pM)*abs(sin(deg(pi*(\x+0.00001)))/(pi*(\x+0.00001)))}) -- (\n+\pM,0) -- cycle;
+  \draw[org!70,dashed] (-\pM,0) -- (0,1) -- (\pM,0);
+  \fill[org!50,draw=org,thick] (-\pM,0) -- plot[domain=-\pM:\pM,samples=33] (\x,{(1-abs(\x)/\pM)*abs(sin(deg(pi*(\x+0.00001)))/(pi*(\x+0.00001)))}) -- (\pM,0) -- cycle;
+  \node[tk,above,text=org!70!black,align=center] at (0,1.0) {Band \\ verzerrt};
+  \foreach \n/\t in {-2/-2\omega_s,-1/-\omega_s,1/\omega_s,2/2\omega_s} \node[tk,below] at (\n,0) {$\t$};
+\end{scope}
+% ---------- Trennlinie ZB / FB ----------
+\draw[dashed,gray] (7.4,1.35) -- (7.4,-5.8);
+\end{tikzpicture}}
+\end{center}

@@ -136,7 +136,9 @@ Die Nachricht steckt im \emph{Argument} des Cosinus, nicht davor; entwickelt man
 \end{table}
 
 \paragraph{Spektrum S. 70}
-\includegraphics[width=.8\linewidth]{chapters/06_amplitudenmodulation/figures/spektrumNB_PM.pdf}\\
+\includegraphics[trim=0 70bp 0 0,clip,width=.8\linewidth]{chapters/06_amplitudenmodulation/figures/spektrumNB_PM.pdf}\\[4pt]
+\efbox[linecolor=red]{$\textcolor{blue}{X_{NBPM}(\omega)} = A_c\pi \cdot [\delta(\omega-\omega_c) + \delta(\omega+\omega_c)] + j\,\dfrac{A_c k_P}{2} \cdot [M(\omega-\omega_c) - M(\omega+\omega_c)]$}\\[4pt]
+\efbox[linecolor=red]{$\textcolor{green!70!black}{X_{NBFM}(\omega)} = A_c\pi \cdot [\delta(\omega-\omega_c) + \delta(\omega+\omega_c)] + \dfrac{A_c k_F}{2} \cdot \left[\dfrac{M(\omega-\omega_c)}{\omega-\omega_c} - \dfrac{M(\omega+\omega_c)}{\omega+\omega_c}\right]$}\\[4pt]
 \textbf{Vergleich AM und NB-PM:} Qualitativ gilt für die Amplitudenspektren $|X_{AM}(\omega)| = |X_{NBPM}(\omega)|$ (Träger und 2 Seitenbänder). Bei AM sind die Seitenbänder in Phase zum Träger, bei NB-PM orthogonal dazu.
 
 \subsubsection{Grosshub Winkelmodulation S. 71}
@@ -287,6 +289,7 @@ Idee: ein Kleinhubmodulator ist einfach, aber der Hub ist zu klein. Man \textbf{
 \paragraph{Mit IQ-Modulator (Folie 27)}
 Der IQ-Modulator mischt einen Cosinus- und einen Sinusträger mit beliebigen Signalen $i(t)$ und $q(t)$, also jede Ortskurve in der äquivalenten Basisbandebene. Für Winkelmodulation: \efbox[linecolor=red]{Ortskurve = Kreis um den Ursprung} ($i=\cos\varphi$, $q=\sin\varphi$). $i(t)$ und $q(t)$ müssen sehr genau sein, sonst schwankt die Amplitude des Trägers.
 
+\Needspace{20\baselineskip}
 \subsubsection{Demodulation}
 \paragraph{Phase Locked Loop (PLL)}
 \begin{minipage}[t]{.44\linewidth}

@@ -1,0 +1,39 @@
+% Rekonstruktion im Vergleich: pro Methode Impuls (ZB) und Filter |H| (FB) als Mini-Schema. Frequenzachse in Einheiten von omega_s, tau_p = T_s.
+\definecolor{org}{HTML}{E8813A}\definecolor{grn}{HTML}{2E7D32}
+% ZB-Rahmen: Zeitachse in Einheiten von T_s, Samples bei -1, 0, 1
+\newcommand{\zbRahmen}{\draw[-latex,thin] (-1.6,0) -- (1.75,0) node[right,font=\tiny] {$t$};
+  \foreach \x in {-1,0,1} \fill (\x,0) circle (0.9pt);
+  \node[below,font=\tiny] at (-1,0) {$-T_s$}; \node[below,font=\tiny] at (1,0) {$T_s$};}
+% FB-Rahmen: Band +-omega_s/2 grün hinterlegt
+\newcommand{\fbRahmen}{\fill[grn!18] (-0.5,0) rectangle (0.5,1.2);
+  \draw[-latex,thin] (-1.6,0) -- (1.75,0) node[right,font=\tiny] {$\omega$};
+  \node[below,font=\tiny] at (-0.5,0) {$-\tfrac{\omega_s}{2}$}; \node[below,font=\tiny] at (0.5,0) {$\tfrac{\omega_s}{2}$};}
+{\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{p{1.9cm} c c p{2.7cm} X}
+	\textbf{Methode} & \textbf{Impuls statt $\delta(t - kT_s)$ (ZB)} & \textbf{Filter $|H(\omega)|$ (FB)} & \textbf{$\dfrac{|H(f_s/2)|}{|H(0)|}$} & \textbf{Ergebnis} \\ \hline
+	sinc (ideal) &
+	\begin{tikzpicture}[baseline=(current bounding box.center),x=0.75cm,y=0.75cm]
+		\zbRahmen \draw[org,thick,domain=-1.5:1.5,samples=60] plot (\x,{sin(deg(pi*(\x+0.00001)))/(pi*(\x+0.00001))});
+	\end{tikzpicture} &
+	\begin{tikzpicture}[baseline=(current bounding box.center),x=0.75cm,y=0.75cm]
+		\fbRahmen \draw[grn,thick] (-1.5,0) -- (-0.5,0) -- (-0.5,1) -- (0.5,1) -- (0.5,0) -- (1.5,0); \fill[grn] (0.5,1) circle (1.3pt);
+	\end{tikzpicture} &
+	$1$ & exakt, glatt \\ \hline
+	linear &
+	\begin{tikzpicture}[baseline=(current bounding box.center),x=0.75cm,y=0.75cm]
+		\zbRahmen \fill[org!25] (-1,0) -- (0,1) -- (1,0) -- cycle; \draw[org,thick] (-1,0) -- (0,1) -- (1,0);
+	\end{tikzpicture} &
+	\begin{tikzpicture}[baseline=(current bounding box.center),x=0.75cm,y=0.75cm]
+		\fbRahmen \draw[grn,thick,domain=-1.5:1.5,samples=80] plot (\x,{(sin(deg(pi*(\x+0.00001)))/(pi*(\x+0.00001)))^2}); \fill[grn] (0.5,0.405) circle (1.3pt);
+	\end{tikzpicture} &
+	$0{,}41$ ($-7{,}8$ dB) & Linienzug \\ \hline
+	ZOH &
+	\begin{tikzpicture}[baseline=(current bounding box.center),x=0.75cm,y=0.75cm]
+		\zbRahmen \fill[org!25] (-0.5,0) rectangle (0.5,1); \draw[org,thick] (-0.5,0) -- (-0.5,1) -- (0.5,1) -- (0.5,0);
+	\end{tikzpicture} &
+	\begin{tikzpicture}[baseline=(current bounding box.center),x=0.75cm,y=0.75cm]
+		\fbRahmen \draw[grn,thick,domain=-1.5:1.5,samples=80] plot (\x,{abs(sin(deg(pi*(\x+0.00001)))/(pi*(\x+0.00001)))}); \fill[grn] (0.5,0.637) circle (1.3pt);
+	\end{tikzpicture} &
+	$0{,}64$ ($-3{,}9$ dB) & Treppe \\
+\end{tabularx}}\\[.2em]
+{\small $H_{lin} = T_s \cdot \mathrm{si}^2\!\left(\frac{\omega T_s}{2}\right)$, \quad $H_{ZOH} = \tau_p \cdot \mathrm{si}\!\left(\frac{\omega \tau_p}{2}\right)$, \quad $\mathrm{si}(x) = \frac{\sin x}{x}$ \quad (grün: Band $\pm\omega_s/2$; ZOH mit $\tau_p = T_s$)}\\

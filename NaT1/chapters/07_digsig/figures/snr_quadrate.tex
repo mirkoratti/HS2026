@@ -1,0 +1,25 @@
+% SNR_q als Flaeche: links Amplitude (Signal, Stufen, Fehler gleiche Skala), rechts Leistung = Quadrat. Beispiel n_b = 3.
+\begin{tikzpicture}[lab/.style={font=\scriptsize}]
+\definecolor{org}{HTML}{E8813A}
+\definecolor{rot}{HTML}{C0392B}
+\begin{scope}[xscale=0.55]
+\draw[gray!50,very thin] (0,0.8) -- (6.4,0.8); \draw[gray!50,very thin] (0,-0.8) -- (6.4,-0.8);
+\draw[-latex] (0,0) -- (6.8,0) node[lab,right] {$t$};
+\draw[primary,thick,domain=0:6.28,samples=70,smooth] plot (\x,{0.8*sin(\x r)});
+\draw[org,thick] plot[const plot,samples=17,domain=0:6.28] (\x,{0.2*floor(0.8*sin(\x r)/0.2)+0.1});
+\begin{scope}[yshift=-2.0cm]
+\draw[-latex] (0,0) -- (6.8,0) node[lab,right] {$t$};
+\draw[rot,thick,domain=0:6.28,samples=400] plot (\x,{0.8*sin(\x r)-(0.2*floor(0.8*sin(\x r)/0.2)+0.1)});
+\end{scope}
+\end{scope}
+\node[lab,primary,above right] at (0,0.8) {$m(t)$};
+\node[lab,rot,above right] at (0,-1.55) {$q_e(t)$};
+\node[lab,align=center] at (1.9,-2.75) {Amplitude, gleiche Skala};
+% rechts: Leistung = Quadrat
+\fill[primary!18,draw=primary,thick] (4.4,-0.8) rectangle ++(1.6,1.6);
+\node[primary] at (5.2,0) {$S$};
+\fill[rot!60,draw=rot] (4.4,-1.75) rectangle ++(0.163,0.163);
+\node[lab,rot,right] at (4.65,-1.67) {$N_q$};
+\node[lab,align=center] at (5.2,-2.75) {Leistung = Fläche};
+\node[lab,align=center,below] at (5.2,-2.85) {$S/N_q$ = Anzahl $N_q$-Quadrate in $S$};
+\end{tikzpicture}
