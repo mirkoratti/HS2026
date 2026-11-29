@@ -1,195 +1,81 @@
-\subsection{Fourier Transformation S. 27}
-
-La trasformata di Fourier mostra \textbf{quali frequenze} ci sono in un segnale
-e \textbf{quanto sono forti}.
-
-\[
-\underbrace{x(t)}_{\text{segnale nel tempo}}
-\quad \circ\!\!-\!\!\bullet \quad
-\underbrace{X(\omega)}_{\text{segnale in frequenza}}
-\]
-
-\begin{itemize}
-  \item $x(t)$: com'è fatto il segnale \textbf{nel tempo} (come lo vedi sull'oscilloscopio).
-  \item $X(\omega)$: lo \textbf{spettro}, cioè quanto c'è di ogni frequenza $\omega$ nel segnale
-        (come lo vedi sull'analizzatore di spettro).
-\end{itemize}
-
-\begin{center}
-{\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}c l l@{}}
-	\textbf{Grösse} & \textbf{Bedeutung} & \textbf{Einheit} \\
-	\hline
+\subsection{Fouriertransformation S. 27}
+\textbf{Idee:} la trasformata di Fourier mostra \textbf{quali frequenze} ci sono in un segnale e \textbf{quanto sono forti}: \; $x(t) \laplace X(\omega)$
+\folge{$x(t)$: com'è fatto il segnale \textbf{nel tempo} (come lo vedi sull'oscilloscopio)}
+\folge{$X(\omega)$: lo \textbf{spettro}, cioè quanto c'è di ogni frequenza $\omega$ nel segnale (come lo vedi sull'analizzatore di spettro)}
+{\centering \textbf{Hin:} \fml{X(\omega) = \int_{-\infty}^{\infty} x(t)\, e^{-j\omega t}\diff t} \qquad \textbf{Rück:} \fml{x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega)\, e^{j\omega t}\diff\omega}\par}
+\smallskip
+\textbf{Gültigkeit:} erweitert die Spektralanalyse auf \textbf{deterministische Energiesignale} (Herleitung: Skript).
+\folge{Existenz: $x(t)$ \textbf{absolut integrierbar}, $\int_{-\infty}^{\infty} |x(t)|\diff t < \infty$, ebenso $X(\omega)$ (sonst keine Rücktransformation)}
+\folge{Linearkombination solcher Funktionen ist ebenfalls transformierbar (Linearität)}
+\begin{legende}
 	$x(t)$, $X(\omega)$ & come $f$, $F$ e $g$, $G$ nella tabella delle proprietà & \\
 	$\laplace$ \; $\Laplace$ & il pallino pieno indica sempre il lato frequenza & \\
-	$\omega$ & Kreisfrequenz: $\omega = 2\pi f$ & rad/s \\
+	$\omega$ & Kreisfrequenz $\omega = 2\pi f$ & rad/s \\
+\end{legende}
+\textbf{Euler:} \quad $e^{\pm j\omega t} = \cos(\omega t) \pm j\sin(\omega t)$ \qquad $\cos(\omega t) = \dfrac{e^{j\omega t} + e^{-j\omega t}}{2}$ \qquad $\sin(\omega t) = \dfrac{e^{j\omega t} - e^{-j\omega t}}{2j}$
+
+\subsubsection{Wichtige Fourier-Korrespondenzen S. 28}
+{\small\setcellgapes{2pt}\makegapedcells\renewcommand{\arraystretch}{1.1}
+\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{.27\linewidth}|>{\centering\arraybackslash}p{.27\linewidth}|>{\centering\arraybackslash}p{.38\linewidth}|}
+	\hline
+	\textbf{Funktion} & $\boldsymbol{x(t)}$ & $\boldsymbol{X(\omega)}$ \\ \hline
+	Dirac-Impuls & $\delta(t)$ & $1$ \\
+	Verschobener Dirac & $\delta(t-t_0)$ & $e^{-j\omega t_0}$ \\
+	Konstante & $1$ & $2\pi\,\delta(\omega)$ \\
+	Komplexe Exponentialfunktion & $e^{j\omega_0 t}$ & $2\pi\,\delta(\omega-\omega_0)$ \\
+	Cosinus & $\cos(\omega_0 t)$ & $\pi\left[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)\right]$ \\
+	Sinus & $\sin(\omega_0 t)$ & $-j\pi\left[\delta(\omega-\omega_0)-\delta(\omega+\omega_0)\right]$ \\ \hline
+	Sprungfunktion & $u(t)$ & $\pi\,\delta(\omega)+\dfrac{1}{j\omega}$ \\
+	Signumfunktion & $\operatorname{sgn}(t)$ & $\dfrac{2}{j\omega}$ \\ \hline
 \end{tabular}}
-\end{center}
 
-Die Fourier Transformation erweitert die spektrale Analyse auf \textbf{deterministische Energiesignale}. Herleitung siehe Skript.
+{\small\setcellgapes{2pt}\makegapedcells\renewcommand{\arraystretch}{1.1}
+\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{.27\linewidth}|>{\centering\arraybackslash}p{.27\linewidth}|>{\centering\arraybackslash}p{.38\linewidth}|}
+	\hline
+	\textbf{Funktion} (Fortsetzung) & $\boldsymbol{x(t)}$ & $\boldsymbol{X(\omega)}$ \\ \hline
+	Rechteckimpuls (Breite $2a$) & $p_a(t)$ & $\dfrac{2\sin(a\omega)}{\omega}$ \\
+	Rechteckimpuls (Breite $\tau$, Höhe $A$) & $A\cdot\mathrm{rect}\left(\dfrac{t}{\tau}\right)$ & $A\tau\cdot\dfrac{\sin(\omega\tau/2)}{\omega\tau/2}$ \\
+	Dreieckimpuls (Basis $2a$) & $\Lambda_a(t)$ & $\dfrac{4\sin^2(a\omega/2)}{a\,\omega^2} = a\left[\dfrac{\sin(a\omega/2)}{a\omega/2}\right]^2$ \\
+	Sincfunktion & $\operatorname{sinc}_a(t)=\dfrac{\sin(at)}{t}$ & $\pi\,p_a(\omega)$ \\
+	Sinc$^2$-Funktion & $\dfrac{\sin^2(at/2)}{t^2}$ & $\dfrac{\pi a}{2}\,\Lambda_a(\omega)$ \\ \hline
+	Einseitige Exponentialfunktion & $e^{-at}\,u(t),\ a>0$ & $\dfrac{1}{a+j\omega}$ \\
+	 & $t\,e^{-at}\,u(t),\ a>0$ & $\dfrac{1}{(a+j\omega)^2}$ \\
+	Zweiseitige Exponentialfunktion & $e^{-a|t|},\ a>0$ & $\dfrac{2a}{a^2+\omega^2}$ \\
+	Gedämpfter Cosinus & $e^{-at}\cos(\omega_0 t)\,u(t)$ & $\dfrac{a+j\omega}{(a+j\omega)^2+\omega_0^2}$ \\
+	Gedämpfter Sinus & $e^{-at}\sin(\omega_0 t)\,u(t)$ & $\dfrac{\omega_0}{(a+j\omega)^2+\omega_0^2}$ \\
+	Gaussimpuls & $e^{-at^2},\ a>0$ & $\sqrt{\dfrac{\pi}{a}}\;e^{-\omega^2/(4a)}$ \\ \hline
+	Periodische Signale & $\displaystyle \sum_{n=-\infty}^{\infty} c_n\, e^{jn\omega_0t}$ & $\displaystyle 2\pi \sum_{n=-\infty}^{\infty} c_n\, \delta(\omega - n\omega_0)$ \\
+	Spektrum Einton-Winkelmodulation (\ref{sec:einton}) & $\displaystyle \sum_{n} A_c J_n(\beta) \cos\big((\omega_c + n\omega_m) t\big)$ & $\displaystyle \sum_{n} A_c J_n(\beta)\,\pi\big[\delta(\omega - \omega_c-n\omega_m)$\newline $\displaystyle +\,\delta(\omega+\omega_c+n\omega_m)\big]$ \\
+\hline
+\end{tabular}}
+\folge{somme su $n=-\infty\ldots\infty$; weitere Korrespondenzpaare: Skript S. 28 und \textbf{S. 253 ff.}}
 
-Damit die Fourier Transformierte existiert muss die Funktion $x(t)$ absolut integrierbar ($\int_{-\infty}^{\infty} |x(t)| dt < \infty$) sein, sowie deren Fourier Transformierte $X(\omega)$ (sonst kann man sie nicht mehr zurück transformieren). Ist $f(t)$ eine Linearkombination von absolut integrierbaren Funktionen wie $x(t)$ und die resultierenden $F(\omega)$ von Funktionen wie $X(\omega)$ , dann ist $f(t)$ ebenfalls transformierbar (Linearität).
-\begin{table}[H]
-	\begin{tabularx}{\textwidth}{X X}
-		\begin{minipage}{\linewidth}
-			Fouriertransformierte
-			\begin{equation*}
-				X(\omega) = \int_{-\infty}^{\infty} x(t) \cdot e^{-j\omega t}dt
-			\end{equation*}
-		\end{minipage}
-		&
-		\begin{minipage}{\linewidth}
-			Rücktransformierte
-			\begin{equation*}
-				x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega) \cdot e^{j\omega t}d\omega
-			\end{equation*}
-	\end{minipage}
-	\end{tabularx}
-\end{table}
+\subsubsection{Eigenschaften der Fouriertransformation S. 28}
+{\small\setcellgapes{1.5pt}\makegapedcells\renewcommand{\arraystretch}{1.1}
+\noindent\begin{tabularx}{\linewidth}{|p{.1\linewidth}|p{.28\linewidth}|X|}
+	\hline
+	\multicolumn{2}{|l|}{Linearität} & $\alpha f(t) + \beta g(t) \;\laplace\; \alpha F(\omega) +\beta G(\omega) \qquad (\alpha, \beta \in \mathbb{C})$ \\ \hline
+	\multicolumn{2}{|l|}{Zeitumkehrung (Spiegelung an der y-Achse)} & $f(-t) \;\laplace\; F(-\omega)$ \\ \hline
+	\multicolumn{2}{|l|}{\multirow{2}{*}{Ähnlichkeit (Zeitskalierung)}} & $\displaystyle f(\alpha t) \;\laplace\; \frac{1}{|\alpha|}F \left(\frac{\omega}{\alpha} \right) \qquad \alpha \in\mathbb{R}\setminus \{0\}$ \\ \cline{3-3}
+	\multicolumn{2}{|l|}{} & $\displaystyle F(\alpha\omega) \;\Laplace\; \frac{1}{|\alpha|}f\left(\frac{t}{\alpha}\right)$ \\ \hline
+	\multicolumn{2}{|l|}{Vertauschungssatz (Dualität)} & $f(t) \;\laplace\; F(\omega) \quad\Rightarrow\quad F(t) \;\laplace\; 2\pi f(-\omega)$ \\ \hline
+	\multirow{2}{*}{Verschiebung} & Zeitbereich & $f(t\pm t_0) \;\laplace\; F(\omega)\,e^{\pm j\omega t_0}$ \\ \cline{2-3}
+	& Frequenzbereich (Modulationstheorem) & $f(t)\,e^{\pm j\omega_0 t} \;\laplace\; F(\omega\mp\omega_0)$ \\ \hline
+	\multirow{2}{*}{Faltung} & Zeitbereich & $\displaystyle f(t) \ast g(t) = \int_{-\infty}^{\infty} f(\tau)g(t-\tau)\diff\tau \;\laplace\; F(\omega) \cdot G(\omega)$ \\ \cline{2-3}
+	& Frequenzbereich & $\displaystyle f(t) \cdot g(t) \;\laplace\; \frac{1}{2\pi}F(\omega) \ast G(\omega)$ \\ \hline
+	\multirow{2}{*}{Ableitung} & Zeitbereich & $\displaystyle \frac{\diff^n f(t)}{\diff t^n} \;\laplace\; (j\omega)^n F(\omega) \qquad (n \in \mathbb{N}_0)$ \\ \cline{2-3}
+	& Frequenzbereich & $\displaystyle t^n f(t) \;\laplace\; j^n \frac{\diff^n F(\omega)}{\diff\omega^n}$ \\ \hline
+\end{tabularx}}
 
-\subsubsection{Wichtige Formel}
-\[e^{\pm j\omega t} = \cos(\omega t) \pm j\sin(\omega t) \qquad 
-\cos(\omega t) = \frac{e^{j\omega t} + e^{-j\omega t}}{2} \qquad
-\sin(\omega t) = \frac{e^{j\omega t} - e^{-j\omega t}}{2j}\]
-
-
-\subsubsection{Eigenschaften der Fourier Transformation S.28}
-\renewcommand{\arraystretch}{2}
-\begin{tabular}{|p{2.5cm}|p{6cm}|p{8.5cm}|}
+{\small\setcellgapes{1.5pt}\makegapedcells\renewcommand{\arraystretch}{1.1}
+\noindent\begin{tabularx}{\linewidth}{|p{.1\linewidth}|p{.28\linewidth}|X|}
 	\hline
-	\multicolumn{2}{|l}{Linearität} & $\alpha\cdot f(t) + \beta\cdot g(t) \; \laplace \; \alpha\cdot F(\omega) +\beta\cdot G(\omega) \qquad (\alpha, \beta \in \mathbb{C})$  \\ 
-	\hline
-	\multicolumn{2}{|l}{Zeitumkehrung (Spiegelung an der Y-Achse)} & $f(-t) \; \laplace \; F(-\omega)$ \\
-	\hline
-	\multicolumn{2}{|l}{"Ahnlichkeit / (Zeitskalierung)}             &      		$\begin{aligned}f(\alpha t) \; &\laplace \; \frac{1}{|\alpha|}F \left (\frac{\omega}{\alpha} \right)
-		\quad\alpha \in\mathbb{R}\setminus \{0\}\\
-		F(\alpha\omega) \; &\Laplace \; \frac{1}{|\alpha|}f\left(\frac{t}{\alpha}\right)\end{aligned}$\\ 
-	\hline
-	\multicolumn{2}{|l}{Vertauschungssatz (Dualität)}              & 
-	\begin{math}
-		\begin{aligned}
-			f(t) \; &\laplace \; F(\omega)\nonumber \\ 
-			F(t) \; &\laplace \; 2\pi \cdot f(-\omega)
-		\end{aligned}
-	\end{math}\\ 
-	\hline
-	\hline
-	\multirow{2}{*}{Verschiebung} & Zeitbereich & $f(t\pm t_0) \; \laplace \; F(\omega)e^{\pm j\omega t_0}$ \\ 
-	\cline{2-3} 
-	& Frequenzbereich (Modulationstheorem) & $f(t)e^{\pm j\omega_0 t} \; \laplace \; F(\omega\mp\omega_0)$ \\ 
-	\hline
-	\hline
-	\multirow{2}{*}{Faltung} & Zeitbereich & $f(t) \ast g(t) = \int\limits_{-\infty}^{\infty} f(\tau)g(t-\tau)d\tau \; \laplace \;
-	F(\omega) \cdot G(\omega)$ \\ 
-	\cline{2-3} 
-	& Frequenzbereich & $f(t) \cdot g(t) \; \laplace \; \frac{1}{2\pi}F(\omega) \ast G(\omega)$ \\ 
-	\hline
-	\hline
-	\multirow{2}{*}{Ableitung} & Zeitbereich & $\frac{\partial^n f(t)}{\partial t^n} \; \laplace \; (j\omega)^n F(\omega) \qquad (n \in \mathbb{N}_0)$ \\ 
-	\cline{2-3} 
-	& Frequenzbereich &  $t^n f(t) \; \laplace \; j^n \frac{\partial^n F(\omega)}{\partial \omega^n}$\\ 
-	\hline
-	\hline
-	\multicolumn{2}{|l}{Integration im Zeitbereich} & $\int\limits_{-\infty}^{t}f(\tau)d\tau \; \laplace \;
-	\frac{F(\omega)}{j\omega}+F(0)\pi\delta(\omega)$\\ 
-	\hline
-	\hline
-	\multicolumn{2}{|l}{Modulation} & 
-	\begin{math}
-		\begin{aligned}
-			\cos(\omega_c t) \cdot f(t)  \; &\laplace \;  \frac{1}{2}\cdot
-			\left[F(\omega-\omega_c) + F(\omega+\omega_c)\right]\\
-			\sin(\omega_c t) \cdot f(t) \; &\laplace \; \frac{1}{2j}\cdot \left[F(\omega-\omega_c) - F(\omega+\omega_c)\right]
-		\end{aligned}
-	\end{math}	\\ 
-	\hline
-	\hline
-	\multirow{2}{*}{Theorem} & Parseval's & 			 			$\int\limits_{-\infty}^{\infty}f(t)g^{\ast}(t)dt = \frac{1}{2\pi}
-	\int\limits_{-\infty}^{\infty}F(\omega)G^{\ast}(\omega)d\omega$\\ 
-	\cline{2-3} 
-	& Bessel's & $\int\limits_{-\infty}^{\infty}|f(t)|^2 dt = \frac{1}{2\pi}
-	\int\limits_{-\infty}^{\infty}|F(\omega)|^2 d\omega$ \\ 
-	\hline
-	\hline
-	\multicolumn{2}{|l}{Anfangswerte} & 
-	\begin{math}
-		\begin{aligned}
-			f(0)&=\frac{1}{2\pi}\int\limits_{-\infty}^{\infty}F(\omega)d\omega
-			\hspace*{1cm}\\
-			F(0)&=\int\limits_{-\infty}^{\infty}f(t)dt
-		\end{aligned}
-	\end{math} \\
-	\hline
-	\hline
-	\multicolumn{2}{|l}{\begin{minipage}{.5\linewidth}unendlich lange Folge von $\delta$-Impulsen (im Zeit und Frequenzbereich)\end{minipage}} 
-	& $\sum\limits_{n=-\infty}^{\infty} \delta(t-n\cdot T) \; \laplace \;
-	\sum\limits_{n=-\infty}^{\infty} \frac{2\pi}{T}\cdot\delta\left(\omega-n\cdot
-	\frac{2\pi}{T}\right)$ \\
-	\hline
-\end{tabular}
-
-\subsubsection{Wichtige Fourier-Korrespondenzen}
-\begin{tabular}{|l|c|c|}
-\hline
-\textbf{Funktion} & $\boldsymbol{x(t)}$ & $\boldsymbol{X(\omega)}$ \\
-\hline
-Dirac-Impuls & $\delta(t)$ & $1$ \\
-\hline
-Verschobener Dirac & $\delta(t-t_0)$ & $e^{-j\omega t_0}$ \\
-\hline
-Konstante & $1$ & $2\pi\,\delta(\omega)$ \\
-\hline
-Komplexe Exponentialfunktion & $e^{j\omega_0 t}$ & $2\pi\,\delta(\omega-\omega_0)$ \\
-\hline
-Cosinus & $\cos(\omega_0 t)$ & $\pi\left[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)\right]$ \\
-\hline
-Sinus & $\sin(\omega_0 t)$ & $-j\pi\left[\delta(\omega-\omega_0)-\delta(\omega+\omega_0)\right]$ \\
-\hline
-Sprungfunktion & $u(t)$ & $\pi\,\delta(\omega)+\dfrac{1}{j\omega}$ \\
-\hline
-Signumfunktion & $\mathrm{sgn}(t)$ & $\dfrac{2}{j\omega}$ \\
-\hline
-Rechteckimpuls (Breite $2a$) & $p_a(t)$ & $\dfrac{2\sin(a\omega)}{\omega}$ \\
-\hline
-Rechteckimpuls (Breite $\tau$, Höhe $A$) & $A\cdot\mathrm{rect}\!\left(\dfrac{t}{\tau}\right)$ & $A\tau\cdot\dfrac{\sin(\omega\tau/2)}{\omega\tau/2}$ \\
-\hline
-Dreieckimpuls (Basis $2a$) & $\Lambda_a(t)$ & $\dfrac{4\sin^2(a\omega/2)}{a\,\omega^2} = a\left[\dfrac{\sin(a\omega/2)}{a\omega/2}\right]^2$ \\
-\hline
-Sincfunktion & $\mathrm{sinc}_a(t)=\dfrac{\sin(at)}{t}$ & $\pi\,p_a(\omega)$ \\
-\hline
-Sinc$^2$-Funktion & $\dfrac{\sin^2(at/2)}{t^2}$ & $\dfrac{\pi a}{2}\,\Lambda_a(\omega)$ \\
-\hline
-Einseitige Exponentialfunktion & $e^{-at}\,u(t),\ a>0$ & $\dfrac{1}{a+j\omega}$ \\
-\hline
- & $t\,e^{-at}\,u(t),\ a>0$ & $\dfrac{1}{(a+j\omega)^2}$ \\
-\hline
-Zweiseitige Exponentialfunktion & $e^{-a|t|},\ a>0$ & $\dfrac{2a}{a^2+\omega^2}$ \\
-\hline
-Gedämpfter Cosinus & $e^{-at}\cos(\omega_0 t)\,u(t)$ & $\dfrac{a+j\omega}{(a+j\omega)^2+\omega_0^2}$ \\
-\hline
-Gedämpfter Sinus & $e^{-at}\sin(\omega_0 t)\,u(t)$ & $\dfrac{\omega_0}{(a+j\omega)^2+\omega_0^2}$ \\
-\hline
-Gaussimpuls & $e^{-at^2},\ a>0$ & $\sqrt{\dfrac{\pi}{a}}\;e^{-\omega^2/(4a)}$ \\
-\hline
-\end{tabular}
-\renewcommand{\arraystretch}{\arraystretchOriginal}
-\medbreak
-
-\begin{minipage}{8cm}
-	Periodische Signale\vspace{-1em}
-	\boxedeq{%
-	\sum_{n=-\infty}^{\infty}	c_n \cdot e^{jn\omega_0t} \;\; \Laplace \;\; 2\pi \sum_{n=-\infty}^{\infty} c_n \delta(\omega - n\omega_0)
-	}
-\end{minipage}
-\medbreak
-
-\begin{minipage}{\linewidth}
-	Spektrum Einton Winkelmodulation\vspace{-1em}
-	\boxedeq{%
-	\sum_{n=-\infty}^{\infty} A_c J_n(\beta) \cdot \cos((\omega_c + n\omega_m) \cdot t) \;\; \Laplace \;\;
-	\sum_{n=-\infty}^{\infty} A_c J_n(\beta)\,\pi(\delta(\omega - (\omega_c+n\omega_m))+\delta(\omega+(\omega_c+n\omega_m)))
-	}
-\end{minipage}
-\medbreak
-
-Für weitere Korrespondenzpaare siehe Skript Seite 28 und \textbf{Seite 253 ff}.
+	\multicolumn{3}{|l|}{\textit{Eigenschaften der Fouriertransformation (Fortsetzung)}} \\ \hline
+	\multicolumn{2}{|l|}{Integration im Zeitbereich} & $\displaystyle \int_{-\infty}^{t}f(\tau)\diff\tau \;\laplace\; \frac{F(\omega)}{j\omega}+F(0)\,\pi\delta(\omega)$ \\ \hline
+	\multicolumn{2}{|l|}{\multirow{2}{*}{Modulation}} & $\displaystyle \cos(\omega_c t) \cdot f(t) \;\laplace\; \frac{1}{2}\left[F(\omega-\omega_c) + F(\omega+\omega_c)\right]$ \\ \cline{3-3}
+	\multicolumn{2}{|l|}{} & $\displaystyle \sin(\omega_c t) \cdot f(t) \;\laplace\; \frac{1}{2j}\left[F(\omega-\omega_c) - F(\omega+\omega_c)\right]$ \\ \hline
+	\multirow{2}{*}{Theorem} & Parseval & $\displaystyle \int_{-\infty}^{\infty}f(t)\,g^{\ast}(t)\diff t = \frac{1}{2\pi} \int_{-\infty}^{\infty}F(\omega)\,G^{\ast}(\omega)\diff\omega$ \\ \cline{2-3}
+	& Bessel & $\displaystyle \int_{-\infty}^{\infty}|f(t)|^2 \diff t = \frac{1}{2\pi} \int_{-\infty}^{\infty}|F(\omega)|^2 \diff\omega$ \\ \hline
+	\multicolumn{2}{|l|}{Anfangswerte} & $\displaystyle f(0)=\frac{1}{2\pi}\int_{-\infty}^{\infty}F(\omega)\diff\omega \qquad F(0)=\int_{-\infty}^{\infty}f(t)\diff t$ \\ \hline
+	\multicolumn{2}{|l|}{\makecell[l]{$\delta$-Impulsfolge (unendlich lang,\\ im Zeit- und Frequenzbereich)}} & $\displaystyle \sum_{n=-\infty}^{\infty} \delta(t-nT) \;\laplace\; \sum_{n=-\infty}^{\infty} \frac{2\pi}{T}\,\delta\left(\omega-n\frac{2\pi}{T}\right)$ \\ \hline
+\end{tabularx}}

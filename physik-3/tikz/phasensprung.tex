@@ -1,0 +1,50 @@
+% Phasensprung bei Reflexion (E-Feld), Wellen IV Folie 18
+% n_2 = 2 n_1, also Z_2 = Z_1/2
+% links:  von n_1 nach n_2, r = -1/3, t = 2/3   (Phasensprung)
+% rechts: von n_2 nach n_1, r = +1/3, t = 4/3   (kein Phasensprung)
+\begin{tikzpicture}[>=Latex, x=0.45cm, y=0.55cm,
+    h/.style={red!80!black, thick},
+    r/.style={green!50!black, thick},
+    t/.style={blue!70!black, thick},
+    s/.style={purple, densely dashed, thick},
+    smooth, samples=120, font=\footnotesize]
+
+  % ---- links: Z2 > Z1 ----
+  \begin{scope}
+    \fill[gray!10] (-3,-1.6) rectangle (0,1.9);
+    \fill[gray!30] (0,-1.6) rectangle (3,1.9);
+    \draw[gray] (-3,0) -- (3,0);
+    \draw[thick] (0,-1.6) -- (0,1.9);
+    \node at (-1.5,1.62) {$n_1,\ Z_1$};
+    \node at (1.5,1.62) {$n_2,\ Z_2$};
+    \draw[s] plot[domain=-3:0] (\x, {0.6667*cos(360*\x)});
+    \draw[h] plot[domain=-3:0] (\x, {cos(360*\x)});
+    \draw[r] plot[domain=-3:0] (\x, {-0.3333*cos(360*\x)});
+    \draw[t] plot[domain=0:3]  (\x, {0.6667*cos(720*\x)});
+    \draw[red!80!black, fill=white] (0,1) circle (2pt);
+    \draw[green!50!black, fill=white] (0,-0.3333) circle (2pt);
+    \node[anchor=south] at (0,1.95) {Phasensprung von $\pi$};
+    \node[anchor=north, font=\scriptsize] at (0,-1.65) {grosser $\rightarrow$ kleiner $Z$};
+  \end{scope}
+
+  % ---- rechts: Z2 < Z1 ----
+  \begin{scope}[shift={(7.5,0)}]
+    \fill[gray!30] (-3,-1.6) rectangle (0,1.9);
+    \fill[gray!10] (0,-1.6) rectangle (3,1.9);
+    \draw[gray] (-3,0) -- (3,0);
+    \draw[thick] (0,-1.6) -- (0,1.9);
+    \node at (-1.5,1.62) {$n_2,\ Z_2$};
+    \node at (1.5,1.62) {$n_1,\ Z_1$};
+    \draw[s] plot[domain=-3:0] (\x, {1.3333*cos(360*\x)});
+    \draw[h] plot[domain=-3:0] (\x, {cos(360*\x)});
+    \draw[r] plot[domain=-3:0] (\x, {0.3333*cos(360*\x)});
+    \draw[t] plot[domain=0:3]  (\x, {1.3333*cos(180*\x)});
+    \draw[red!80!black, fill=white] (0,1) circle (2pt);
+    \draw[green!50!black, fill=white] (0,0.3333) circle (2pt);
+    \node[anchor=south] at (0,1.95) {kein Phasensprung};
+    \node[anchor=north, font=\scriptsize] at (0,-1.65) {kleiner $\rightarrow$ grosser $Z$};
+  \end{scope}
+
+  \node[anchor=north, font=\scriptsize] at (3.75,-2.3)
+    {\textcolor{red!80!black}{h} einfallend \quad \textcolor{green!50!black}{r} reflektiert \quad \textcolor{purple}{h+r} Summe \quad \textcolor{blue!70!black}{t} transmittiert};
+\end{tikzpicture}

@@ -42,8 +42,57 @@ Je glatter eine Zeitfunktion $f(t)$ ist, desto schneller fällt ihre Fourier-Tra
 
 % Idee: links und rechts von Hand Zeichnungen aus Vorlesungen dazumachen
 
+% \begin{center}
+% 	\includegraphics[width=0.7\columnwidth]{images/konvergenzgeschwindigkeit.png}
+% \end{center}
+
+\newcommand{\mini}[1]{\begin{tikzpicture}[baseline=(b.base), line width=0.7pt]
+	\path (-0.75,-0.05) rectangle (0.75,0.7); \node (b) at (0,0) {};
+	\draw[gray, line width=0.4pt] (-0.75,0) -- (0.75,0);
+	#1
+\end{tikzpicture}}
+
 \begin{center}
-	\includegraphics[width=0.7\columnwidth]{images/konvergenzgeschwindigkeit.png}
+\small
+\renewcommand{\arraystretch}{3}
+\begin{tikzpicture}
+\node (t) {%
+\begin{tabular}{c l c c l}
+	\toprule
+	& \textcolor{blue!60!black}{$\bm{f(t)}$} & & & \textcolor{orange!85!black}{$\bm{F(\jimg \omega)}$} \\
+	\midrule
+	\mini{\draw[blue!60!black] (-0.75,0.4) -- (0.75,0.4);}
+		& \shortstack[l]{$\displaystyle 1$\\[4pt]{\scriptsize superglatt}}
+		& $\laplace$
+		& \mini{\draw[orange!85!black, -{Latex[length=3pt]}] (0,0) -- (0,0.65);}
+		& \shortstack[l]{$\displaystyle 2\pi\,\delta(\omega)$\\[4pt]{\scriptsize extrem unstetig}} \\
+	\mini{\draw[blue!60!black, domain=-0.75:0.75, samples=40] plot (\x, {0.6*exp(-6*\x*\x)});}
+		& \shortstack[l]{$\displaystyle e^{-\alpha t^2}$\\[4pt]{\scriptsize glatt, $\frac{1}{e^{t^2}}$}}
+		& $\laplace$
+		& \mini{\draw[orange!85!black, domain=-0.75:0.75, samples=40] plot (\x, {0.6*exp(-6*\x*\x)});}
+		& \shortstack[l]{$\displaystyle \sqrt{\frac{\pi}{\alpha}}\,e^{-\omega^2/4\alpha}$\\[4pt]{\scriptsize glatt, $\frac{1}{e^{\omega^2}}$}} \\
+	\mini{\draw[blue!60!black] (-0.55,0) -- (0,0.6) -- (0.55,0);}
+		& \shortstack[l]{$\displaystyle \Lambda_\alpha(t)$\\[4pt]{\scriptsize eckig, stetig}}
+		& $\laplace$
+		& \mini{\draw[orange!85!black, domain=-0.75:0.75, samples=81] plot (\x, {0.6*(sin((\x+0.0001)*420)/((\x+0.0001)*420*pi/180))^2});}
+		& \shortstack[l]{$\displaystyle \frac{4}{\alpha}\frac{\sin^2(\alpha\omega/2)}{\omega^2}$\\[4pt]{\scriptsize fällt wie $\frac{1}{\omega^2}$}} \\
+	\mini{\draw[blue!60!black] (-0.5,0) -- (-0.5,0.6) -- (0.5,0.6) -- (0.5,0);}
+		& \shortstack[l]{$\displaystyle p_\alpha(t)$\\[4pt]{\scriptsize eckig, unstetig}}
+		& $\laplace$
+		& \mini{\draw[orange!85!black, domain=-0.75:0.75, samples=81] plot (\x, {0.5*sin((\x+0.0001)*420)/((\x+0.0001)*420*pi/180)});}
+		& \shortstack[l]{$\displaystyle 2\,\frac{\sin(\alpha\omega)}{\omega}$\\[4pt]{\scriptsize fällt wie $\frac{1}{\omega}$}} \\
+	\mini{\draw[blue!60!black, -{Latex[length=3pt]}] (0,0) -- (0,0.65);}
+		& \shortstack[l]{$\displaystyle \delta(t)$\\[4pt]{\scriptsize extrem unstetig}}
+		& $\laplace$
+		& \mini{\draw[orange!85!black] (-0.75,0.4) -- (0.75,0.4);}
+		& \shortstack[l]{$\displaystyle 1$\\[4pt]{\scriptsize superglatt}} \\
+	\bottomrule
+\end{tabular}};
+\draw[-{Latex}, gray] ([xshift=-0.25cm]t.south west) -- ([xshift=-0.25cm]t.north west)
+	node[midway, rotate=90, above, font=\scriptsize] {Konvergenz langsamer};
+\draw[-{Latex}, gray] ([xshift=0.25cm]t.south east) -- ([xshift=0.25cm]t.north east)
+	node[midway, rotate=-90, above, font=\scriptsize] {Konvergenz schneller};
+\end{tikzpicture}
 \end{center}
 
 Im Frequenzbereich passiert das \textbf{duale} zum Zeitbereich!
@@ -57,7 +106,8 @@ Im Frequenzbereich passiert das \textbf{duale} zum Zeitbereich!
 
 \begin{center}
 	\begin{tabular}{l c l}
-		$f(t)$ reell 		& $\laplace$ 	& $F(-\jimg \omega) = F^*(\jimg \omega)$ konjugiert komplex	\\
+		$f(t)$ reell 		& $\laplace$ 	& $F(-\jimg \omega) = F^*(\jimg \omega)$ konjugiert komplex\\
+		&&	{\small (parte imm. si annulla)}\\
 		$f(-t) = f^*(t)$ 	& $\laplace$ 	& $F(\jimg \omega)$ reell
 	\end{tabular}
 \end{center}
@@ -127,6 +177,43 @@ Die \textbf{normierte Leisung $\bm{P_n}$} ist somit:
 $$ \boxed{ X^2 = \varphi_{xx}(0) = P_n = \frac{1}{2 \pi}  \int\limits_{- \infty}^{\infty}  \Phi(\jimg \omega) \, \diff \omega } $$
 
 
+\begin{center}
+\resizebox{0.85\columnwidth}{!}{%
+\begin{tikzpicture}[font=\small, line width=0.7pt]
+\node[font=\small\bfseries] at (2.3,5.0) {liscio (langsam)};
+\node[font=\small\bfseries] at (6.7,5.0) {nerv\"os (schnell)};
+\node[anchor=east, blue!60!black] at (0.45,4.0) {$x(t)$};
+\node[anchor=east, orange!85!black] at (0.45,2.7) {AKF};
+\node[anchor=east, orange!85!black] at (0.45,0.9) {$\Phi(\jimg\omega)$};
+\draw[gray!60, dashed, line width=0.4pt] (4.5,-0.3) -- (4.5,5.2);
+% x(t)
+\draw[gray,line width=0.4pt] (0.6,4.0) -- (4.0,4.0);
+\draw[blue!60!black, line width=0.9pt, domain=0.7:3.9, samples=120] plot (\x,{4.0+0.3*sin(\x*190)+0.12*sin(\x*470+30)});
+\draw[gray,line width=0.4pt] (5.0,4.0) -- (8.4,4.0);
+\draw[blue!60!black, line width=0.8pt, domain=5.1:8.3, samples=200] plot (\x,{4.0+0.14*(sin((\x-5)*900)+sin((\x-5)*1700+40)+sin((\x-5)*2600+90))});
+% AKF
+\draw[gray,line width=0.4pt] (0.6,2.3) -- (4.0,2.3);
+\draw[gray!60, dashed, line width=0.4pt] (2.3,2.2) -- (2.3,3.3);
+\draw[orange!85!black, line width=1.3pt, domain=0.7:3.9, samples=80] plot (\x,{2.3+0.9*exp(-0.9*abs(\x-2.3))});
+\draw[gray,line width=0.4pt] (5.0,2.3) -- (8.4,2.3);
+\draw[gray!60, dashed, line width=0.4pt] (6.7,2.2) -- (6.7,3.3);
+\draw[orange!85!black, line width=1.3pt, domain=5.1:8.3, samples=120] plot (\x,{2.3+0.9*exp(-7*abs(\x-6.7))});
+% Phi: barre
+\draw[gray,line width=0.4pt] (0.6,0.5) -- (4.0,0.5);
+\foreach \i in {0,...,9}{%
+  \pgfmathsetmacro{\h}{1.1/(1+((\i+0.5)/2)^2)}
+  \fill[orange!85!black, opacity=0.75] ({0.9+\i*0.3},0.5) rectangle ++(0.24,\h);}
+\draw[gray,line width=0.4pt] (5.0,0.5) -- (8.4,0.5);
+\foreach \i in {0,...,9}{%
+  \pgfmathsetmacro{\h}{1.1/(1+((\i+0.5)/9)^2)}
+  \fill[orange!85!black, opacity=0.75] ({5.3+\i*0.3},0.5) rectangle ++(0.24,\h);}
+\node[font=\scriptsize] at (2.3,0.15) {nur tiefe Frequenzen};
+\node[font=\scriptsize] at (6.7,0.15) {alle Frequenzen};
+\node[font=\footnotesize] at (4.5,-0.65) {AKF breit $\Leftrightarrow$ $\Phi$ schmal \quad|\quad AKF schmal $\Leftrightarrow$ $\Phi$ breit};
+\end{tikzpicture}}
+\end{center}
+
+
 \subsubsection{Energiedichtespektrum}
 Analog zum Leistungsdichtespektrum lässt sich für ein \textbf{Energiesignal} (Klasse 1) das 
 \textbf{Energiedichtespektrum $\bm{E(\jimg \omega)}$} finden
@@ -136,6 +223,36 @@ $$ \boxed{ W_n = \lim\limits_{T \to \infty} \int\limits_{-T/2}^{T/2} |f(t)|^2 \,
 
 Das \textbf{Energiedichtespektrum $\bm{E(\jimg \omega)}$} ist somit
 $$ \boxed{ E(\jimg \omega) = |F(\jimg \omega)|^2 } $$
+
+\begin{center}
+\resizebox{0.85\columnwidth}{!}{%
+\begin{tikzpicture}[font=\small, line width=0.7pt]
+% Energiesignal (Klasse 1)
+\node[font=\small\bfseries] at (1.8,3.35) {Energiesignal (Klasse 1)};
+\draw[gray,line width=0.4pt] (0.2,1.9) -- (3.5,1.9);
+\draw[blue!60!black, line width=1.2pt, domain=0.6:3.3, samples=40] plot (\x,{1.9+0.85*exp(-1.6*(\x-0.6))});
+\node[blue!60!black, font=\footnotesize] at (3.2,2.55) {$f(t)$};
+\draw[-{Latex[length=3pt]}, gray] (1.8,1.7) -- (1.8,1.35) node[midway,right,font=\scriptsize,text=black] {$|F|^2$};
+\draw[gray,line width=0.4pt] (0.2,0.35) -- (3.5,0.35);
+\fill[orange!85!black, opacity=0.2] (0.4,0.35) -- plot[domain=0.4:3.2, samples=40] (\x,{0.35+0.8*exp(-1.6*(\x-1.8)^2)}) -- (3.2,0.35) -- cycle;
+\draw[orange!85!black, line width=1.2pt, domain=0.4:3.2, samples=40] plot (\x,{0.35+0.8*exp(-1.6*(\x-1.8)^2)});
+\node[orange!85!black, font=\footnotesize] at (3.0,1.0) {$E(\jimg\omega)$};
+\node[font=\footnotesize] at (1.8,-0.2) {Fläche $\frac{1}{2\pi}\!\int E\,d\omega = W_n$};
+\draw[gray!60, dashed, line width=0.4pt] (4.15,-0.4) -- (4.15,3.5);
+% Leistungssignal (Klasse 2)
+\node[font=\small\bfseries] at (6.6,3.35) {Leistungssignal (Klasse 2)};
+\draw[gray,line width=0.4pt] (5.0,1.9) -- (8.3,1.9);
+\draw[blue!60!black, line width=0.8pt, domain=5.0:8.0, samples=150] plot (\x,{1.9+0.1*(sin(\x*330)+sin(\x*760+40)+sin(\x*1190+100))});
+\node[blue!60!black, font=\footnotesize] at (8.0,2.65) {$x(t)$};
+\node[font=\scriptsize, blue!60!black] at (8.25,1.9) {$\cdots$};
+\draw[-{Latex[length=3pt]}, gray] (6.6,1.55) -- (6.6,1.28) node[midway,right,font=\scriptsize,text=black] {$\lim |F_T|^2/T$};
+\draw[gray,line width=0.4pt] (5.0,0.35) -- (8.3,0.35);
+\fill[orange!85!black, opacity=0.2] (5.2,0.35) -- plot[domain=5.2:8.0, samples=40] (\x,{0.6+0.55*exp(-3*(\x-6.6)^2)}) -- (8.0,0.35) -- cycle;
+\draw[orange!85!black, line width=1.2pt, domain=5.2:8.0, samples=40] plot (\x,{0.6+0.55*exp(-3*(\x-6.6)^2)});
+\node[orange!85!black, font=\footnotesize] at (7.7,1.0) {$\Phi(\jimg\omega)$};
+\node[font=\footnotesize] at (6.6,-0.2) {Fläche $\frac{1}{2\pi}\!\int \Phi\,d\omega = P_n$};
+\end{tikzpicture}}
+\end{center}
 
 
 \subsection{Wiener-Chintschin Theorem}{133}

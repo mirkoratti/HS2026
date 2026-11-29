@@ -1,5 +1,16 @@
 \section{Schätzen}
 
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ Schätzen}\\
+\begin{tabular}{@{}c l l@{}}
+	$\vartheta$ & wahrer Parameter (unbekannt) & \textit{gesucht: $\mu$, $p$, $b$ \dots} \\
+	$\hat{\vartheta}$ & Schätzwert aus den Daten (Hut = geschätzt) & \textit{schätze \dots} \\
+	$x_i, X_i$ & $i$-ter Messwert ($X_i$: als Zufallsvariable) & \textit{Stichprobe} \\
+	$n$ & Anzahl Messwerte & \textit{$n$ Messungen} \\
+\end{tabular}
+}
+
 \subsection{Eigenschaften von Schätzern}
 
 \subsubsection{Konsistenz}
@@ -55,6 +66,14 @@ Wahrscheinlichkeit für die Werte $x_i$
 
 $\hat{\vartheta}(x_1, ..., x_n)$ maximiert  $L(\vartheta, x_1, ... x_n)$ (Maximum-Likelihood-Schätzer) \\
 \textrightarrow\ Ableiten und Null setzen!
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ Maximum Likelihood}\\
+\begin{tabular}{@{}c l l@{}}
+	$L$ & Likelihood: Produkt der $\varphi(x_i, \vartheta)$ & \textit{maximiere} \\
+	$\varphi$ & Dichte der angenommenen Verteilung & \textit{Verteilung gegeben} \\
+\end{tabular}
+}
 
 
 \example{Schätzung von $\bm{\mu}$}
@@ -95,6 +114,16 @@ Finde ein Intervall $[\vartheta_-, \vartheta_+]$, das den wahren Wert des Parame
 \vspace{0.1cm}
 
 {\small \textrightarrow\ Zweiseitig: $\frac{\alpha}{2}$ pro Seite \textrightarrow\ Quantil $1 - \frac{\alpha}{2}$ \quad (95\,\% \textrightarrow\ \textbf{0,975}, nicht 0,95)\par}
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ Konfidenzintervall}\\
+\begin{tabular}{@{}c l l@{}}
+	$\vartheta_-, \vartheta_+$ & untere, obere Grenze des Intervalls & \textit{von \dots\ bis \dots} \\
+	$1-\alpha$ & Vertrauensniveau (Wahrscheinlichkeit, $\vartheta$ zu enthalten) & \textit{95\,\% sicher} \\
+	$\alpha$ & Restwahrscheinlichkeit (ausserhalb des Intervalls) & \textit{Irrtumswahrscheinlichkeit} \\
+	$F$ & Verteilungsfunktion von $\hat{\vartheta}$ &  \\
+\end{tabular}
+}
 
 
 \subsection{Intervallschätzung}
@@ -105,7 +134,7 @@ Finde ein Intervall $[\vartheta_-, \vartheta_+]$, das den wahren Wert des Parame
 
 \vspace{0.1cm}
 
-Normalverteilte Stichprobe $X_1, \, \ldots, \, X_n$, \ $\hat{\mu} = \frac{1}{n} (X_1 + \ldots + X_n)$. \\
+Normalverteilte Stichprobe $X_1, \, \ldots, \, X_n$. \\
 Finde ein Intervall, das $\mu$ (bzw. eine einzelne Messung $X$) mit Wahrscheinlichkeit 95\,\% enthält.
 
 $$ \boxed{ \text{Intervall} = \text{Mitte} \pm \textcolor{qgn}{\text{Quantil}} \cdot \text{Breite} } $$
@@ -151,10 +180,52 @@ $\hat{\sigma}$ aus Daten \textrightarrow\ $\textcolor{qgn}{t_+}$ \ ($k = n-1$, S
 
 \vspace{0.1cm}
 
-{\small \textrightarrow\ $\textcolor{qgn}{t_+}$: $t$-Tabelle (Abschnitt \ref{Quantilen der t-Verteilung}) \quad | \quad $\hat{\sigma}^2$ mit $\frac{1}{n-1}$ (Abschnitt \ref{sec:parameter-schaetzen})\par}
+{\small \textrightarrow\ $\textcolor{qgn}{t_+}$: $t$-Tabelle (Abschnitt \ref{Quantilen der t-Verteilung})\par}
 {\small \textrightarrow\ Warum $t$: $\dfrac{\hat{\mu} - \mu}{\hat{\sigma}/\sqrt{n}}$ bzw. $\dfrac{X - \hat{\mu}}{\hat{\sigma}}$ ist $t$-verteilt mit $k = n-1$\par}
-{\small \textrightarrow\ $t$ = Normalverteilung mit dickeren Rändern, weil $\hat{\sigma}$ selbst unsicher ist\par}
 {\small \textrightarrow\ $k = n-1$: die Abweichungen $x_i - \bar{x}$ summieren zu 0 \textrightarrow\ nur $n-1$ frei\par}
+
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ Intervallschätzung}\\
+\begin{tabular}{@{}c l l@{}}
+	$\hat{\mu}$ & Mittel der Stichprobe $\frac{1}{n}(X_1 + \ldots + X_n)$ & \textit{Mittelwert schätzen} \\
+	$\sigma$ & wahre Streuung & \textit{$\sigma$ gegeben} \\
+	$\hat{\sigma}$ & Streuung aus den Daten, mit $\frac{1}{n-1}$ (Abschnitt \ref{sec:parameter-schaetzen}) & \textit{aus Daten} \\
+	$z$ & Normal-Quantil, 95\,\%: $1.96$ &  \\
+	$t_+$ & $t$-Quantil, $k = n-1$, Spalte 0,975 &  \\
+	$k$ & Freiheitsgrade $= n-1$ &  \\
+\end{tabular}
+}
+
+\vspace{0.1cm}
+
+\definecolor{rezbg}{HTML}{F6F5F1}\definecolor{rezfr}{HTML}{4A4D52}
+\begin{tcolorbox}[colback=rezbg, colframe=rezfr, coltext=black, boxrule=0.4pt, arc=1pt, left=3pt, right=3pt, top=2pt, bottom=2pt]
+\textbf{Warum $\bm{t}$ statt Normalverteilung?}
+
+\vspace{0.05cm}
+
+\begin{minipage}{0.4\linewidth}
+\begin{tikzpicture}
+\begin{axis}[width=4.6cm, height=3.2cm, axis lines=middle, axis line style={-}, ticks=none,
+             xmin=-4.6, xmax=4.6, ymin=0, ymax=0.45, clip=false]
+  \addplot[gray, thick, samples=100, domain=-4.5:4.5] {0.3989*exp(-x^2/2)};
+  \addplot[qgn, thick, samples=100, domain=-4.5:4.5] {0.3676*(1+x^2/3)^(-2)};
+  \draw[gray] (axis cs:1.96,0) -- (axis cs:1.96,-0.03) node[below, font=\tiny] {1.96};
+  \draw[qgn] (axis cs:3.18,0) -- (axis cs:3.18,-0.03) node[below, font=\tiny] {$t_+$};
+  \node[gray, font=\tiny, anchor=west] at (axis cs:0.9,0.36) {Normal};
+  \node[qgn, font=\tiny, anchor=west] at (axis cs:2.0,0.13) {$t$, $k=3$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.56\linewidth}
+\small
+\textrightarrow\ $\hat{\sigma}$ wird aus den Daten geschätzt \textrightarrow\ $\hat{\sigma}$ ist \textbf{selbst unsicher} \\[3pt]
+\textrightarrow\ wenige Daten: $\hat{\sigma}$ zufällig zu klein \textrightarrow\ $|t|$ zu gross \textrightarrow\ \textbf{dickere Ränder} gleichen das aus \\[3pt]
+\textrightarrow\ mehr Daten: $t_+$ kleiner; \ $k \to \infty$: $t \to$ Normal, $t_+ \to 1.96$
+\end{minipage}
+\end{tcolorbox}
 
 \vspace{0.1cm}
 
@@ -163,6 +234,5 @@ $\hat{\sigma}$ aus Daten \textrightarrow\ $\textcolor{qgn}{t_+}$ \ ($k = n-1$, S
 \small
 \textbf{Achtung} \\
 \textrightarrow\ $\sigma^2$ gegeben \textrightarrow\ zuerst Wurzel ziehen \\
-\textrightarrow\ $\hat{\sigma}$ aus Daten \textrightarrow\ HP Prime \textbf{sX} (nicht $\sigma$X) \\
-\textrightarrow\ mehr Daten \textrightarrow\ $t_+$ kleiner; \ $k \to \infty$: $t_+ = 1.96$
+\textrightarrow\ $\hat{\sigma}$ aus Daten \textrightarrow\ HP Prime \textbf{sX} (nicht $\sigma$X)
 \end{tcolorbox}

@@ -1,28 +1,26 @@
-\subsection{Winkelmodulation (FM/PM) S. 66}
-\textbf{Idee:} Die Amplitude bleibt konstant $A_c$, die Nachricht $m(t)$ steckt \textbf{nur im Winkel} des Cosinus. Vorteil gegenüber AM: grössere Störfestigkeit. Nachteil: grössere Bandbreite.
+\section{Winkelmodulation (FM/PM) S. 66}
+\textbf{Idee:} Die Amplitude bleibt konstant $A_c$, die Nachricht $m(t)$ steckt \textbf{nur im Winkel} des Cosinus.
+\folge{Vorteil gegenüber AM: grössere Störfestigkeit \quad Nachteil: grössere Bandbreite}
 
-\subsubsection{Grundform -- alles wird an $\varphi(t)$ abgelesen}
-\boxedeq{
-	x(t) &= A_c \cdot \cos\big(\theta(t)\big) \qquad \text{mit} \qquad \theta(t) = \underbrace{\omega_c t}_{\text{Träger}} + \underbrace{\varphi(t)}_{\text{Phasenabweichung}}
-}
+\subsection{Grundform -- alles wird an \texorpdfstring{$\varphi(t)$}{phi(t)} abgelesen}
+\par{\centering\fml{x(t) = A_c \cdot \cos\big(\theta(t)\big) \qquad \text{mit} \qquad \theta(t) = \underbrace{\omega_c t}_{\text{Träger}} + \underbrace{\varphi(t)}_{\text{Phasenabweichung}}}\par}
+{\renewcommand{\arraystretch}{2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth} >{\raggedright\arraybackslash}p{.5\linewidth} X@{}}
+	\textbf{Grösse} & \textbf{Formel} & \textbf{Bedeutung} \\ \hline
+	Momentanphase $\theta(t)$ & [rad] & ganzes Argument des Cosinus \\
+	Phasenabweichung $\varphi(t)$ & $\theta(t) - \omega_c t$ \quad [rad] & der Teil, der die Nachricht trägt \\
+	Momentankreisfrequenz $\omega_i(t)$ & $\displaystyle \omega_i(t) = \frac{\diff\theta(t)}{\diff t} = \omega_c + \frac{\diff\varphi(t)}{\diff t}$, \quad $\displaystyle f_i(t) = \frac{\omega_i(t)}{2\pi}$ & Ableitung der Phase \\
+	Frequenzabweichung & $\displaystyle \frac{\diff\varphi(t)}{\diff t} = \omega_i - \omega_c$ & \textbf{ohne} Träger \\
+	Phasenhub (max.\ Phasenabweichung) & $\displaystyle \Delta\varphi = \max\big|\varphi(t)\big|$ \quad [rad] & \\
+	Frequenzhub (max.\ Frequenzabw.) & $\displaystyle \Delta\omega = \max\left|\frac{\diff\varphi(t)}{\diff t}\right|$ \quad [rad/s], \quad $\displaystyle \Delta f = \frac{\Delta\omega}{2\pi}$ \quad [Hz] & \\ \hline
+\end{tabularx}}
+\folge{Momentanfrequenz = \textbf{Ableitung der Phase}: konstante Phase $\Rightarrow$ $f_i = f_c$; Phase $\sim t^2$ $\Rightarrow$ $f_i$ steigt linear (Chirp)}
 
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.30\linewidth} >{\raggedright\arraybackslash}X}
-	\textbf{Momentanphase} $\theta(t)$ [rad] & ganzes Argument des Cosinus \\
-	\textbf{Phasenabweichung} $\varphi(t)$ [rad] & $\theta(t) - \omega_c t$: der Teil, der die Nachricht trägt \\
-	\textbf{Momentankreisfrequenz} $\omega_i(t)$ & $\displaystyle \omega_i(t) = \frac{\diff\theta(t)}{\diff t} = \omega_c + \frac{\diff\varphi(t)}{\diff t}$ \qquad $\displaystyle f_i(t) = \frac{\omega_i(t)}{2\pi}$ \\[8pt]
-	\textbf{Frequenzabweichung} & $\displaystyle \frac{\diff\varphi(t)}{\diff t}$ \quad (= $\omega_i - \omega_c$, also \textbf{ohne} Träger) \\[8pt]
-	\textbf{Max. Phasenabweichung} (Phasenhub) & $\displaystyle \Delta\varphi = \max\big|\varphi(t)\big|$ \quad [rad] \\[6pt]
-	\textbf{Max. Frequenzabweichung} (Frequenzhub) & $\displaystyle \Delta\omega = \max\left|\frac{\diff\varphi(t)}{\diff t}\right|$ \quad [rad/s] \qquad $\displaystyle \Delta f = \frac{\Delta\omega}{2\pi}$ \quad [Hz] \\
-\end{tabularx}
+\subsection{PM und FM im Vergleich}
+Unterschied: \textbf{wo} $m(t)$ hineingesteckt wird. PM: $m(t) \sim$ \emph{Phase}. FM: $m(t) \sim$ \emph{Frequenz}, die Phase ist deshalb das \emph{Integral} von $m(t)$.
 
-\vspace{.2cm}
-\textbf{Merke:} Die Momentanfrequenz ist die \textbf{Ableitung der Phase}. Konstante Phase $\Rightarrow$ $f_i = f_c$. Phase $\sim t^2$ $\Rightarrow$ $f_i$ steigt linear (Chirp).
-
-\subsubsection{PM und FM im Vergleich}
-Unterschied: \textbf{wo} $m(t)$ hineingesteckt wird. PM: $m(t)$ ist proportional zur \emph{Phase}. FM: $m(t)$ ist proportional zur \emph{Frequenz}, die Phase ist deshalb das \emph{Integral} von $m(t)$.
-
-{\renewcommand{\arraystretch}{2.1}
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.24\linewidth}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+{\renewcommand{\arraystretch}{1.9}
+\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.24\linewidth}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
 	\hline
 	& \textbf{Phasenmodulation PM} & \textbf{Frequenzmodulation FM} \\ \hline
 	Signal & $x_{PM}(t) = A_c\cos\big(\omega_c t + k_P\, m(t)\big)$ & $\displaystyle x_{FM}(t) = A_c\cos\Big(\omega_c t + k_F \int_{-\infty}^{t} m(\tau)\diff\tau\Big)$ \\ \hline
@@ -31,57 +29,42 @@ Unterschied: \textbf{wo} $m(t)$ hineingesteckt wird. PM: $m(t)$ ist proportional
 	Momentankreisfrequenz & $\displaystyle \omega_i(t) = \omega_c + k_P \cdot \frac{\diff m(t)}{\diff t}$ & $\omega_i(t) = \omega_c + k_F \cdot m(t)$ \\ \hline
 	Phasenhub $\Delta\varphi$ [rad] & $k_P \cdot \max|m(t)|$ & $\displaystyle k_F \cdot \max\Big|\int m(\tau)\diff\tau\Big|$ \\ \hline
 	Frequenzhub $\Delta\omega$ [rad/s] & $\displaystyle k_P \cdot \max\left|\frac{\diff m(t)}{\diff t}\right|$ & $k_F \cdot \max|m(t)|$ \\ \hline
-	Konstante & $k_P$ = Phasenhubkonstante [rad] (pro Einheit von $m$) & $k_F$ = Frequenzhubkonstante [rad/s] (pro Einheit von $m$) \\ \hline
-	\textbf{Rückwärts:} $m(t)$ aus $\varphi(t)$ & \efbox[linecolor=red]{$\displaystyle m(t) = \frac{\varphi(t)}{k_P}$} & \efbox[linecolor=red]{$\displaystyle m(t) = \frac{1}{k_F}\cdot\frac{\diff\varphi(t)}{\diff t}$} \\ \hline
+	Konstante & $k_P$: Phasenhubkonstante [rad / Einheit von $m$] & $k_F$: Frequenzhubkonstante [rad/s / Einheit von $m$] \\ \hline
+	\textbf{Rückwärts:} $m(t)$ aus $\varphi(t)$ & \efbox[linecolor=boxline]{$\displaystyle m(t) = \frac{\varphi(t)}{k_P}$} & \efbox[linecolor=boxline]{$\displaystyle m(t) = \frac{1}{k_F}\cdot\frac{\diff\varphi(t)}{\diff t}$} \\ \hline
 \end{tabularx}}
 
-\vspace{.2cm}
-\begin{minipage}[t]{.48\linewidth}
-	\centering PM im Zeitbereich\\
+
+\noindent\begin{minipage}[c]{.32\linewidth}
+	\centering \small PM im Zeitbereich\\
 	\includegraphics[width=.9\linewidth]{chapters/06_amplitudenmodulation/figures/xpm.pdf}
 \end{minipage}\hfill
-\begin{minipage}[t]{.48\linewidth}
-	\centering FM im Zeitbereich\\
+\begin{minipage}[c]{.32\linewidth}
+	\centering \small FM im Zeitbereich\\
 	\includegraphics[width=.9\linewidth]{chapters/06_amplitudenmodulation/figures/xfm.pdf}
-\end{minipage}
-
-\paragraph{Zeitverschiebung und Phase}
-Eine Phasenabweichung $\varphi$ entspricht einer Zeitverschiebung $\Delta T$ des Trägers: $\varphi = 2\pi \cdot \frac{\Delta T}{T_c} = 2\pi f_c \cdot \Delta T$. Damit z.B. $k_P = 2\pi \cdot \frac{t_{delay,max}}{T_c}$ (bei normiertem $\max|m| = 1$).
-
-\subsubsection{Äquivalenz PM und FM}
-Am Signal allein sieht man \textbf{nicht}, ob PM oder FM vorliegt: beide haben die Form $A_c\cos(\omega_c t + \varphi(t))$. Erst die Annahme (PM mit $k_P$ oder FM mit $k_F$) legt $m(t)$ fest.
-
-% \begin{center}
-% \begin{tikzpicture}[font=\small, >=stealth]
-% 	\node[draw, rounded corners, fill=lightgray, align=center] (x) at (0,0) {$x(t)$\\ auf Form $A_c\cos(\theta(t))$};
-% 	\node[draw, rounded corners, fill=lightgray, align=center] (p) at (4.6,0) {$\varphi(t) = \theta(t) - \omega_c t$};
-% 	\node[draw, rounded corners, fill=primary!10, align=center] (pm) at (9.6,0.8) {\textbf{PM:} $m(t) = \varphi(t)\,/\,k_P$};
-% 	\node[draw, rounded corners, fill=accent2!15, align=center] (fm) at (9.6,-0.8) {\textbf{FM:} $m(t) = \varphi'(t)\,/\,k_F$};
-% 	\draw[->, thick] (x) -- (p);
-% 	\draw[->, thick] (p.east) -- (pm.west);
-% 	\draw[->, thick] (p.east) -- (fm.west);
-% \end{tikzpicture}
-% \end{center}
-
-\begin{minipage}{.55\linewidth}
-	\includegraphics[width=\linewidth]{chapters/06_amplitudenmodulation/figures/PMundFM.png}
 \end{minipage}\hfill
-\begin{minipage}{.42\linewidth}
-	\textbf{FM mit PM-Modulator:} $m(t)$ zuerst integrieren, dann PM.\\
-	\textbf{PM mit FM-Modulator:} $m(t)$ zuerst differenzieren, dann FM.
+\begin{minipage}[c]{.33\linewidth}
+	\textbf{Zeitverschiebung und Phase:} eine Phasenabweichung $\varphi$ entspricht einer Zeitverschiebung $\Delta T$ des Trägers:\\[4pt]
+	\fml{\varphi = 2\pi \cdot \frac{\Delta T}{T_c} = 2\pi f_c \cdot \Delta T}
+	\folge{z.\,B.\ $k_P = 2\pi \cdot \frac{t_{delay,max}}{T_c}$ (bei normiertem $\max|m| = 1$)}
 \end{minipage}
 
-\subsubsection{Kochrezept für Aufgaben}
-\begin{enumerate}
-	\setlength{\itemsep}{1pt}
-	\item \textbf{Auf Form bringen:} $x(t) = A_c\cos(\theta(t))$. Falls $x(t)$ als Summe gegeben ist, Additionstheoreme:\\
-	$\cos\alpha\cos\beta + \sin\alpha\sin\beta = \cos(\alpha-\beta)$ \qquad $\cos\alpha\cos\beta - \sin\alpha\sin\beta = \cos(\alpha+\beta)$
-	\item \textbf{Träger abtrennen:} den Term $\sim t$ als $\omega_c t$ nehmen, Rest ist $\varphi(t)$. Achtung: $f_c = \omega_c / 2\pi$, z.B. $\cos(10^8\pi t)$ $\Rightarrow$ $f_c = \qty{50}{\MHz}$.
+\subsection{Äquivalenz PM und FM}
+Am Signal allein sieht man \textbf{nicht}, ob PM oder FM vorliegt: beide haben die Form $A_c\cos(\omega_c t + \varphi(t))$. Erst die Annahme (PM mit $k_P$ oder FM mit $k_F$) legt $m(t)$ fest.
+\bildlinks[.5]{\includegraphics[width=\linewidth]{chapters/06_amplitudenmodulation/figures/PMundFM.png}}{%
+	\textbf{FM mit PM-Modulator:} $m(t)$ zuerst integrieren, dann PM.\\[4pt]
+	\textbf{PM mit FM-Modulator:} $m(t)$ zuerst differenzieren, dann FM.}
+
+\subsection{Kochrezept für Aufgaben}
+\begin{rezept}{Winkelmodulation: von $x(t)$ zu $m(t)$ und $B$}
+\begin{steps}
+	\item \textbf{Auf Form bringen:} $x(t) = A_c\cos(\theta(t))$. Falls $x(t)$ als Summe gegeben ist, Additionstheoreme: $\cos\alpha\cos\beta + \sin\alpha\sin\beta = \cos(\alpha-\beta)$, \; $\cos\alpha\cos\beta - \sin\alpha\sin\beta = \cos(\alpha+\beta)$
+	\item \textbf{Träger abtrennen:} den Term $\sim t$ als $\omega_c t$ nehmen, Rest ist $\varphi(t)$. Achtung: $f_c = \omega_c / 2\pi$, z.\,B.\ $\cos(10^8\pi t)$ $\Rightarrow$ $f_c = \qty{50}{\MHz}$.
 	\item \textbf{Momentanfrequenz:} $\omega_i(t) = \frac{\diff\theta}{\diff t}$, \; $f_i(t) = \frac{\omega_i}{2\pi}$. Konstant, linear oder sinusförmig um $f_c$?
-	\item \textbf{Hübe:} $\Delta\varphi = \max|\varphi|$, \; $\Delta\omega = \max|\varphi'|$, \; $\Delta f = \Delta\omega/2\pi$. Eintonsignal: siehe \emph{Einton-Winkelmodulation, Grössen}.
-	\item \textbf{Nachricht:} PM $\Rightarrow m = \varphi/k_P$, \; FM $\Rightarrow m = \varphi'/k_F$ (Tabelle oben).
-	\item \textbf{Bandbreite:} Carson, siehe \emph{Einton-Winkelmodulation, Bandbreite} (Eintonsignal) bzw.\ \emph{Bandbreite für beliebige $m(t)$}.
-\end{enumerate}
+	\item \textbf{Hübe:} $\Delta\varphi = \max|\varphi|$, \; $\Delta\omega = \max|\varphi'|$, \; $\Delta f = \Delta\omega/2\pi$. Eintonsignal: \ref{sec:einton_groessen}.
+	\item \textbf{Nachricht:} PM $\Rightarrow m = \varphi/k_P$, \; FM $\Rightarrow m = \varphi'/k_F$ (Tabelle PM/FM).
+	\item \textbf{Bandbreite:} Carson, \ref{sec:carson} (Eintonsignal) bzw.\ \ref{sec:bw_beliebig} (beliebiges $m(t)$).
+\end{steps}
+\end{rezept}
 
 % \paragraph{Beispiel} $x(t) = 5\cos\big(2\pi\cdot 10^6 t + 3\sin(2\pi\cdot 200\, t)\big)$
 % \begin{itemize}
@@ -93,77 +76,79 @@ Am Signal allein sieht man \textbf{nicht}, ob PM oder FM vorliegt: beide haben d
 % 	\item Carson: $B = 2(600 + 200) = \qty{1.6}{\kHz}$
 % \end{itemize}
 
-\subsubsection{Winkelmodulation ist nicht linear und ihr Spektrum S. 70}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.18\linewidth} >{\raggedright\arraybackslash}X}
+\subsection{Winkelmodulation ist nicht linear: Spektrum S. 70}
+{\renewcommand{\arraystretch}{1.5}
+\noindent\begin{tabularx}{\linewidth}{@{}l X@{}}
 	\textbf{DSB-SC (linear):} & $A_c\,(m_1 + m_2)\cos(\omega_c t) = x_{DSB1}(t) + x_{DSB2}(t)$ \quad $\checkmark$ \\
 	\textbf{PM (nicht linear):} & $A_c\cos\big(\omega_c t + k_P(m_1 + m_2)\big) \neq A_c\cos(\omega_c t + k_P m_1) + A_c\cos(\omega_c t + k_P m_2)$ \\
-\end{tabularx}\\
-Die Nachricht steckt im \emph{Argument} des Cosinus, nicht davor; entwickelt man $e^{j\varphi(t)}=1+j\varphi-\frac{\varphi^2}{2!}-j\frac{\varphi^3}{3!}+\dots$, treten alle Potenzen von $\varphi(t)$ auf (gerade im Cosinus-, ungerade im Sinusanteil). Nur der Term $-A_c\,\varphi(t)\sin(\omega_c t)$ ist linear in $\varphi$; alle höheren Potenzen sind nicht linear, erzeugen neue Frequenzen, und der Überlagerungssatz gilt nicht. Für $|\varphi(t)|\ll 1$ bleiben nur Träger und linearer Term übrig (Kleinhub), je grösser $\varphi(t)$, desto mehr Potenzen und desto breiter das Spektrum.
+\end{tabularx}}
+Die Nachricht steckt im \emph{Argument} des Cosinus, nicht davor. Potenzreihe von $e^{j\varphi(t)}$:\par
+{\centering\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{@{}r l@{}}
+	$x_{PM/FM}(t)$ & $\displaystyle = A_c \cdot \Re\left[e^{j(\omega_c t+\varphi(t))}\right] = A_c \cdot \Re\left[e^{j\omega_c t}\cdot e^{j\varphi(t)}\right]$ \\
+	& $\displaystyle = A_c \cdot \Re\left[e^{j\omega_c t}\cdot\left(1+j\varphi(t)-\frac{\varphi^2(t)}{2!}-j\frac{\varphi^3(t)}{3!}+\ldots+j^n\frac{\varphi^n(t)}{n!}\right)\right]$ \\
+	& $\displaystyle = A_c \cdot \left[\cos(\omega_c t) - \textcolor{accent2}{\varphi(t)\sin(\omega_c t)} - \frac{\varphi^2(t)}{2!}\cos(\omega_c t) + \frac{\varphi^3(t)}{3!}\sin(\omega_c t) + \ldots\right]$ \\
+\end{tabular}\par}
+\bildlinks[.38]{\includegraphics[trim=0 0 290bp 75bp,clip,width=\linewidth]{chapters/06_amplitudenmodulation/figures/spektrumWinkelmodulation.pdf}}{%
+	\folge{Trägeranteil von $A_c\cos(\omega_c t)$ bei $\omega_c$}
+	\folge{nur der Term \textcolor{accent2}{$-A_c\,\varphi(t)\sin(\omega_c t)$} ist linear in $\varphi$}
+	\folge{weitere Spektralanteile von $\varphi^n(t)$ um $\omega_c$ herum gruppiert: neue Frequenzen, Überlagerungssatz gilt nicht}
+	\folge{$|\varphi(t)|\ll 1$: nur Träger + linearer Term (Kleinhub); je grösser $\varphi(t)$, desto breiter das Spektrum}
+	\textbf{PM/FM sind nicht-lineare, d.\,h.\ exponentielle Modulationen.}}
 
-\textbf{PM und FM sind nicht-lineare bzw. exponentielle Modulationen}
+\subsection{Äquivalente Basisbanddarstellung}\label{sec:wm_basisband}
+Grundlagen: \ref{sec:basisband}. \quad Normiertes äquivalentes Basisbandsignal: \fml{x_{eq}(t) = e^{j\varphi(t)}} \; Punkte auf dem \textbf{Einheitskreis} (Amplitude konstant).
 
-\includegraphics[width=\linewidth]{chapters/06_amplitudenmodulation/figures/spektrumWinkelmodulation.pdf}
-
-\subsubsection{Äquivalente Basisbanddarstellung}
-\begin{minipage}{.45\linewidth}
-	Äquivalente Basisbanddarstellung $x_{eq}(t) = e^{j\varphi(t)}$: Punkte auf dem Einheitskreis (Amplitude konstant)
-	\newline
-
-	\includegraphics[width=.6\linewidth]{chapters/06_amplitudenmodulation/figures/PM_zeiger.png}
-\end{minipage} \hspace{.1\linewidth}
-\begin{minipage}{.45\linewidth}
-
-	Zeigerdiagramm des winkelmodulierten Trägersignals
-
-	\includegraphics[width=.6\linewidth]{chapters/06_amplitudenmodulation/figures/abbildung5_26.pdf}
+\noindent\begin{minipage}[c]{.3\linewidth}
+	\centering\includegraphics[width=.85\linewidth]{chapters/06_amplitudenmodulation/figures/PM_zeiger.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.3\linewidth}
+	\centering\includegraphics[width=.85\linewidth]{chapters/06_amplitudenmodulation/figures/abbildung5_26.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.37\linewidth}
+	\textbf{Links:} Ortskurve $x_{eq}$ = Kreisbogen.\\[3pt]
+	\textbf{Rechts:} Zeigerdiagramm des winkelmodulierten Trägers: gegenläufige Zeiger $\pm\omega_c$; bei Winkelmodulation ändern sich ihre \textbf{Phasenlagen} (blaue Doppelpfeile) relativ zum nicht-modulierten Fall.
 \end{minipage}
 
-\subsubsection{Kleinhub Winkelmodulation S. 70}
-\begin{table}[H]
-	\begin{tabularx}{\linewidth}{m{.65\linewidth} m{.35\linewidth}}
-		\begin{minipage}{\linewidth}
-				Kleinhubmodulation funktioniert in der Praxis bei ca: \efbox[linecolor=red]{$|\varphi(t)| < 0.2 \text{ rad}$} bzw. 10 bis 12 Grad. \\
-				Dann gilt: \efbox[linecolor=red]{$x_{NB\varphi M}(t) \approx A_c \cdot \cos(\omega_c t) - A_c \cdot \varphi(t)\cdot \sin(\omega_ct)$} \\
-				\textbf{Kleinhub-PM:} $x_{NBPM}(t) \approx A_c \cdot \big[\cos(\omega_c t) - \sin(\omega_c t)\cdot k_P\cdot m(t)\big]$ \\
-				\textbf{Kleinhub-FM:} $x_{NBFM}(t) \approx A_c \cdot \big[\cos(\omega_c t) - \sin(\omega_c t)\cdot k_F\cdot \textstyle\int m(\tau)\,\diff\tau\big]$ \\
-				\textbf{Demodulation:} mit kohärentem Produktdetektor\\ $\rightarrow x_{NB-PM/FM}(t)\cdot (-\sin(\omega_c t))$ \\
-				Bild rechts: äquivalente Basisbanddarstellung des Signals\\ $x_{NB-PM}(t) = 0.05 \cdot \sin(2\pi \cdot 200 t) + 1\cdot \sin(2\pi \cdot 1000 t)$\\
-				Wichtig ist nur, dass die Signalamplitude im Vergleich zur Trägeramplitude sehr klein ist (siehe Formeln zu Beginn des Kapitels)
-		\end{minipage}
-		&
-		\includegraphics[width=.8\linewidth]{chapters/06_amplitudenmodulation/figures/eqBase_NBAM.pdf}
-	\end{tabularx}
-\end{table}
+\subsection{Kleinhub-Winkelmodulation S. 70}
+\bildlinks[.25]{\includegraphics[width=.85\linewidth]{chapters/06_amplitudenmodulation/figures/eqBase_NBAM.pdf}\\{\scriptsize Basisband: $x_{NB-PM}(t) = 0.05 \cdot \sin(2\pi \cdot 200 t) + 1\cdot \sin(2\pi \cdot 1000 t)$}}{%
+	Funktioniert in der Praxis bei ca.\ \fml{|\varphi(t)| < \qty{0.2}{rad}} bzw.\ 10 bis 12 Grad. Dann gilt:\\[4pt]
+	\fml{x_{NB\varphi M}(t) \approx A_c \cdot \cos(\omega_c t) - A_c \cdot \varphi(t)\cdot \sin(\omega_ct)}\\[4pt]
+	{\renewcommand{\arraystretch}{1.7}
+	\begin{tabular}{@{}l l@{}}
+		\textbf{Kleinhub-PM:} & $x_{NBPM}(t) \approx A_c \cdot \big[\cos(\omega_c t) - \sin(\omega_c t)\cdot k_P\cdot m(t)\big]$ \\
+		\textbf{Kleinhub-FM:} & $\displaystyle x_{NBFM}(t) \approx A_c \cdot \Big[\cos(\omega_c t) - \sin(\omega_c t)\cdot k_F\cdot \int m(\tau)\diff\tau\Big]$ \\
+		\textbf{Demodulation:} & kohärenter Produktdetektor: $x_{NB-PM/FM}(t)\cdot (-\sin(\omega_c t))$ \\
+	\end{tabular}}
+	\folge{wichtig ist nur, dass die Signalamplitude im Vergleich zur Trägeramplitude sehr klein ist}}
 
-\paragraph{Spektrum S. 70}
-\includegraphics[trim=0 70bp 0 0,clip,width=.8\linewidth]{chapters/06_amplitudenmodulation/figures/spektrumNB_PM.pdf}\\[4pt]
-\efbox[linecolor=red]{$\textcolor{blue}{X_{NBPM}(\omega)} = A_c\pi \cdot [\delta(\omega-\omega_c) + \delta(\omega+\omega_c)] + j\,\dfrac{A_c k_P}{2} \cdot [M(\omega-\omega_c) - M(\omega+\omega_c)]$}\\[4pt]
-\efbox[linecolor=red]{$\textcolor{green!70!black}{X_{NBFM}(\omega)} = A_c\pi \cdot [\delta(\omega-\omega_c) + \delta(\omega+\omega_c)] + \dfrac{A_c k_F}{2} \cdot \left[\dfrac{M(\omega-\omega_c)}{\omega-\omega_c} - \dfrac{M(\omega+\omega_c)}{\omega+\omega_c}\right]$}\\[4pt]
-\textbf{Vergleich AM und NB-PM:} Qualitativ gilt für die Amplitudenspektren $|X_{AM}(\omega)| = |X_{NBPM}(\omega)|$ (Träger und 2 Seitenbänder). Bei AM sind die Seitenbänder in Phase zum Träger, bei NB-PM orthogonal dazu.
+\subsubsection{Spektrum S. 70}
+{\centering\includegraphics[trim=0 70bp 0 0,clip,width=.75\linewidth]{chapters/06_amplitudenmodulation/figures/spektrumNB_PM.pdf}\par}
+\fml{\textcolor{blue}{X_{NBPM}(\omega)} = A_c\pi \left[\delta(\omega-\omega_c) + \delta(\omega+\omega_c)\right] + j\,\frac{A_c k_P}{2} \left[M(\omega-\omega_c) - M(\omega+\omega_c)\right]}\\[4pt]
+\fml{\textcolor{green!50!black}{X_{NBFM}(\omega)} = A_c\pi \left[\delta(\omega-\omega_c) + \delta(\omega+\omega_c)\right] + \frac{A_c k_F}{2} \left[\frac{M(\omega-\omega_c)}{\omega-\omega_c} - \frac{M(\omega+\omega_c)}{\omega+\omega_c}\right]}
+\folge{\textbf{Vergleich AM und NB-PM:} qualitativ gilt $|X_{AM}(\omega)| = |X_{NBPM}(\omega)|$ (Träger und 2 Seitenbänder); bei AM sind die Seitenbänder \textbf{in Phase} zum Träger, bei NB-PM \textbf{orthogonal}}
 
-\subsubsection{Grosshub Winkelmodulation S. 71}
-WideBand Angle Modulation, siehe auch Skript Seite 67 \hspace{.3cm} \efbox[linecolor=red]{$|\varphi (t)| > 1 \text{ rad}$}
-	\begin{list}{$\bullet$}{\setlength{\itemsep}{0cm} \setlength{\parsep}{0cm} 	\setlength{\topsep}{0cm}}
-	\item nicht lineare Terme von $\varphi (t)$ nicht mehr vernachlässigbar
-	\item analytische Bestimmung des Spektrums nur noch für Eintonsignale durchführbar
-	\item Überlagerungssatz nicht mehr gültig
-	\item $x_{FM/PM}$ ist zu $m(t)$ stark nicht linear
-	\item im Spektrum treten Faltungen $M * M * \dots$ auf: das Spektrum wird breiter als $2B_m$
-\end{list}
-{\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.2\linewidth}|>{\centering\arraybackslash}p{.27\linewidth}|>{\raggedright\arraybackslash}X|}
+\subsection{Grosshub-Winkelmodulation S. 71}
+WideBand Angle Modulation (siehe auch Skript S. 67): \quad \fml{|\varphi (t)| > \qty{1}{rad}}
+\folge{nicht lineare Terme von $\varphi(t)$ nicht mehr vernachlässigbar; $x_{FM/PM}$ ist zu $m(t)$ stark nicht linear}
+\folge{Überlagerungssatz nicht mehr gültig; analytisches Spektrum nur noch für Eintonsignale}
+\folge{im Spektrum treten Faltungen $M \ast M \ast \dots$ auf: das Spektrum wird breiter als $2B_m$}
+\smallskip
+{\renewcommand{\arraystretch}{1.6}
+\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.2\linewidth}|>{\centering\arraybackslash}p{.24\linewidth}|>{\raggedright\arraybackslash}X|}
 	\hline
 	\textbf{Grösse} & \textbf{Formel} & \textbf{Significato} \\ \hline
-	Modulationsindex $\beta$ & \efbox[linecolor=red]{$\beta = \dfrac{\Delta \omega}{\omega_m} = \Delta\varphi$} & Oscillazione massima della fase (rad), \textbf{solo per un tono}. In FM $\beta\sim 1/f_m$. \\ \hline
-	Zeitverschiebung $\Delta T$ & \efbox[linecolor=red]{$\Delta T=\dfrac{1}{f_c}\cdot \dfrac{\beta}{2\pi}$} & Spostamento massimo nel tempo della portante: fase $\beta$ $\leftrightarrow$ tempo $\beta/\omega_c$. \textbf{Attenzione:} $\Delta T\neq 1/\Delta f$. $\Delta f$ è una deviazione di frequenza, non un periodo: $\Delta T=\dfrac{\Delta f}{2\pi\,f_m\,f_c}$. Per banda e $\beta$ si lavora con $\Delta f$ e $f_m$ ($\beta=\Delta f/f_m$). \\ \hline
+	Modulationsindex $\beta$ & $\displaystyle \beta = \frac{\Delta \omega}{\omega_m} = \Delta\varphi$ & oscillazione massima della fase (rad), \textbf{solo per un tono}; FM: $\beta\sim 1/f_m$ \\ \hline
+	Zeitverschiebung $\Delta T$ & $\displaystyle \Delta T=\frac{1}{f_c}\cdot \frac{\beta}{2\pi} = \frac{\Delta f}{2\pi\,f_m\,f_c}$ & spostamento massimo nel tempo della portante: fase $\beta$ $\leftrightarrow$ tempo $\beta/\omega_c$ \\ \hline
 \end{tabularx}}
+\warn{$\Delta T\neq 1/\Delta f$: $\Delta f$ è una deviazione di frequenza, non un periodo. Per banda e $\beta$ si lavora con $\Delta f$ e $f_m$ ($\beta=\Delta f/f_m$).}
 
-\subsubsection{Einton-Winkelmodulation (sinusförmiges $m(t)$)}
-\paragraph{Grössen: PM und FM beim Eintonsignal}
+\subsection{Einton-Winkelmodulation (sinusförmiges \texorpdfstring{$m(t)$}{m(t)})}\label{sec:einton}
+\subsubsection{Grössen: PM und FM beim Eintonsignal}\label{sec:einton_groessen}
 Ansatz des Skripts, so dass in beiden Fällen $\varphi(t) = \beta\sin(\omega_m t)$ herauskommt:
 
-{\renewcommand{\arraystretch}{2.1}
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.24\linewidth}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+{\renewcommand{\arraystretch}{1.9}
+\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.24\linewidth}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
 	\hline
 	& \textbf{PM:} $m(t) = A_m\sin(\omega_m t)$ & \textbf{FM:} $m(t) = A_m\cos(\omega_m t)$ \\ \hline
 	$\varphi(t)$ & $k_P A_m \sin(\omega_m t)$ & $\displaystyle \frac{k_F A_m}{\omega_m}\sin(\omega_m t)$ \\ \hline
@@ -172,93 +157,74 @@ Ansatz des Skripts, so dass in beiden Fällen $\varphi(t) = \beta\sin(\omega_m t
 	Einheiten & $[\beta]=\mathrm{rad}$, \; $[k_P]=\mathrm{rad}/[m]$, \; $[\Delta f]=\mathrm{Hz}$, \; $[\Delta\omega]=\mathrm{rad/s}$ & $[\beta]=\mathrm{rad}$, \; $[k_F]=\mathrm{rad/s}/[m]$, \; $[\Delta f]=\mathrm{Hz}$, \; $[\Delta\omega]=\mathrm{rad/s}$ \\ \hline
 \end{tabularx}}
 
-\vspace{.2cm}
-\boxedeq{
-	\varphi(t) = \beta\sin(\omega_m t) \quad\Longrightarrow\quad \Delta\varphi = \beta \qquad \Delta\omega = \beta\,\omega_m \qquad \beta = \frac{\Delta\omega}{\omega_m} = \frac{\Delta f}{f_m}
-}
-$\beta$ ist nur für Eintonsignale definiert und ist \textbf{gleich dem Phasenhub} $\Delta\varphi$.
 
-\textbf{Einheiten:} $[m]$ = Einheit von $m(t)$ (z.B.\ V). $\beta=\Delta\omega/\omega_m$ (rad/s $\div$ rad/s) $=\Delta f/f_m$ (Hz $\div$ Hz), also adimensionale Zahl (rad). Nie $\Delta f$ mit $\omega_m$ mischen.
+\par{\centering\fml{\varphi(t) = \beta\sin(\omega_m t) \quad\Longrightarrow\quad \Delta\varphi = \beta \qquad \Delta\omega = \beta\,\omega_m \qquad \beta = \frac{\Delta\omega}{\omega_m} = \frac{\Delta f}{f_m}}\par}
+\folge{$\beta$ ist nur für Eintonsignale definiert und ist \textbf{gleich dem Phasenhub} $\Delta\varphi$}
+\folge{\textbf{Einheiten:} $[m]$ = Einheit von $m(t)$ (z.\,B.\ V); $\beta=\Delta\omega/\omega_m=\Delta f/f_m$ ist eine Zahl (rad). Nie $\Delta f$ mit $\omega_m$ mischen.}
+\folge{\textbf{$k_F$ in Hz/V (o kHz/V):} $\Delta f = k_F A_m$ e $\beta_{FM}=k_F A_m/f_m$ (il $2\pi$ si semplifica; $k_F[\mathrm{rad/s/V}]=2\pi\,k_F[\mathrm{Hz/V}]$); $f_m$ e $\Delta f$ con lo stesso prefisso}
+\folge{\textbf{sin o cos:} scelta di comodo (in FM l'integrale del coseno dà un seno $\Rightarrow$ sempre $\varphi=\beta\sin(\omega_m t)$). Un'altra fase iniziale (es.\ $\sin$ in FM $\Rightarrow$ $\varphi=-\beta\cos(\omega_m t)$) cambia solo segno e fase delle righe: $\beta$, $|J_n(\beta)|$ e la banda restano uguali}
 
-\textbf{Se $k_F$ è dato in Hz/V (o kHz/V):} $\Delta f = k_F A_m$ e $\beta_{FM}=\dfrac{k_F A_m}{f_m}$ (il $2\pi$ si semplifica; $k_F[\mathrm{rad/s/V}]=2\pi\,k_F[\mathrm{Hz/V}]$). $f_m$ e $\Delta f$ con lo stesso prefisso (kHz con kHz).
-
-\textbf{Perché sin e cos?} La scelta è solo di comodo: in FM l'integrale del coseno dà un seno, quindi in entrambi i casi vale $\varphi(t)=\beta\sin(\omega_m t)$ e si usa un'unica formula. Un messaggio con un'altra fase iniziale (es. $\sin$ in FM $\Rightarrow$ $\varphi=-\beta\cos(\omega_m t)$) cambia solo segno e fase delle righe: $\beta$, $|J_n(\beta)|$ e la banda restano uguali.
-
-\paragraph{Spektrum S. 72}
-\vspace{.1cm}
-\efbox[linecolor=red]{$x_{ST} = A_c \cdot \Re (e^{j(\omega_c t + \varphi (t))}) = A_c \cdot \cos(\omega_c t + \beta \cdot \sin(\omega_mt)) = A_c \cdot \sum_{n=-\infty}^{\infty}J_n(\beta) \cdot \cos((\omega_c + n\cdot \omega_m)t)$} \\
-mit $\varphi(t) = \beta\sin(\omega_m t)$ als Phasenabweichung (PM oder FM, siehe \emph{Grössen} oben) und \\$J_n(\beta)$: Bessel Funktion erster Art und n-ter Ordnung. Spektrallinien bei $f_c \pm n f_m$ mit Amplitude $A_c\,|J_n(\beta)|$.
-
+\subsubsection{Spektrum S. 72}
+\par{\centering\fml{x_{ST}(t) = A_c \cdot \Re \left\{e^{j(\omega_c t + \varphi (t))}\right\} = A_c \cos\big(\omega_c t + \beta \sin(\omega_mt)\big) = A_c \sum_{n=-\infty}^{\infty}J_n(\beta) \cos\big((\omega_c + n \omega_m)t\big)}\par}
+\folge{$J_n(\beta)$: Besselfunktion erster Art, $n$-ter Ordnung $\Rightarrow$ Spektrallinien bei $f_c \pm n f_m$ mit Amplitude $A_c\,|J_n(\beta)|$}
 \begin{center}
 	\input{chapters/06_amplitudenmodulation/figures/bessel_spektrum.tex}
 \end{center}
 \vspace{-.3cm}
-\textbf{Eigenschaften der Bessel-Funktionen:}
-
-{\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.2\linewidth}|>{\centering\arraybackslash}p{.34\linewidth}|>{\raggedright\arraybackslash}X|}
+{\renewcommand{\arraystretch}{1.5}
+\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.2\linewidth}|>{\centering\arraybackslash}p{.34\linewidth}|>{\raggedright\arraybackslash}X|}
 	\hline
 	\textbf{Eigenschaft} & \textbf{Formel} & \textbf{Significato} \\ \hline
-	Simmetria & \efbox[linecolor=red]{$J_{-n}(\beta) = (-1)^n\cdot J_n(\beta)$} & Righe a $f_c \pm n f_m$ di pari ampiezza; segno opposto solo per $n$ dispari. \\ \hline
-	Ricorrenza & \efbox[linecolor=red]{$J_{n-1}(\beta) + J_{n+1}(\beta) = \dfrac{2n}{\beta} \cdot J_n(\beta)$} & Da $J_0$ e $J_1$ ricavi tutte le altre. \\ \hline
-	Potenza costante & \efbox[linecolor=red]{$\displaystyle \sum_{n=-\infty}^{\infty} J^2_n (\beta) = 1$} & Potenza totale fissa: passa dalla portante ($J_0^2$) alle righe. \\ \hline
-	Fase dell'armonica & \efbox[linecolor=red]{$\beta_n = \Delta T \cdot 2\pi \cdot n \cdot f_c$} & Stesso ritardo $\Delta T$: fase più grande per l'$n$-esima armonica. \\ \hline
+	Symmetrie & $J_{-n}(\beta) = (-1)^n\cdot J_n(\beta)$ & righe a $f_c \pm n f_m$ di pari ampiezza; segno opposto solo per $n$ dispari \\ \hline
+	Rekursion & $\displaystyle J_{n-1}(\beta) + J_{n+1}(\beta) = \frac{2n}{\beta} \cdot J_n(\beta)$ & da $J_0$ e $J_1$ ricavi tutte le altre \\ \hline
+	Konstante Leistung & $\displaystyle \sum_{n=-\infty}^{\infty} J^2_n (\beta) = 1$ & potenza totale fissa: passa dalla portante ($J_0^2$) alle righe \\ \hline
+	Phase der Harmonischen & $\beta_n = \Delta T \cdot 2\pi \cdot n \cdot f_c$ & stesso ritardo $\Delta T$ (riferito a $f_c$): fase più grande per l'$n$-esima armonica \\ \hline
 \end{tabularx}}
+\folge{Tabelle $J_n(\beta)$: Skript S. 74 bzw.\ S. 274 ff.}
+\folge{\textbf{Leistung:} $P=\overline{x^2(t)}$ (media del quadrato). Con $\cos^2\theta=\frac12+\frac12\cos 2\theta$ il secondo termine ha media nulla anche se $\theta$ varia $\Rightarrow$ $P=\frac{A_c^2}{2}$ per ogni $\beta$}
 
-{\small $\Delta T$: Zeitverzögerung bezogen auf Grundschwingung ($f_c$) \quad $n$: $n$-te Harmonische \quad Tabelle Skript S. 74 bzw. 274 ff.}\\[4pt]
-\textbf{Potenza del segnale:} $P=\overline{x^2(t)}$ (media del quadrato, non del segnale). Con $\cos^2\theta=\frac12+\frac12\cos 2\theta$ il secondo termine ha media nulla anche se la fase $\theta$ varia nel tempo, quindi $P=\frac{A_c^2}{2}$ per ogni $\beta$.
-
-\paragraph{Bandbreite S. 75}
-Theoretisch unendliche Bandbreite \\
-Praktisch approximation nach Carson: $J_n(\beta)\approx 0$ für $n>\beta+1$, es zählen nur die Linien bis dort. \\[2pt]
-\efbox[linecolor=red]{$B_{ST\varphi M} = 2 \cdot (\Delta f+f_m) = 2 \cdot (\beta + 1) \cdot \frac{\omega_m}{2\pi}$} (min. \qty{98}{\%} der Signalleistung)\\[4pt]
-{\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.2\linewidth}|>{\centering\arraybackslash}p{.12\linewidth}|>{\centering\arraybackslash}p{.26\linewidth}|>{\raggedright\arraybackslash}X|}
+\subsubsection{Bandbreite (Carson) S. 75}\label{sec:carson}
+Theoretisch unendliche Bandbreite. Praktisch nach \textbf{Carson}: $J_n(\beta)\approx 0$ für $n>\beta+1$, es zählen nur die Linien bis dort.
+\par{\centering\fml{B_{ST\varphi M} = 2 \cdot (\Delta f+f_m) = 2 \cdot (\beta + 1) \cdot \frac{\omega_m}{2\pi}} \quad (min.\ \qty{98}{\%} der Signalleistung)\par}
+{\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.18\linewidth}|>{\centering\arraybackslash}p{.1\linewidth}|>{\centering\arraybackslash}p{.27\linewidth}|>{\raggedright\arraybackslash}X|}
 	\hline
 	\textbf{Fall} & $\beta$ & $B_{ST\varphi M}$ & \textbf{Righe dentro $B$} \\ \hline
 	Kleinhub-$\varphi$M & $\beta \ll 1$ & $2\cdot f_m$ & Träger + 2 Seitenlinien ($n=\pm 1$) \\ \hline
 	Grosshub-$\varphi$M & $\beta \ge 1$ & $2\cdot \mathrm{round}(\beta+1)\cdot f_m$ & Träger + $\mathrm{round}(\beta+1)$ Linien per lato \\ \hline
-	Höhere Marge & $\beta \ge 1$ & $2\cdot \mathrm{round}(\beta+2)\cdot f_m$ \newline $2\cdot \mathrm{round}(\beta+3)\cdot f_m$ & Una o due righe in più per lato: meno diafonia (Frequenzmultiplex, Übersprechen) \\ \hline
+	Höhere Marge & $\beta \ge 1$ & $2\cdot \mathrm{round}(\beta+2)\cdot f_m$ bzw.\ $\mathrm{round}(\beta+3)$ & una o due righe in più per lato: meno diafonia (Frequenzmultiplex, Übersprechen) \\ \hline
 \end{tabularx}}
-{\small $\mathrm{round}$: le righe hanno indice $n$ intero, quindi si arrotonda. Kleinhub = caso $\beta\to 0$ di Carson: $2\,(0+1)\,f_m$.}\\[4pt]
+\folge{$\mathrm{round}$: le righe hanno indice $n$ intero, quindi si arrotonda. Kleinhub = caso $\beta\to 0$ di Carson: $2\,(0+1)\,f_m$}
 \textbf{Da cosa dipende $B$:}
-\begin{itemize}
-	\setlength{\itemsep}{0pt}
-	\item PM: $B_{PM}=2(k_PA_m+1)f_m\sim f_m$. Più veloce il messaggio, più banda ($\beta$ fisso, $\Delta f=\beta f_m$ cresce).
-	\item FM: $B_{FM}=2(\Delta f+f_m)$ con $\Delta f=\dfrac{k_FA_m}{2\pi}$ fisso. Grosshub ($\Delta f\gg f_m$): $B\approx 2\Delta f$, quasi indipendente da $f_m$. Kleinhub: $B\approx 2f_m$.
-\end{itemize}
+\folge{\textbf{PM:} $B_{PM}=2(k_PA_m+1)f_m\sim f_m$: più veloce il messaggio, più banda ($\beta$ fisso, $\Delta f=\beta f_m$ cresce)}
+\folge{\textbf{FM:} $B_{FM}=2(\Delta f+f_m)$ con $\Delta f=k_FA_m/2\pi$ fisso. Grosshub ($\Delta f\gg f_m$): $B\approx 2\Delta f$, quasi indipendente da $f_m$; Kleinhub: $B\approx 2f_m$}
 
-\subsubsection{Bandbreite für beliebige $m(t)$ S. 75}
-Con un messaggio qualsiasi (es. voce) non esiste un solo $\beta$: si usano il \textbf{Hubverhältnis} $D$ (\emph{Deviation Ratio}) e la banda del messaggio.
-
-\efbox[linecolor=red]{$B_{\varphi M} = 2\,(\Delta f+B_m) = 2\,(D+1)\,B_m$}
-
-{\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.22\linewidth}|>{\centering\arraybackslash}p{.24\linewidth}|>{\raggedright\arraybackslash}X|}
+\subsection{Bandbreite für beliebige \texorpdfstring{$m(t)$}{m(t)} S. 75}\label{sec:bw_beliebig}
+Con un messaggio qualsiasi (es.\ voce) non esiste un solo $\beta$: si usano il \textbf{Hubverhältnis} $D$ (\emph{Deviation Ratio}) e la banda del messaggio.
+\par{\centering\fml{B_{\varphi M} = 2\,(\Delta f+B_m) = 2\,(D+1)\,B_m} \qquad \fml{D=\frac{\Delta f}{B_m}}\par}
+{\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabular}{|l|c|l|}
 	\hline
-	\textbf{Grösse} & \textbf{Formel} & \textbf{Significato} \\ \hline
-	Hubverhältnis $D$ & $D=\dfrac{\Delta f}{B_m}$ & Hub massimo in frequenza diviso la banda del messaggio: fa da $\beta$ per un segnale qualsiasi \\ \hline
-	Hub max.\ $\Delta f$ & $[\mathrm{Hz}]$ & Spostamento massimo di frequenza, causato dal picco di $m(t)$ \\ \hline
-	Banda di $m(t)$ & $B_m$ \quad $[\mathrm{Hz}]$ & Frequenza più alta presente nel messaggio \\ \hline
-\end{tabularx}}
+	\textbf{Fall} & \textbf{Banda} & \textbf{Conta} \\ \hline
+	Kleinhub ($D\ll1$) & $B_{\varphi M}\approx 2\,B_m$ & solo $B_m$ (Hub trascurabile), come AM-DSB \\
+	Grosshub ($D>1$) & $B_{\varphi M}\approx 2\,\Delta f$ & solo l'Hub \\ \hline
+\end{tabular}}
+\folge{Grosshub: FM $\Delta f$ costante $\Rightarrow$ banda fissa; PM $\Delta f\sim B_m$ $\Rightarrow$ la banda cresce con $B_m$}
+\begin{legende}
+	$D$ & Hubverhältnis: Hub massimo / banda del messaggio, fa da $\beta$ & -- \\
+	$\Delta f$ & Hub max.: spostamento massimo di frequenza (picco di $m(t)$) & Hz \\
+	$B_m$ & banda di $m(t)$: frequenza più alta nel messaggio & Hz \\
+\end{legende}
 
-{\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.22\linewidth}|>{\centering\arraybackslash}p{.24\linewidth}|>{\raggedright\arraybackslash}X|}
-	\hline
-	\textbf{Fall} & \textbf{Banda} & \textbf{Significato} \\ \hline
-	Kleinhub ($D\ll1$, $\Delta f\ll B_m$) & $B_{\varphi M}\approx 2\,B_m$ & L'Hub è trascurabile: conta solo la banda del messaggio, come in AM-DSB \\ \hline
-	Grosshub ($D>1$, $\Delta f>B_m$) & $B_{\varphi M}\approx 2\,\Delta f$ & Conta solo l'Hub. FM: $\Delta f$ costante, banda fissa. PM: $\Delta f\sim B_m$, la banda cresce con $B_m$ \\ \hline
-\end{tabularx}}
+\subsection{Realisierung}
+Ziel: ein Grosshubsignal $x(t)=A_c\cos(\omega_c t+\varphi(t))$ mit $|\varphi|>\qty{1}{rad}$ erzeugen. Drei Wege:
 
-\subsubsection{Realisierung}
-Ziel: ein Grosshubsignal $x(t)=A_c\cos(\omega_c t+\varphi(t))$ mit $|\varphi|>1$ rad erzeugen. Drei Wege:
+\subsubsection{Direkt mit VCO (Folie 26)}
+Oszillator, dessen Frequenz von einer Spannung abhängt: \fml{\text{Steuerspannung} \sim m(t) \;\Rightarrow\; \omega_i(t)=\omega_c+k_F\,m(t)} = direkt \textbf{FM}.
+\folge{Typen: VCO, VCXO (mit Quarz, stabiler); im Schwingkreis ändert eine spannungsabhängige Kapazität (Varicap, Dioden- oder MOS-Varaktor) die Frequenz}
 
-\paragraph{Direkt mit VCO (Folie 26)}
-Ein Oszillator, dessen Frequenz von einer Spannung abhängt: \efbox[linecolor=red]{Steuerspannung $\sim m(t)$ $\Rightarrow$ $\omega_i(t)=\omega_c+k_F\,m(t)$}. Das ist direkt \textbf{FM}. \\
-Typen: VCO, VCXO (mit Quarz, stabiler). Im Schwingkreis ändert eine spannungsabhängige Kapazität (Varicap, Dioden- oder MOS-Varaktor) die Frequenz.
-
-\paragraph{Indirekt in 3 Stufen (Folie 24)}
-Idee: ein Kleinhubmodulator ist einfach, aber der Hub ist zu klein. Man \textbf{vergrössert die Phase} durch Frequenzmultiplikation und schiebt das Ergebnis dann zurück auf die gewünschte Trägerfrequenz.
+\subsubsection{Indirekt in 3 Stufen (Folie 24)}
+Idee: ein Kleinhubmodulator ist einfach, aber der Hub ist zu klein $\Rightarrow$ die Phase durch \textbf{Frequenzmultiplikation vergrössern} und das Ergebnis zurück auf die gewünschte Trägerfrequenz schieben.
 
 \begin{center}
 \begin{tikzpicture}[blk/.style={draw,rounded corners=2pt,minimum width=2.7cm,minimum height=1.1cm,align=center,font=\small},lab/.style={font=\small,align=center}]
@@ -275,47 +241,53 @@ Idee: ein Kleinhubmodulator ist einfach, aber der Hub ist zu klein. Man \textbf{
 \end{tikzpicture}
 \end{center}
 
-{\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.2\linewidth}|>{\centering\arraybackslash}p{.38\linewidth}|>{\raggedright\arraybackslash}X|}
+{\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.14\linewidth}|>{\centering\arraybackslash}p{.42\linewidth}|>{\raggedright\arraybackslash}X|}
 	\hline
 	\textbf{Stufe} & \textbf{Signal} & \textbf{Was passiert} \\ \hline
-	1. Kleinhub & $x_{NBPM}=\cos(\omega_c t+k_P m_n(t))$, \; $k_P m_n\ll 1$ & Einfacher Modulator (Folie 23), Phase noch klein. \\ \hline
-	2. $\times n$ & \efbox[linecolor=red]{$x_{WBPM}=\cos(n\,\omega_c t+n\,k_P\,m_n(t))$}, \; $n\,k_P m_n>1$ rad & Trägerfrequenz \textbf{und} Phase werden mit $n$ multipliziert. Realisierung: nicht lineare Kennlinie + Bandpass (filtert die $n$-te Harmonische), oder PLL. \\ \hline
-	3. Mixer & Träger wieder bei $\omega_c$ (oder beliebig), $\varphi(t)=n\,k_P\,m_n(t)$ & Mischen verschiebt nur die Frequenz, die Phasenabweichung bleibt erhalten. \\ \hline
+	1. Kleinhub & $x_{NBPM}=\cos(\omega_c t+k_P m_n(t))$, \; $k_P m_n\ll 1$ & einfacher Modulator (Folie 23), Phase noch klein \\ \hline
+	2. $\times n$ & \fml{x_{WBPM}=\cos(n\,\omega_c t+n\,k_P\,m_n(t))}, \; $n\,k_P m_n>\qty{1}{rad}$ & Trägerfrequenz \textbf{und} Phase mal $n$; Realisierung: nicht lineare Kennlinie + Bandpass ($n$-te Harmonische) oder PLL \\ \hline
+	3. Mixer & Träger wieder bei $\omega_c$ (oder beliebig), $\varphi(t)=n\,k_P\,m_n(t)$ & Mischen verschiebt nur die Frequenz, die Phasenabweichung bleibt \\ \hline
 \end{tabularx}}
+\folge{reicht ein $\times n$ nicht, Stufen 1--2 wiederholen (Verstärkung $n,\,n^2,\,n^3,\dots$)}
+\folge{$\times n$ multipliziert auch $\beta$ und $\Delta f$ mit $n$; die Modulationsfrequenz $f_m$ bleibt gleich}
 
-{\small Falls ein $\times n$ nicht reicht, Stufen 1--2 wiederholen (Verstärkung $n,\,n^2,\,n^3,\dots$). Merke: $\times n$ multipliziert auch $\beta$ und $\Delta f$ mit $n$, die Modulationsfrequenz $f_m$ bleibt gleich.}
-
-\paragraph{Mit IQ-Modulator (Folie 27)}
-Der IQ-Modulator mischt einen Cosinus- und einen Sinusträger mit beliebigen Signalen $i(t)$ und $q(t)$, also jede Ortskurve in der äquivalenten Basisbandebene. Für Winkelmodulation: \efbox[linecolor=red]{Ortskurve = Kreis um den Ursprung} ($i=\cos\varphi$, $q=\sin\varphi$). $i(t)$ und $q(t)$ müssen sehr genau sein, sonst schwankt die Amplitude des Trägers.
+\subsubsection{Mit IQ-Modulator (Folie 27)}
+Mischt einen Cosinus- und einen Sinusträger mit beliebigen $i(t)$ und $q(t)$ $\Rightarrow$ jede Ortskurve in der Basisbandebene. Winkelmodulation: \fml{\text{Ortskurve} = \text{Kreis um den Ursprung}} ($i=\cos\varphi$, $q=\sin\varphi$).
+\warn{$i(t)$ und $q(t)$ müssen sehr genau sein, sonst schwankt die Amplitude des Trägers.}
 
 \Needspace{20\baselineskip}
-\subsubsection{Demodulation}
-\paragraph{Phase Locked Loop (PLL)}
+\subsection{Demodulation}
+\subsubsection{Phase Locked Loop (PLL)}
 \begin{minipage}[t]{.44\linewidth}
 	\vspace{0pt}
 	\includegraphics[trim=0 0 320bp 0,clip,width=\linewidth]{chapters/06_amplitudenmodulation/figures/PLLdemod.pdf}
 \end{minipage}\hfill
 \begin{minipage}[t]{.53\linewidth}
 	\vspace{0pt}
-	\textbf{In parole semplici:} il PLL è un oscillatore (VCO) che si corregge da solo finché \emph{gira insieme al segnale}.
+	\textbf{Idee:} il PLL è un oscillatore (VCO) che si corregge da solo finché \emph{gira insieme al segnale}.
 	\begin{list}{$\bullet$}{\setlength{\itemsep}{0cm} \setlength{\parsep}{0cm} \setlength{\topsep}{2pt}\setlength{\leftmargin}{1.2em}}
 	\item \textbf{Phase-Detector:} confronta la fase del segnale con quella del VCO. VCO indietro $\to$ spinta in avanti, VCO avanti $\to$ freno.
 	\item \textbf{Loop Filter:} ammorbidisce la spinta.
 	\item \textbf{VCO:} la spinta ne cambia la frequenza, finché coincide con il segnale (\emph{locked}).
 	\end{list}
 	\textbf{Perché demodula:} se $\omega_i(t)$ sale, il VCO resta indietro e la spinta cresce. Da agganciato, la spinta è proporzionale a $\varphi'(t)$, quindi l'uscita $x_f(t)$ \emph{è il messaggio}:\\[3pt]
-	\efbox[linecolor=red]{\textbf{FM:}\; $x_f(t)\sim m(t)$} \quad \efbox[linecolor=red]{\textbf{PM:}\; $x_f(t)\sim m'(t)$}\\[3pt]
+	\efbox[linecolor=boxline]{\textbf{FM:}\; $x_f(t)\sim m(t)$} \quad \efbox[linecolor=boxline]{\textbf{PM:}\; $x_f(t)\sim m'(t)$}\\[3pt]
 	Se $\omega_i$ si allontana troppo da $\omega_c$ il VCO non segue più (Fangbereich).
 \end{minipage}
 
-\paragraph{Frequenz-Diskriminator}
-Die Amplitude des Ausgangssignals eines Frequenz-Diskriminators ist proportional zur Momentanfrequenz des Eingangssignals. $\rightarrow y_d(t) = k_d \cdot \varphi'(t)$ \\
-\textbf{PM:} $y_d(t)=k_d\cdot k_P \cdot m'(t)$ \\
-\textbf{FM:} $y_d(t) = k_d \cdot k_F \cdot m(t)$
+\subsubsection{Frequenz-Diskriminator}
+Die Amplitude des Ausgangssignals ist proportional zur \textbf{Momentanfrequenz} des Eingangssignals: \quad \fml{y_d(t) = k_d \cdot \varphi'(t)}
+\folge{PM: $y_d(t)=k_d\cdot k_P \cdot m'(t)$ \qquad FM: $y_d(t) = k_d \cdot k_F \cdot m(t)$}
 
-\paragraph{FM-Empfänger mit Frequenz-Diskriminator S. 77}
+\subsubsection{FM-Empfänger mit Frequenz-Diskriminator S. 77}
 \begin{center}
 	\input{chapters/06_amplitudenmodulation/figures/fm_empfaenger.tex}
 \end{center}
-\textbf{Begrenzer:} elimina i disturbi in ampiezza ($m(t)$ sta solo nella frequenza). \textbf{Bandpass:} toglie le armoniche create dal clipping e rigenera la sinusoide. \textbf{Differenzierer:} l'RC-Hochpass ($\omega\ll\frac{1}{RC}$, $H\approx j\omega RC$) deriva, e la frequenza istantanea $\omega_c+k_f\,m(t)$ finisce come fattore davanti al seno. \textbf{Hüllkurvendetektor:} legge quel fattore come ampiezza. Condizione $k_f\,|m(t)|<\omega_c$, così il fattore resta positivo.
+{\renewcommand{\arraystretch}{1.3}
+\noindent\begin{tabularx}{\linewidth}{@{}l X@{}}
+	\textbf{Begrenzer} & elimina i disturbi in ampiezza ($m(t)$ sta solo nella frequenza) \\
+	\textbf{Bandpass} & toglie le armoniche create dal clipping e rigenera la sinusoide \\
+	\textbf{Differenzierer} & RC-Hochpass ($\omega\ll\frac{1}{RC}$, $H\approx j\omega RC$) deriva: la frequenza istantanea $\omega_c+k_f\,m(t)$ finisce come fattore davanti al seno \\
+	\textbf{Hüllkurvendetektor} & legge quel fattore come ampiezza; condizione $k_f\,|m(t)|<\omega_c$, così il fattore resta positivo \\
+\end{tabularx}}

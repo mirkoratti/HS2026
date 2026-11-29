@@ -15,6 +15,17 @@ Wahr ist, was mit der objektiven Realität übereinstimmt
 \end{enumerate}
 
 
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ Hypothesentest}\\
+\begin{tabular}{@{}c p{0.47\linewidth} p{0.33\linewidth}@{}}
+	$H_0$ & Nullhypothese: 'nichts Besonderes' (zu widerlegen!) & \textit{kein Unterschied, fair} \\
+	$H_1$ & Alternativhypothese: genau das Gegenteil von $H_0$ &  \\
+	$\alpha$ & Signifikanzniveau: rischio di errore (Fehler 1. Art) che scelgo \textbf{prima}; area al bordo della curva sotto $H_0$ & \textit{5\,\% Niveau; Testgrösse nell'area $\Rightarrow$ $H_0$ verwerfen} \\
+	$\text{Testgrösse}$ & Messgrösse $D$, $t$, $K$ aus den Daten &  \\
+\end{tabular}
+}
+
 \subsection{Grundätzliche Testmethode}
 
 \begin{minipage}{0.35\columnwidth}
@@ -36,10 +47,7 @@ Wahr ist, was mit der objektiven Realität übereinstimmt
 
 \subsection{Vorgehen Hypothesentest}
 
-\begin{tabular}{ll}
-	$H_0$	& Nullhypothese 'nichts besonderes' (zu widerlegen!)							\\
-	$H_1$ 	& Alternativhypothese \textrightarrow\ \textbf{Genau das Gegenteil} von $H_0$
-\end{tabular}
+\textrightarrow\ Symbole: siehe Legende am Kapitelanfang
 
 
 \subsubsection{Vorgehen (!)}
@@ -134,7 +142,45 @@ Die Stichproben $X_1,\, \ldots , \, X_n \text{ und } Y_1, \, \ldots , \, Y_m$ mi
 
 $$ t = \frac{\overline{X} - \overline{Y}}{\sqrt{(n-1) S_X^2 + (m-1) S_Y^2}} \, \sqrt{\frac{n \, m \, (n+m-2)}{n+m}} $$
 
-ist $t$-verteilt mit $k = m+n-2$ Freiheitsgraden
+
+\begin{minipage}{0.45\columnwidth}
+\begin{tikzpicture}
+\begin{axis}[name=a, width=3.4cm, height=2.4cm, axis lines=middle, axis line style={-}, ticks=none,
+             xmin=-5, xmax=5, ymin=0, ymax=1.35, clip=false, title={\scriptsize $t$ klein}]
+  \addplot[blue, thick, samples=60, domain=-4.5:4.5] {exp(-(x+0.5)^2/2)};
+  \addplot[orange, thick, samples=60, domain=-4.5:4.5] {exp(-(x-0.5)^2/2)};
+  \node[blue, font=\tiny] at (axis cs:-1.4,1.2) {$\overline{X}$};
+  \node[orange, font=\tiny] at (axis cs:1.4,1.2) {$\overline{Y}$};
+\end{axis}
+\begin{axis}[at={(a.east)}, xshift=0.5cm, anchor=west, width=3.4cm, height=2.4cm, axis lines=middle, axis line style={-}, ticks=none,
+             xmin=-5, xmax=5, ymin=0, ymax=1.35, clip=false, title={\scriptsize $t$ gross}]
+  \addplot[blue, thick, samples=60, domain=-4.5:4.5] {exp(-(x+2.5)^2/2)};
+  \addplot[orange, thick, samples=60, domain=-4.5:4.5] {exp(-(x-2.5)^2/2)};
+  \node[blue, font=\tiny] at (axis cs:-2.5,1.2) {$\overline{X}$};
+  \node[orange, font=\tiny] at (axis cs:2.5,1.2) {$\overline{Y}$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.54\columnwidth}
+\small
+$t$ = Abstand der Mittelwerte in Einheiten der Streuung \\
+\textrightarrow\ $t$ klein: Zufall, $H_0$ bleibt \\
+\textrightarrow\ $|t| > t_{\rm krit}$: $H_0$ verwerfen\\
+$t_{\rm krit}$ aus t verteilung tabelle durch $\alpha$ rauslesen
+\end{minipage}
+
+\medbreak
+
+{\small\textbf{Legende \textrightarrow\ $t$-Test}\\
+\begin{tabular}{@{}c l l@{}}
+	$t$ & Testgrösse: Abstand der Mittelwerte in Einheiten der Streuung & \textit{$t$ gross $\Rightarrow$ kein Zufall} \\
+	$n, m$ & Grösse der Stichprobe $X$, $Y$ & \textit{zwei Messreihen} \\
+	$\overline{X}, \overline{Y}$ & Mittelwerte der Stichproben &  \\
+	$S_X^2, S_Y^2$ & Varianzen der Stichproben ($=\hat{\sigma}^2$ aus Kap. Schätzen) &  \\
+	$k$ & Freiheitsgrade $= m+n-2$ (nicht Anzahl wie in Kap. Katalog!) &  \\
+\end{tabular}
+}
 
 
 \subsubsection{Parameter schätzen}
@@ -178,6 +224,14 @@ ist $t$-verteilt mit $k = m+n-2$ Freiheitsgraden
 
 	$p$-Values beschreiben Wahrscheinlichkeit für Fehler 1. Art
 \end{minipage}
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ $p$-Value}\\
+\begin{tabular}{@{}c l l@{}}
+	$x$ & gemessener Wert der Testgrösse &  \\
+	$F$ & Verteilungsfunktion der Testgrösse unter $H_0$ &  \\
+\end{tabular}
+}
 
 
 \subsection[x2-Test]{$\chi^2$-Test}
@@ -194,8 +248,7 @@ Diskrete Verteilung $P(X = x_i) = p_i$ mit $n_i$ Beobachtungen für jeden Wert
 \begin{enumerate}
 	\item $H_0$: Beobachtete Häufigkeiten $n_i$ entsprechen Wahrscheinlichkeiten $p_i$ 
 	\item Messgrösse: Diskrepanz $D$
-	\item Verteilung: $\chi^2$-Verteilung mit $k = d-1$ Freiheitsgraden \\
-		$d = $ Anzahl mögliche Versuchsausgänge
+	\item Verteilung: $\chi^2$-Verteilung mit $k = d-1$ Freiheitsgraden 
 	\item Signifikanzniveau $\alpha$ wählen
 	\item Schätzen: nicht nötig
 	\item Kritischer Wert: $D_{\rm krit}$ aus der $\chi^2$-Tabelle (Abschnitt \ref{Quantilen der chi2-Verteilung})
@@ -205,17 +258,39 @@ Diskrete Verteilung $P(X = x_i) = p_i$ mit $n_i$ Beobachtungen für jeden Wert
 \vspace{0.2cm}
 
 \textbf{Einschränkung:} $n_i \geq 5$ (zentraler Grenzwertsatz)
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ $\chi^2$-Test}\\
+\begin{tabular}{@{}c l l@{}}
+	$d$ & Anzahl mögliche Versuchsausgänge & \textit{Würfel: $d = 6$} \\
+	$n$ & Totale Anzahl Versuche & \textit{$n$-mal geworfen} \\
+	$n_i$ & Wie oft Ergebnis $i$ eingetreten ist & \textit{beobachtete Häufigkeit} \\
+	$p_i$ & $P(X = x_i)$ gemäss $H_0$ & \textit{erwartete Wahrscheinlichkeit} \\
+	$D$ & Diskrepanz (Testgrösse) &  \\
+	$k$ & Freiheitsgrade $= d-1$ &  \\
+\end{tabular}
+}
 
 
 \subsubsection{Messgrösse: Diskrepanz $D$}
 
 $$ \boxed{ D = \sum\limits_{i = 1}^d \frac{(n_i - n \, p_i)^2}{n \, p_i}} $$
 
-\begin{tabular}{ll}
-	$n$ 	& Totale Anzahl Versuche 								\\
-	$n_i$ 	& Wie oft Ergebnis $i$ eingetreten ist 					\\
-	$p_i$ 	& Wahrscheinlichkeit $P(X = x_i)$ gemäss Nullhypothese 
-\end{tabular}
+{\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\columnwidth}{|c|C|C|C|C|c|}
+	\hline
+	$i$ & $p_i$ & $n_i$ & $n \, p_i$ & $n_i - n \, p_i$ & $\dfrac{(n_i - n \, p_i)^2}{n \, p_i}$ \\
+	\hline
+	$1$ & & & & & \\
+	$2$ & & & & & \\
+	$\vdots$ & & & & & \\
+	$d$ & & & & & \\
+	\hline
+	& & $n = \sum n_i$ & & & $D = \sum \uparrow$ \\
+	\hline
+\end{tabularx}
+}
 
 
 \subsection{Kolmogorov-Smirnov-Test}
@@ -237,6 +312,18 @@ $$ \boxed{ D = \sum\limits_{i = 1}^d \frac{(n_i - n \, p_i)^2}{n \, p_i}} $$
 \end{minipage}
 
 \vspace{0.2cm}
+
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ Kolmogorov-Smirnov}\\
+\begin{tabular}{@{}c l l@{}}
+	$x_j$ & $j$-ter Wert der sortierten Daten & \textit{aufsteigend sortieren} \\
+	$n$ & Anzahl Daten &  \\
+	$F$ & Verteilungsfunktion gemäss $H_0$ & \textit{gegebene Verteilung} \\
+	$F_{\text{emp}}$ & Treppenfunktion der Daten: $\frac{j}{n}$ &  \\
+	$K_n^\pm$ & grösste Abweichung $F_{\text{emp}}$ vs. $F$ (Testgrösse) &  \\
+\end{tabular}
+}
 
 Abweichung der \cor{empirischen Verteilungsfunktion} von der \cgn{Verteilungsfunktion}: 
 

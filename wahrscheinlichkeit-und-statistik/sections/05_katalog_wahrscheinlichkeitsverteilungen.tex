@@ -32,6 +32,17 @@
 \end{tabular}
 \end{center}
 
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ Allgemein}\\
+\begin{tabular}{@{}c l l@{}}
+	$X, T$ & Zufallsvariable ($T$ = Zeitpunkt eines Ereignisses) & \textit{Lebensdauer, Anzahl, Wert} \\
+	$F(x)$ & $P(X \leq x)$, Verteilungsfunktion & \textit{höchstens, bis $x$} \\
+	$\varphi(x)$ & Dichte (Fläche = Wahrscheinlichkeit) & \textit{Dichte} \\
+	$E, \var$ & Mittelwert, Streuung$^2$ & \textit{im Mittel, Streuung} \\
+\end{tabular}
+}
+
 % Platz für eigene Notizen...
 
 
@@ -100,13 +111,17 @@ $$ \cbl{P(T \leq x+y \, | \, T > x)} = \cgn{P(T \leq y)} $$
 
 	\vspace{0.3cm}
 
-	Parameter: \quad $a$, $\frac{1}{a}$
+	\end{minipage}
 
-	\vspace{0.2cm}
+\vspace{0.2cm}
 
-	$\frac{1}{a} = $ MTBF (Mean Time Between Failure) \\
-	\textbf{( \textrightarrow\ mittlere Lebensdauer)}
-\end{minipage}
+{\small\textbf{Legende \textrightarrow\ Exponential}\\
+\begin{tabular}{@{}c l l@{}}
+	$a$ & Rate: Ereignisse pro Zeit & \textit{im Mittel alle $\frac{1}{a}$} \\
+	$\frac{1}{a}$ & MTBF (Mean Time Between Failure) = mittlere Lebensdauer & \textit{mittlere Lebensdauer} \\
+	$x$ & Zeit seit Start & \textit{nach $x$ Stunden} \\
+\end{tabular}
+}
 
 
 \subsubsection{Eigenschaften der Exponentialverteilung}
@@ -162,8 +177,17 @@ $$ F(x) = 1 - e^{-a\,x} \approx a\,x $$
 \end{minipage}
 \hfill
 \begin{minipage}[c]{0.48\columnwidth}
-	$k = 1$: Exponentialverteilung
+		$k = 1$: Exponentialverteilung
 \end{minipage}
+
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ Erlang}\\
+\begin{tabular}{@{}c l l@{}}
+	$k$ & Nummer des gesuchten Ereignisses & \textit{das $k$-te} \\
+	$a, x$ & siehe Exponential & \\
+\end{tabular}
+}
 
 
 \subsubsection{Eigenschaften der Erlang-Verteilung}
@@ -207,16 +231,18 @@ $$ P( S_k \leq x \wedge S_{k+1} > x) = F_k(x) - F_{k+1}(x) \quad \text{mit } S_k
 		P_k(\lambda) 	&= e^{- \lambda} \frac{\lambda^k}{k!}
 	\end{align*}
 
-	Parameter: $\lambda = a \, x$ \\
-	(erwartete \# Ereignisse im Intervall $x$)
-\end{minipage}
+	\end{minipage}
 
 \vspace{0.2cm}
 
-\begin{tabular}{ll}
-	\cgn{$k$}		& gesuchte Anzahl Ereignisse (``genau $k$'') \\
-	\cbl{$\lambda$}	& erwartete Anzahl Ereignisse im Intervall
+{\small\textbf{Legende \textrightarrow\ Poisson}\\
+\begin{tabular}{@{}c l l@{}}
+	$\lambda$ & $= a \, x$, erwartete Anzahl Ereignisse im Intervall & \textit{im Mittel \dots\ pro \dots} \\
+	$k$ & gesuchte Anzahl Ereignisse & \textit{genau $k$} \\
+	$x$ & Länge des Intervalls & \textit{in 10 Stunden} \\
+	$a$ & Rate, siehe Exponential & \\
 \end{tabular}
+}
 
 \begin{itemize}
 	\item $n$ gleiche Objekte: $\lambda = n \cdot a \cdot x$ \textrightarrow\ nicht $p = F(x)$ eines einzelnen
@@ -285,9 +311,16 @@ Es geht um eine \textbf{Summe vieler kleiner Einflüsse}
 	Wahrscheinlichkeitsdichte $\varphi(x)$ hat:
 	$$ \boxed{ \varphi(x) = \frac{1}{\sigma \sqrt{2 \pi}} e^{- \frac{(x - \mu)^2}{2 \sigma^2}} } $$
 
-	$\mu$ \quad Erwartungswert \\
-	$\sigma$ \quad Standardabweichung 
-\end{minipage}
+	\end{minipage}
+
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ Normal}\\
+\begin{tabular}{@{}c l l@{}}
+	$\mu$ & Erwartungswert (Maximum der Kurve) & \textit{Mittelwert} \\
+	$\sigma$ & Standardabweichung (Wendepunkte bei $\mu \pm \sigma$) & \textit{Streuung} \\
+\end{tabular}
+}
 
 
 \subsubsection{Typische Werte der Normalverteilung}
@@ -663,19 +696,29 @@ $$ S_n = \frac{X_1 + \ldots + X_n}{\sqrt{n}} $$
 
 \subsection{Binomialverteilung}
 
-\textbf{Voraussetzung:} Zufallsexperiment mit \textbf{zwei} möglichen Ausgängen $A$ oder $\overline{A}$ mit \\
-Wahrscheinlichkeit $p = P(A)$
+\textbf{Voraussetzung:} Zufallsexperiment mit \textbf{zwei} möglichen Ausgängen $A$ oder $\overline{A}$
 
 
 \subsubsection{Binomialverteilung}
 
-$X =$ Anzahl Eintreten von $A$ in $n$ \textbf{unabhängigen} Durchführungen
+$n$ \textbf{unabhängige} Durchführungen
 
 $$ \boxed{ P( X = k ) = \begin{pmatrix} n \\ k \end{pmatrix} p^k (1-p)^{n-k} } $$
 
 \textbf{Notation: } $X \sim \Bi(n, p)$ \\
 Taschenrechner Binomialkoeffizient: \hp{COMB($n, \, k$)} \\
 Taschenrechner Binomialverteilung: \hp{BINOMIAL($n, \, k, \, p$)}
+
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ Binomial}\\
+\begin{tabular}{@{}c l l@{}}
+	$X$ & Anzahl Eintreten von $A$ in $n$ Durchführungen & \textit{wie oft, wie viele} \\
+	$n$ & Anzahl Versuche & \textit{$n$-mal} \\
+	$p$ & $P(A)$ pro Versuch & \textit{mit Wahrscheinlichkeit $p$} \\
+	$k$ & gesuchte Anzahl Treffer ($=m$ bei Hypergeometrisch) & \textit{genau $k$} \\
+\end{tabular}
+}
 
 
 \subsubsection{Eigenschaften der Binomialverteilung}
@@ -749,12 +792,12 @@ Für eine noch genauerere Approximation kann folgende Korrektur eingefügt werde
 
 \subsection{Approximation für \textbf{seltene} Ereignisse (Poisson)}
 
-\textbf{Voraussetzung:} Grenzwert $n \to \infty$ mit $n \cdot p = \lambda = $ erwartete Anzahl Ereignisse konstant (d.h. $p \to 0$) \\
+\textbf{Voraussetzung:} Grenzwert $n \to \infty$ mit $n \cdot p = \lambda$ konstant (d.h. $p \to 0$) \\
 \textbf{Wenn an der Prüfung \crd{SELTEN} in der Aufgabenstellung steht!!}
 
 $$ \boxed{ P(X = k) = \begin{pmatrix} n \\ k \end{pmatrix} p^k (1-p)^{n-k} = e^{- \lambda} \frac{\lambda^k}{k!} = P_{\lambda}(k) } $$
 
-Parameter: $\lambda = n \cdot p$ \quad (erwartete \# Ereignisse im Intervall $x$)
+$\lambda = n \cdot p$ \quad ($\lambda$ und $k$: siehe Legende Poisson)
 
 \vspace{0.2cm}
 
@@ -763,12 +806,22 @@ Summe von Wahrscheinlichkeiten, z.B. $P(k \leq 3)$: siehe Abschnitt \ref{sec:poi
 
 \subsection{Hypergeometrische Verteilung}
 
-\textbf{Voraussetzung:} Von $N$ Objekten sind $M$ markiert. Daraus werden $n$ Objekte zufällig ausgewählt.
+\textbf{Voraussetzung:} Ziehen \textbf{ohne Zurücklegen}
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ Hypergeometrisch}\\
+\begin{tabular}{@{}c l l@{}}
+	$N$ & Anzahl Objekte total & \textit{20 Äpfel} \\
+	$M$ & davon markiert & \textit{5 wurmstichig} \\
+	$n$ & zufällig ausgewählt (gezogen) & \textit{Stichprobe von 8} \\
+	$X$ & Anzahl markierte unter den $n$ gezogenen & \\
+	$m$ & gesuchte Anzahl markierte ($=k$ bei Binomial) & \textit{genau $m$} \\
+\end{tabular}
+}
 
 
 \subsubsection{Hypergeometrische Verteilung}
 
-$X = $ Anzahl markierte Objekte unter den zufällig ausgewählten $n$ Objekten \\
 Die Wahrscheinlichkeit, dass \textbf{genau $\boldsymbol{m}$ markierte Objekte gezogen} werden lautet:
 $$ \boxed{ P(X = m) = \frac{ \begin{pmatrix} M \\ m \end{pmatrix} \begin{pmatrix} N-M \\ n-m \end{pmatrix} }{\begin{pmatrix} N \\ n \end{pmatrix}} } $$
 \textbf{Notation: } $X \sim \mathrm{H}(N, M, n) $
@@ -946,9 +999,17 @@ $$ F(x) =  \begin{cases}
 	$\crd{\varphi(x)} = 
 	\begin{cases} 
 	\frac{1}{b-a} 	& a \leq x \leq b \\
-	0 				& \text{sonst}
+		0 				& \text{sonst}
 	\end{cases}$
 \end{minipage}
+
+\vspace{0.2cm}
+
+{\small\textbf{Legende \textrightarrow\ Gleich}\\
+\begin{tabular}{@{}c l l@{}}
+	$a, b$ & Intervallgrenzen (\textbf{nicht} die Rate $a$ der Exponentialverteilung!) & \textit{zwischen $a$ und $b$} \\
+\end{tabular}
+}
 
 
 \subsubsection{Eigenschaften der Gleichverteilung}

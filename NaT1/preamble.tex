@@ -86,7 +86,7 @@
 % ------------------------------------------------------------
 \usepackage{siunitx}
 \sisetup{
-	range-phrase = --,   % separator for value ranges, e.g. 1--5
+	range-phrase = {\,\text{--}\,},   % separator for value ranges: text en-dash (plain -- became a double minus in math)
 	range-units  = single
 }
 
@@ -95,10 +95,43 @@
 % ============================================================
 \usepackage{xcolor}
 \definecolor{primary}{HTML}{1B3A6B}   % deep blue
-\definecolor{accent}{HTML}{2FA4A9}    % teal
-\definecolor{accent2}{HTML}{E8813A}   % warm orange
+\colorlet{accent}{primary}            % one colour per summary
+\definecolor{accent2}{HTML}{E8813A}   % warm orange (only colour link in figures)
 \definecolor{lightgray}{HTML}{F4F5F7}
 \definecolor{darkgray}{HTML}{333333}
+\colorlet{barlight}{primary!18}       % light bar (Thema)
+\definecolor{boxline}{HTML}{8A8D91}   % neutral frame of formula boxes
+
+
+% ============================================================
+% BLOCK MACROS (Riscrittura 2026-11-28, palette "Ardesia" wie Elo 1)
+% ============================================================
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\definecolor{ardesia}{HTML}{4A4D52}   % Rezept-Rahmen
+\definecolor{papier}{HTML}{F6F5F1}    % Rezept-Hintergrund
+\definecolor{warncol}{HTML}{A3341B}   % Warn-Rahmen / Warntext
+\definecolor{warnback}{HTML}{FCEFEA}  % Warn-Hintergrund
+% Formel im Rahmen: \fml{...} (math, displaystyle)
+\newcommand{\fml}[1]{\efbox[linecolor=boxline]{$\displaystyle #1$}}
+% Folge / Konsequenz in einer kurzen Zeile
+\newcommand{\folge}[1]{\par{\small\textrightarrow\ #1}\par}
+% Warnzeile mit Dreieck
+\newcommand{\warnsym}{\tikz[baseline=-0.1ex]{\draw[warncol,fill=yellow!80,line width=0.35pt,line join=round] (0,1.5ex)--(0.9ex,0)--(-0.9ex,0)--cycle; \node[inner sep=0pt,font=\fontsize{5}{5}\selectfont\bfseries] at (0,0.55ex) {!};}}
+\newcommand{\warn}[1]{\par\noindent\hangindent=1.6ex\warnsym\,{\small #1}\par}
+% Rezept-Box (Vorgehen) und Warn-Box
+\newtcolorbox{rezept}[1]{colback=papier,colframe=ardesia,boxrule=0.5pt,arc=1pt,
+	left=3pt,right=3pt,top=1pt,bottom=1pt,toptitle=0.5pt,bottomtitle=0.5pt,
+	before skip=4pt,after skip=4pt,fonttitle=\bfseries\small,title={#1}}
+\newtcolorbox{warnbox}{colback=warnback,colframe=warncol,boxrule=0.5pt,arc=1pt,
+	left=3pt,right=3pt,top=1pt,bottom=1pt,before skip=4pt,after skip=4pt}
+% kompakte Schritte
+\newlist{steps}{enumerate}{1}
+\setlist[steps]{label=\textbf{\arabic*.},leftmargin=*,nosep}
+% Legende: Symbol | Name | Einheit
+\newenvironment{legende}{\par\smallskip\noindent\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}c l l@{}}\textbf{Symbol} & \textbf{Name} & \textbf{Einheit} \\ \hline}{\end{tabular}\par\smallskip}
+% Bild links (~0.37), Text rechts
+\newcommand{\bildlinks}[3][.37]{\par\noindent\begin{minipage}[c]{#1\linewidth}\centering #2\end{minipage}\hfill\begin{minipage}[c]{\dimexpr .97\linewidth-#1\linewidth\relax}\raggedright #3\end{minipage}\par}
 
 % ============================================================
 % HYPERLINKS & PDF METADATA
@@ -109,8 +142,8 @@
 	pdftitle   = {\subjectinfo},
 	colorlinks = true,
 	linkcolor  = primary,
-	urlcolor   = accent,
-	citecolor  = accent2
+	urlcolor   = primary,
+	citecolor  = primary
 }
 \author{\authorinfo}
 \title{\subjectinfo}
@@ -169,29 +202,45 @@
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
 
 % ============================================================
-% SECTION TITLES (template style: colored titles + rule under \section)
+% SECTION TITLES: Teil > Kapitel (dark bar) > Thema (light bar)
+%                 > sottotema (underlined) > paragraph (bold, unnumbered)
 % ============================================================
 \usepackage{titlesec}
 \usepackage{needspace}  % keep a heading together with the start of its content
 
-\setcounter{secnumdepth}{4}  % number headings down to \paragraph
-\setcounter{tocdepth}{2}     % but only list sections/subsections (x.x) in the TOC
+\setcounter{secnumdepth}{3}  % number headings down to \subsubsection
+\setcounter{tocdepth}{2}     % list Teile, sections and subsections in the TOC
 
-\titleformat{\section}
-	{\normalfont\Large\bfseries\color{primary}}
-	{\thesection}{0.6em}{}[{\color{accent}\titlerule[1.2pt]}]
-\titleformat{\subsection}
-	{\normalfont\large\bfseries\color{accent}}
-	{\thesubsection}{0.5em}{}
+% full-width coloured bar: #1 fill colour, #2 content
+\newcommand{\titlebar}[2]{%
+	\setlength{\fboxsep}{3pt}%
+	\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\strut #2\strut}}}
+\newcommand{\sectionbar}[1]{\titlebar{primary}{\color{white}\thesection\quad #1}}
+\newcommand{\sectionbarplain}[1]{\titlebar{primary}{\color{white}#1}}
+\newcommand{\subsectionbar}[1]{\titlebar{barlight}{\thesubsection\quad #1}}
+\newcommand{\subsectionbarplain}[1]{\titlebar{barlight}{#1}}
+
+\titleclass{\part}{straight}
+\titleformat{\part}[block]
+	{\normalfont\huge\bfseries\color{primary}}
+	{\thepart}{1em}{}[{\titlerule[2pt]}]
+
+\titleformat{\section}{\normalfont\Large\bfseries}{}{0pt}{\sectionbar}
+\titleformat{name=\section,numberless}{\normalfont\Large\bfseries}{}{0pt}{\sectionbarplain}
+\titleformat{\subsection}{\normalfont\large\bfseries}{}{0pt}{\subsectionbar}
+\titleformat{name=\subsection,numberless}{\normalfont\large\bfseries}{}{0pt}{\subsectionbarplain}
 \titleformat{\subsubsection}
-	{\normalfont\bfseries\color{accent2}}
-	{\thesubsubsection}{0.5em}{}
-\titleformat{\paragraph}
-	{\normalfont\normalsize\itshape\color{darkgray}}
-	{\theparagraph}{1em}{}
+	{\normalfont\bfseries\color{primary}}
+	{\thesubsubsection}{0.5em}{}[{\nobreak\vspace{-0.2ex}% no page break between title and rule
+		\titleline{\color{primary}\titlerule[0.5pt]}}]
+\titleformat{\paragraph}[hang]
+	{\normalfont\normalsize\bfseries}
+	{}{0pt}{}
 
+\titlespacing*{\part}{0pt}{0.5em}{0.8em}
 \titlespacing*{\section}{0pt}{1.4em}{0.8em}
-%\titlespacing*{\paragraph}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.6em}
+\titlespacing*{\paragraph}{0pt}{0.8em}{0.3em}
 
 % Reduce the vertical space LaTeX normally inserts before
 % subsections/subsubsections, for a more compact layout.
@@ -215,4 +264,6 @@
 \renewcommand\tableofcontents{%
 	\@starttoc{toc}%
 }
+% wider number column: subsection numbers reach 12.10
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.8em}}
 \makeatother

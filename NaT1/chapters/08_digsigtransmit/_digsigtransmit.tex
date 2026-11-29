@@ -19,8 +19,8 @@ Bandbreitenbedarf ist nicht explizit berechenbar, er ist abhängig von Anzahl Bi
 		4 Bit PCM 
 	\end{minipage}} \\
 	Bitrate: 				& $n\cdot f_s > 2n \cdot B_m$ \\
-	minimale Bandbreite:	& \efbox[linecolor=red]{$B_{PCM} = \frac{1}{2} \cdot n \cdot f_s > n\cdot B_m$} \\
-	effektiver Bandbreitebedarf: (weil es keine idealen Filter gibt) & \efbox[linecolor=red]{$B_{eff} > B_{PCM} > n \cdot B_{m}$}
+	minimale Bandbreite:	& \efbox[linecolor=boxline]{$B_{PCM} = \frac{1}{2} \cdot n \cdot f_s > n\cdot B_m$} \\
+	effektiver Bandbreitebedarf: (weil es keine idealen Filter gibt) & \efbox[linecolor=boxline]{$B_{eff} > B_{PCM} > n \cdot B_{m}$}
 \end{tabularx}
 
 \subsection{Pulsformfilter S. 117}
@@ -82,21 +82,16 @@ Von der Gruppe der Raised-Cosine Pulsen erfüllen nur diejenigen mit Roll-off Fa
 \subsection{Digitale Modulation von Trägersignal S. 122}
 \includegraphics{chapters/08_digsigtransmit/figures/digModCarrier.pdf}
 
-\subsection{Äquivalente Basisbanddarstellung von Bandpassignalen S. 126}
-Ein Bandpasssignal kann als Basisbandsignal aufgefasst werden, welches zur (positiven) Trägerfrequenz $+f_c$ hin verschoben wird.\\
-\boxedeq{\begin{split} x_{BP} = \Real(x_{eq}(t) \cdot e^{j\omega_ct}) = a(t)\cos(\omega_ct)-b(t)\sin(\omega_ct) \;\;\; | \;\;\; x_{eq} = a(t) +jb(t)\end{split}}
+\subsection{Basisbanddarstellung digitaler Signale S. 126}
+Grundlagen: Kapitel~\ref{sec:basisband}.
 
-$X_{BP}(\omega)$ symmetrisch zu $\omega_c \;\;\; \rightarrow \;\;\; x_{eq}(t)$ reell\\
-$X_{BP}(\omega)$ asymmetrisch zu $\omega_c \;\;\; \rightarrow \;\;\; x_{eq}(t)$ komplex
-
-\subsubsection{Basisbanddarstellung}
 Ist das Nachrichtensignal ein Rechteck, beschränkt sich die Basisbanddarstellung auf einzelne Werte in der komplexen Ebene.\\
 \includegraphics{chapters/08_digsigtransmit/figures/basisbanddarstellungen.pdf}
 
 \subsection{Quadratur Amplitudenmodulation (QAM) S. 128}
 \includegraphics{chapters/08_digsigtransmit/figures/qam.pdf}
 
-Anzahl Bit pro Symbol $= floor(\log_2(\text{Anzahl Punkte}))$ \hspace{.5cm} \efbox[linecolor=red]{$B_{QAM-rc} = f_s(1+\alpha) \;\;\; |\;\; \alpha \text{ Roll-off Faktor}$}
+Anzahl Bit pro Symbol $= floor(\log_2(\text{Anzahl Punkte}))$ \hspace{.5cm} \efbox[linecolor=boxline]{$B_{QAM-rc} = f_s(1+\alpha) \;\;\; |\;\; \alpha \text{ Roll-off Faktor}$}
 
 \subsubsection{Gray-Codierung von QAM}
 \begin{minipage}{.4\linewidth}

@@ -1,171 +1,225 @@
-\section{LTI-Systeme (S.35)}
-\begin{list}{$\bullet$}{\setlength{\itemsep}{0cm} \setlength{\parsep}{0cm} \setlength{\topsep}{0cm}} 
-	\item Lineare Systeme sind durch die Antworten auf die
-	Basissignale bestimmt.
-	\item Basissignale müssen linear unabhängig voneinander sein
-	\item Alle Eingangs-Funktionen müssen durch eine Linearkombination der
-	Basissignale darstellbar sein.\\ $\Rightarrow$ \textbf{Periode des Eingangssignals =	Anzahl Basissignale}
-\end{list}
-
-\begingroup
-\small
-\renewcommand{\arraystretch}{1.3}
-\providecommand{\ltikey}[1]{\fcolorbox{red!70!black}{white}{$#1$}}
-
-\noindent
-\begin{tabularx}{\linewidth}{|>{\bfseries}l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\hline
-Begriff & \textbf{Beschreibung} & \textbf{Zusätzliche Bemerkungen} \\
-\hline
-System &
-Eindeutige Zuordnung von Ausgang (Wirkung) und Eingang (Ursache)
-\par
-\begin{tikzpicture}[baseline=(b.base)]
-  \node[draw,minimum width=1.4cm,minimum height=0.55cm] (b) {System};
-  \draw[->] ([xshift=-0.9cm]b.west) -- node[above]{$x(t)$} (b.west);
-  \draw[->] (b.east) -- node[above]{$y(t)$} ([xshift=0.9cm]b.east);
-\end{tikzpicture}\smallskip
-&
-Übertragungswege, Filter, Verstärker, Modulatoren, Abtaster
-\par
-SISO-, MIMO-, SIMO-, MISO-Systeme \\
-\hline
-Linear &
-Linearkombination am Eingang ruft entsprechende Linearkombination am Ausgang hervor
-\par\smallskip
-\emph{\color{orange}Vorgehen:}
-\par 1.~$T[\alpha x_1 + \beta x_2]$ ausrechnen
-\par 2.~$\alpha\,T[x_1] + \beta\,T[x_2]$ ausrechnen
-\par 3.~vergleichen: gleich für alle $\alpha,\beta$?
-&
-\ltikey{T[\alpha x_1 + \beta x_2] = \alpha\,T[x_1] + \beta\,T[x_2]}
-\par\smallskip
-\ltikey{x(t) = 0 \rightarrow y(t) = 0}\; (Schnelltest)
-\par\smallskip
-Linear: RLC, DSB-AM, Abtaster
-\par
-Nicht linear: AM mit Träger $A_{DC}$ (affin) \\
-\hline
-Zeit\-invariant &
-Zeitliche Verschiebung des Eingangs ruft identische zeitliche Verschiebung am Ausgang hervor
-\par\smallskip
-\emph{\color{orange}Vorgehen:}
-\par 1.~$T[x(t-t_0)]$: $t \to t-t_0$ \textbf{nur} in $x$
-\par 2.~$y(t-t_0)$: $t \to t-t_0$ \textbf{überall}
-\par 3.~vergleichen: gleich für alle $t_0$?
-&
-\ltikey{T[x(t-t_0)] = y(t-t_0)\;\;\forall\, t_0}
-\par\smallskip
-Zeitinvariant: RLC-Netzwerke
-\par
-Zeitvariant: AM, Abtaster (Multiplikation mit fester Funktion von $t$, z.\,B.\ $\cos(\omega_c t)$, $\delta_{T_s}(t)$) \\
-\hline
-Kausal &
-Wert am Ausgang hängt nur von gegenwärtigen und/oder vergangenen Werten am Eingang ab
-&
-$y(t) = f\{x(t-t_0)\}$, \; $t_0 \geq 0$
-\par
-alle realen Systeme \\
-\hline
-\end{tabularx}
-\endgroup
-% \includegraphics[width=0.9\textwidth]{chapters/05_LTI/figures/tab_LTI.pdf}
-
-\includegraphics{chapters/05_LTI/figures/Faltung_System.pdf}
-
-\subsection{Übertragungsfunktion \texorpdfstring{$H(\omega)$}{H(ω)}}
-
-Fourier-Transformierte der Impulsantwort $h(t)$; beschreibt, wie das LTI-System jede Frequenz verstärkt und phasenverschiebt:
-\efbox[linecolor=red]{$H(\omega) = \mathcal{F}\{h(t)\} = \frac{Y(\omega)}{X(\omega)} = |H(\omega)| \cdot e^{j\varphi(\omega)}$}
-\quad mit \; $y(t) = x(t) * h(t) \;\laplace\; Y(\omega) = X(\omega) \cdot H(\omega)$.
-
-\begin{tabular}{ll}
-	$|H(\omega)|$: Amplitudengang & $\varphi(\omega) = \arg \left(H(\omega)\right)$: Phasengang.\\[1em]
-	$|H(\omega)| \, [\text{dB}] = 20 \cdot \log{|H(\omega)|}$ & 
-	$|Y(\omega)| \, [\text{dB}_R] = |X(\omega)| \, [\text{dB}_R] + |H(\omega)| \, [\text{dB}]$
-\end{tabular}
-
-
-\subsection{Verzerrungsfreies LTI-System S.39}
-Ein LTI-System ist verzerrungsfrei, wenn das Ausgangssignal nur skaliert und verzögert ist: $y(t) = k_a \cdot x(t - t_d)$. Mit dem Verschiebungssatz folgt \efbox[linecolor=red]{$H(\omega) = k_a \cdot e^{-j\omega t_d}$}.
-\begin{itemize}
-	\item \textbf{Amplitudengang konstant:} $|H(\omega)| = k_a$, damit alle Frequenzanteile gleich stark verstärkt werden.
-	\item \textbf{Phasengang linear:} $\varphi(\omega) = -t_d \cdot \omega$, damit alle Frequenzanteile um dieselbe Zeit $t_d = -\frac{\varphi(\omega)}{\omega}$ verzögert werden. Gleichwertig: die Gruppenlaufzeit $\tau_g = -\frac{d\varphi}{d\omega} = t_d$ ist konstant.
-	\item \textbf{Kausalität:} $t_d > 0$, der Phasengang fällt daher linear mit steigender Frequenz ab.
+\section{LTI-Systeme S. 35}
+\begin{itemize}[nosep,leftmargin=1.2em]
+	\item Lineare Systeme sind durch die Antworten auf die \textbf{Basissignale} bestimmt.
+	\item Basissignale müssen linear unabhängig voneinander sein.
+	\item Alle Eingangsfunktionen müssen als Linearkombination der Basissignale darstellbar sein $\Rightarrow$ \textbf{Periode des Eingangssignals = Anzahl Basissignale}.
 \end{itemize}
-In der Praxis genügt es, wenn beide Bedingungen innerhalb der Bandbreite des Signals erfüllt sind.
 
-\subsection{Dirac Impuls (Stösschen) S.13}
-\includegraphics[width=.95\linewidth]{chapters/05_LTI/figures/stoesschen.pdf}
+\subsection{Systemeigenschaften}
+\textbf{System:} eindeutige Zuordnung von Ausgang (Wirkung) und Eingang (Ursache), z.\,B.\ Übertragungswege, Filter, Verstärker, Modulatoren, Abtaster; SISO-, MIMO-, SIMO-, MISO-Systeme.
+
+\smallskip
+{\renewcommand{\arraystretch}{1.45}\small
+\noindent\begin{tabularx}{\linewidth}{|>{\bfseries}l|l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{.27\linewidth}|}
+	\hline
+	\normalsize Eigenschaft & \normalsize\textbf{Bedingung} & \normalsize\textbf{Vorgehen} & \normalsize\textbf{Beispiele} \\ \hline
+	Linear & \fml{T[\alpha x_1 + \beta x_2] = \alpha\,T[x_1] + \beta\,T[x_2]} &
+	1.~$T[\alpha x_1 + \beta x_2]$ ausrechnen\newline 2.~$\alpha\,T[x_1] + \beta\,T[x_2]$ ausrechnen\newline 3.~gleich für alle $\alpha,\beta$? &
+	linear: RLC, DSB-AM, Abtaster\newline nicht linear: AM mit Träger $A_{DC}$ (affin) \\
+	& \multicolumn{3}{l|}{Schnelltest: \fml{x(t) = 0 \;\rightarrow\; y(t) = 0} \; muss gelten} \\ \hline
+	Zeitinvariant & \fml{T[x(t-t_0)] = y(t-t_0)\;\;\forall\, t_0} &
+	1.~$T[x(t-t_0)]$: $t \to t-t_0$ \textbf{nur} in $x$\newline 2.~$y(t-t_0)$: $t \to t-t_0$ \textbf{überall}\newline 3.~gleich für alle $t_0$? &
+	zeitinvariant: RLC-Netzwerke\newline zeitvariant: AM, Abtaster (Multiplikation mit fester Funktion von $t$, z.\,B.\ $\cos(\omega_c t)$, $\delta_{T_s}(t)$) \\ \hline
+	Kausal & \fml{y(t) = f\{x(t-t_0)\},\; t_0 \geq 0} &
+	Ausgang hängt nur von gegenwärtigen und/oder vergangenen Eingangswerten ab &
+	alle realen Systeme \\ \hline
+\end{tabularx}}
+
+\subsection{Faltung und Übertragungsfunktion \texorpdfstring{$H(\omega)$}{H(w)}}
+\bildlinks[.42]{%
+	\begin{tikzpicture}[font=\small]
+		\node[draw,minimum width=1.6cm,minimum height=.9cm,align=center] (h) {$h(t)$\\ $H(\omega)$};
+		\draw[-latex] (-2.3,0) node[left,align=center]{$x(t)$\\ $X(\omega)$} -- (h.west);
+		\draw[-latex] (h.east) -- (2.3,0) node[right,align=center]{$y(t)$\\ $Y(\omega)$};
+	\end{tikzpicture}}{%
+	{\renewcommand{\arraystretch}{1.5}
+	\begin{tabular}{@{}l l@{}}
+		Zeitbereich & \fml{y(t) = h(t) \ast x(t)} \\
+		Frequenzbereich & \fml{Y(\omega) = H(\omega) \cdot X(\omega)} \\
+	\end{tabular}}
+	\folge{LTI-System kausal $\Rightarrow$ $h(t) = 0$ für $t < 0$}}
+
+\smallskip
+$H(\omega)$ ist die Fouriertransformierte der Impulsantwort $h(t)$; sie beschreibt, wie das LTI-System jede Frequenz verstärkt und phasenverschiebt:
+\par{\centering\fml{H(\omega) = \mathcal{F}\{h(t)\} = \frac{Y(\omega)}{X(\omega)} = |H(\omega)| \cdot e^{j\varphi(\omega)}}\par}
+{\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabularx}{\linewidth}{@{}l X@{}}
+	$|H(\omega)|$: \textbf{Amplitudengang} & $\varphi(\omega) = \arg \left(H(\omega)\right)$: \textbf{Phasengang} \\
+	$|H(\omega)|\,[\text{dB}] = 20 \cdot \log_{10}|H(\omega)|$ & $|Y(\omega)|\,[\text{dB}_R] = |X(\omega)|\,[\text{dB}_R] + |H(\omega)|\,[\text{dB}]$ \quad (in catena i dB si sommano) \\
+\end{tabularx}}
+
+\subsection{Verzerrungsfreies LTI-System S. 39}
+\noindent\begin{minipage}[c]{.37\linewidth}
+	\centering
+	\fml{y(t) = k_a \cdot x(t - t_d)}\\[4pt]
+	$\Downarrow$ Verschiebungssatz\\[4pt]
+	\fml{H(\omega) = k_a \cdot e^{-j\omega t_d}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.6\linewidth}
+	Ausgang nur \textbf{skaliert und verzögert}:
+	\folge{\textbf{Amplitudengang konstant:} $|H(\omega)| = k_a$, alle Frequenzanteile gleich stark verstärkt}
+	\folge{\textbf{Phasengang linear:} $\varphi(\omega) = -t_d \cdot \omega$, alle Anteile um dieselbe Zeit $t_d = -\varphi(\omega)/\omega$ verzögert; gleichwertig: Gruppenlaufzeit $\tau_g = -\diff\varphi/\diff\omega = t_d$ konstant}
+	\folge{\textbf{Kausalität:} $t_d > 0$, der Phasengang fällt linear mit steigender Frequenz}
+	\folge{Praxis: es genügt, wenn beide Bedingungen \textbf{innerhalb der Bandbreite} des Signals erfüllt sind}
+\end{minipage}
+
+\subsection{Dirac-Impuls (Stösschen) S. 13}
+\noindent\begin{minipage}[c]{.27\linewidth}
+	\fml{\delta(t) = \begin{cases} \infty & t = 0\\ 0 & \text{sonst} \end{cases}}\\[6pt]
+	\fml{\int_{-\infty}^{\infty} \delta(t)\diff t = 1}
+\end{minipage}\hfill
+\begin{minipage}[c]{.3\linewidth}
+	\centering
+	\begin{tikzpicture}[x=.5cm,y=.55cm,font=\small]
+		\draw[-latex] (-1,0) -- (1.4,0) node[below]{$t$};
+		\draw[-latex] (0,-.2) -- (0,1.8);
+		\draw[-latex,very thick,accent2] (0,0) -- (0,1.2) node[right,black]{$\delta(t)$};
+		\node[left] at (0,1.2) {\scriptsize 1};
+		\begin{scope}[xshift=1.9cm]
+			\draw[-latex] (-.6,0) -- (2.4,0) node[below]{$t$};
+			\draw[-latex] (0,-.2) -- (0,1.8);
+			\draw[-latex,very thick,accent2] (1.2,0) -- (1.2,1.2) node[right,black]{$\delta(t-t_0)$};
+			\node[below] at (1.2,0) {$t_0$};
+			\node[left] at (0,1.2) {\scriptsize 1};
+		\end{scope}
+	\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.4\linewidth}
+	\textbf{Siebeigenschaft}\\[2pt]
+	\fml{\int_{-\infty}^{\infty} \delta(t-t_0)\cdot f(t)\diff t = f(t_0)}
+\end{minipage}
+
+\smallskip
+\textbf{Zusammenhang mit dem Einheitssprung $u(t)$:} \quad $\displaystyle \delta(t) = \frac{\diff u(t)}{\diff t}$ \quad bzw. \quad $\displaystyle \int_{-\infty}^{t} \delta(\tau)\diff\tau = u(t)$
+
+\smallskip
+\textbf{Weitere Eigenschaften} des Dirac-Impulses:\\[2pt]
+{\renewcommand{\arraystretch}{1.75}
+\noindent\begin{tabularx}{\linewidth}{@{}l X|l X@{}}
+	$\delta(t)=\delta(-t)$ & gerade \glqq Funktion\grqq{} & $\delta(t-t_0) \ast f(t)=f(t-t_0)$ & Faltung \\
+	$\delta(t-t_0)=\delta(-t+t_0)$ & symmetrisch & $\delta(t-t_1) \ast \delta(t-t_2)=\delta(t-t_1-t_2)$ & Faltung \\
+	$\delta(a t)=\dfrac{1}{|a|}\,\delta(t)$ & Skalierung & $\delta(t-t_0)\, f(t)=f(t_0)\,\delta(t-t_0)$ & Abtastung \\
+	$\delta\left(\dfrac{t-t_0}{a}\right)=|a|\,\delta(t-t_0)$ & Skalierung und Verschiebung & $\displaystyle\delta(t)=\lim_{\omega\to\infty}\frac{\sin(\omega t)}{\pi t}$ & Definition \\
+\end{tabularx}}
 
 \subsection{Signalmanipulationen}
-\includegraphics[width=\textwidth]{chapters/05_LTI/figures/signalmanipulation.pdf}
+{\renewcommand{\arraystretch}{1.6}
+\noindent\begin{tabularx}{\linewidth}{|l|Y|Y|Y|Y|Y|}
+	\hline
+	& \textbf{Spiegeln} & \textbf{Strecken um Faktor $a$} & \textbf{Stauchen um Faktor $a$} & \textbf{Verschieben um $c$ nach rechts / oben} & \textbf{Verschieben um $c$ nach links / unten} \\ \hline
+	x-Achse (Abszisse) & $-f(x)$ & $f\left(\frac{1}{a}\cdot x\right)$ & $f(a\cdot x)$ & $f(x-c)$ & $f(x+c)$ \\
+	y-Achse (Ordinate) & $f(-x)$ & $a \cdot f(x)$ & $\frac{1}{a} \cdot f(x)$ & $f(x)+c$ & $f(x)-c$ \\ \hline
+\end{tabularx}}
 
-\subsection{Grundlegende Funktionen S.13}
-\includegraphics[width=\textwidth]{chapters/05_LTI/figures/grundlegende_funktionen.pdf}
+\subsection{Grundlegende Funktionen S. 13}
+\newcommand{\gfplot}[4]{% #1 Funktionsname, #2 tikz-Inhalt, #3 Definition, #4 x-Bereich
+	\begin{minipage}[t]{.24\linewidth}\centering
+		\textbf{#1}\\[2pt]
+		\begin{tikzpicture}[x=.55cm,y=.8cm,font=\scriptsize]
+			\draw[-latex] (-#4,0) -- (#4,0) node[below]{$t$};
+			\draw[-latex] (0,-1.2) -- (0,1.5);
+			#2
+		\end{tikzpicture}\\[2pt]
+		{\footnotesize #3}
+	\end{minipage}}
+\noindent
+\gfplot{Sprungfunktion}{\draw[accent2,very thick] (-1.8,0)--(0,0) (0,1)--(1.8,0|-0,1); \fill[accent2] (0,.5) circle (1.3pt); \node[left] at (0,1) {1};}{$u(t)=\begin{cases}0 & t<0\\ \tfrac12 & t=0\\ 1 & t>0\end{cases}$}{2}\hfill
+\gfplot{Signumfunktion}{\draw[accent2,very thick] (-1.8,-1)--(0,-1) (0,1)--(1.8,1); \fill[accent2] (0,0) circle (1.3pt); \node[left] at (0,1) {1}; \node[right] at (0,-1) {$-1$};}{$\operatorname{sgn}(t)=\begin{cases}-1 & t<0\\ 0 & t=0\\ 1 & t>0\end{cases}$}{2}\hfill
+\gfplot{Rampenfunktion}{\draw[accent2,very thick] (-1.8,0)--(0,0)--(1.4,1.4); \draw[dashed] (1,0)--(1,1)--(0,1); \node[below] at (1,0) {1}; \node[left] at (0,1) {1};}{$r(t)=\begin{cases}0 & t\le 0\\ t & t>0\end{cases}$}{2}\hfill
+\gfplot{Rechteckimpuls}{\draw[accent2,very thick] (-1.8,0)--(-1,0) (-1,1)--(1,1) (1,0)--(1.8,0); \fill[accent2] (-1,.5) circle (1.3pt) (1,.5) circle (1.3pt); \node[below] at (-1,0) {$-a$}; \node[below] at (1,0) {$a$}; \node[above left] at (0,1) {1};}{$p_a(t)=\begin{cases}1 & |t|<a\\ \tfrac12 & |t|=a\\ 0 & |t|>a\end{cases}$}{2}
 
-\subsection{Filtereigenschaften von LTI Systemen S.39}
-
-\begin{minipage}{.28\linewidth}
-	\begin{center}
-		\begin{tabular}{|c|c|c|}
-			\hline
-			Tiefpass & Lowpass & LPF \\
-			\hline
-			Hochpass & Highpass & HPF \\
-			\hline
-			Bandpass & Bandpass & BPF \\
-			\hline
-			Bandsperre & Bandstop & BSF \\
-			\hline
-		\end{tabular}
-	\end{center}
+\smallskip
+\noindent
+\begin{minipage}[t]{.32\linewidth}\centering
+	\textbf{Dreieckimpuls}\\[2pt]
+	\begin{tikzpicture}[x=.6cm,y=.8cm,font=\scriptsize]
+		\draw[-latex] (-2.2,0) -- (2.2,0) node[below]{$t$};
+		\draw[-latex] (0,-.3) -- (0,1.5) node[right]{$\Lambda_a(t)$};
+		\draw[accent2,very thick] (-2,0)--(-1,0)--(0,1)--(1,0)--(2,0);
+		\node[below] at (-1,0) {$-a$}; \node[below] at (1,0) {$a$}; \node[left] at (0,1) {1};
+	\end{tikzpicture}\\[2pt]
+	{\footnotesize $\Lambda_a(t)=\begin{cases}1-\dfrac{|t|}{a} & |t|<a\\ 0 & |t|\ge a\end{cases}$}
+\end{minipage}\hfill
+\begin{minipage}[t]{.64\linewidth}\centering
+	\textbf{Sincfunktion}\\[2pt]
+	\begin{tikzpicture}
+		\begin{axis}[width=\linewidth,height=3.4cm,axis lines=middle,axis line style={-latex},xmin=-13.5,xmax=13.5,ymin=-.4,ymax=1.3,
+			xtick={-6.283,-3.1416,3.1416,6.283},xticklabels={$-\frac{2\pi}{a}$,$-\frac{\pi}{a}$,$\frac{\pi}{a}$,$\frac{2\pi}{a}$},
+			ytick={1},yticklabels={$a$},tick label style={font=\scriptsize},xlabel={$t$},ylabel={$\operatorname{sinc}_a(t)$},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			every axis y label/.style={at={(current axis.above origin)},anchor=south},label style={font=\scriptsize}]
+			\addplot[accent2,very thick,samples=200,domain=-13:13] {x==0 ? 1 : sin(deg(x))/x};
+			\addplot[gray,dashed,samples=80,domain=1:13] {1/x};
+			\addplot[gray,dashed,samples=80,domain=1:13] {-1/x};
+			\addplot[gray,dashed,samples=80,domain=-13:-1] {1/x};
+			\addplot[gray,dashed,samples=80,domain=-13:-1] {-1/x};
+		\end{axis}
+	\end{tikzpicture}\\[2pt]
+	{\footnotesize $\operatorname{sinc}_a(t)=\dfrac{\sin(at)}{t}$ \qquad $\operatorname{sinc}(at)=\dfrac{\sin(at)}{at}$ \qquad Hauptkeule: Breite $\dfrac{2\pi}{a}$}
 \end{minipage}
-\begin{minipage}{.71\linewidth}
-	Ideale Filter sind \textbf{akausal} und deshalb \textbf{nicht realisierbar}. Reale Filter stellen einen Kompromiss dar:
-	\begin{list}{$\bullet$}{\setlength{\itemsep}{0cm} \setlength{\parsep}{0cm} \setlength{\topsep}{0cm}} 
-		\item Filterflankensteilheit (fianchi ripidi)
-		\item Dämpfung im Sperrbereich (buona attenuazione in banda bloccata)
-		\item Flachem Frequenzgang im Durchlassbereich (poca ondulazione in banda passante)
-		\item Linearität des Phasengangs (fase lineare)
-	\end{list}
-\end{minipage}\vspace{-1em}
+
+\subsection{Filtereigenschaften von LTI-Systemen S. 39}
+\noindent\begin{minipage}[c]{.3\linewidth}
+	{\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|l|l|l|}
+		\hline
+		Tiefpass & Lowpass & LPF \\
+		Hochpass & Highpass & HPF \\
+		Bandpass & Bandpass & BPF \\
+		Bandsperre & Bandstop & BSF \\ \hline
+	\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.67\linewidth}
+	Ideale Filter sind \textbf{akausal} und deshalb \textbf{nicht realisierbar}. Reale Filter sind ein Kompromiss aus:
+	\folge{Filterflankensteilheit (fianchi ripidi)}
+	\folge{Dämpfung im Sperrbereich (buona attenuazione in banda bloccata)}
+	\folge{flacher Frequenzgang im Durchlassbereich (poca ondulazione in banda passante)}
+	\folge{Linearität des Phasengangs (fase lineare)}
+\end{minipage}
 
 \subsubsection{Bandbreite}
-Die Bandbreite ist nur für \textbf{Tiefpass und Bandpassfilter} definiert. Bei realen Filtern wird üblicherweise die \textbf{\qty{3}{\dB} Eckfrequenz} angenommen, dabei erreicht die Amplitudendämpfung einen Wert von $k=\frac{1}{\sqrt{2}}$
+Die Bandbreite ist nur für \textbf{Tiefpass- und Bandpassfilter} definiert. Bei realen Filtern wird üblicherweise die \textbf{\qty{3}{dB}-Eckfrequenz} angenommen: dort erreicht die Amplitudendämpfung $k=\frac{1}{\sqrt{2}}$.
 
-\begin{minipage}{.74\columnwidth}
-	\includegraphics{chapters/05_LTI/figures/tiefbandpassbandbreite.pdf}
+\noindent\begin{minipage}[c]{.6\linewidth}
+	\centering
+	\begin{tikzpicture}[x=.5cm,y=.9cm,font=\scriptsize]
+		\draw[-latex] (0,0) -- (6.5,0) node[below]{$\omega$};
+		\draw[-latex] (0,-.2) -- (0,1.6) node[right]{$|H(\omega)|$};
+		\draw[dashed] (0,1) -- (5.5,1); \node[left] at (0,1) {$-3$\,dB};
+		\draw[accent2,very thick] (0,1.2) -- (2.2,1.17) to[out=-5,in=125] (3.2,1) to[out=-55,in=160] (6,.15);
+		\draw (3.2,.05)--(3.2,-.05) node[below]{$\omega_c$};
+		\node[draw=boxline] at (3,-.75) {$W = \omega_c$};
+		\begin{scope}[xshift=4cm]
+			\draw[-latex] (0,0) -- (8,0) node[below]{$\omega$};
+			\draw[-latex] (0,-.2) -- (0,1.6) node[right]{$|H(\omega)|$};
+			\draw[dashed] (0,1) -- (7.5,1); \node[left] at (0,1) {$-3$\,dB};
+			\draw[accent2,very thick] (.6,.1) to[out=60,in=-120] (2,1) to[out=60,in=180] (3,1.2) -- (5,1.2) to[out=0,in=120] (6,1) to[out=-60,in=120] (7.4,.1);
+			\draw (2,.05)--(2,-.05) node[below]{$\omega_1$};
+			\draw (4,.05)--(4,-.05) node[below]{$\omega_c$};
+			\draw (6,.05)--(6,-.05) node[below]{$\omega_2$};
+			\node[draw=boxline] at (4,-.75) {$W = \omega_2 - \omega_1$};
+		\end{scope}
+	\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.38\linewidth}
+	\fml{|H(\omega_c)| = \frac{\sqrt{2}}{2} \cdot |H(0)|}\\[4pt]
+	\fml{|H(\omega_c)|_{dB} = |H(0)|_{dB} - \qty{3}{dB}}
+	\folge{risolvere per $\omega_c$}
 \end{minipage}
-\begin{minipage}{0.25\columnwidth}
-	\[\lvert H(\omega_c) \rvert = \frac{\sqrt{2}}{2} \cdot \lvert H(0) \rvert\]
-	\[\lvert H(\omega_c) \rvert_{\rm dB} = \lvert H(0) \rvert_{\rm dB} - 3 dB\]
-	Risolvere per $\omega_c$\medskip
-	
+
+\smallskip
+Standardformen: \quad $\displaystyle H_{\mathrm{LPF}}(\omega)=\frac{H_0}{1+j\,\omega/\omega_c}$ \qquad $\displaystyle H_{\mathrm{HPF}}(\omega)=H_\infty\,\frac{j\,\omega/\omega_c}{1+j\,\omega/\omega_c}$ \qquad $\displaystyle |H|_{dB} = 20 \cdot \log\left(\frac{\omega}{\omega_c}\right)$
+
+\subsection{Quadraturfilter, Hilberttransformation S. 43}\label{sec:hilbert}
+Der Quadraturfilter ist ein \textbf{Allpass}: er lässt die Amplitude unverändert und dreht nur die Phase um eine Viertelperiode $-\frac{\pi}{2}$.
+\folge{grosse Verzögerung für tieffrequente, kleine für hochfrequente Anteile}
+\smallskip
+\noindent\begin{minipage}[c]{.4\linewidth}
+	\fml{H(\omega) = -j \cdot \operatorname{sgn}(\omega) = \begin{cases} e^{-j\pi /2} & \omega > 0\\ e^{+j\pi /2} & \omega < 0 \end{cases}}\\[6pt]
+	\fml{h(t) = \frac{1}{\pi t}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.58\linewidth}
+	\textbf{Hilberttransformierte:}\\[4pt]
+	$\displaystyle \hat{x}(t) = x(t) \ast \frac{1}{\pi t} = \frac{1}{\pi} \int_{-\infty}^{+\infty} \frac{x(\tau)}{t-\tau}\diff\tau$\\[6pt]
+	$\displaystyle \hat{X}(\omega) = X(\omega) \cdot H(\omega) = -j \cdot \operatorname{sgn}(\omega) \cdot X(\omega)$
 \end{minipage}
-\[|H|_{dB} = 20 \cdot \log\left(\frac{\omega}{\omega_c}\right) \qquad \text{Forme standard:} \quad
-H_{\mathrm{LPF}}(\omega)=\frac{H_0}{1+j\,\omega/\omega_c},\quad
-H_{\mathrm{HPF}}(\omega)=H_\infty\,\frac{j\,\omega/\omega_c}{1+j\,\omega/\omega_c}
-\]
-
-\subsection{Quadraturfilter, Hilberttransformation S. 43}
-Der Quadraturfilter ist ein Allpassfilter, dieser lässt die Amplitude unverändert und dreht nur die Phase um eine viertel Periode $-\frac{\pi}{2}$. Es resultiert eine grosse Verzögerung für tieffrequente Anteile und eine kleine für hochfrequente Anteile.
-
-\vspace{.03cm}
-\begin{minipage}{.5\linewidth}
-\efbox[linecolor=red]{$H(\omega) = -j \cdot sgn(\omega) = \left\{
-	\begin{matrix}
-		e^{-j\pi /2} \;\; \omega > 0\\
-		e^{+j\pi /2} \;\; \omega < 0
-	\end{matrix}
-	\right.$}
-\end{minipage}
-\begin{minipage}{.5\linewidth}
-	\vspace{.03cm}
-	\hspace{.01cm}
-	\efbox[linecolor=red]{$h(t) = \frac{1}{\pi \cdot t}$}
-\end{minipage}\medbreak
-
-\[\hat{x}(t) = x(t) * \frac{1}{\pi t} = \frac{1}{\pi} \int_{-\infty}^{+\infty} \frac{x(\tau)}{t-\tau}\, d\tau 
-\qquad 
-\hat{X}(\omega) = X(\omega) \cdot H(\omega) = -j \cdot \operatorname{sgn}(\omega) \cdot X(\omega)\]

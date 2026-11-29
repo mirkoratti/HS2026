@@ -31,25 +31,47 @@
 	\pagestyle{fancy}
 	\renewcommand{\footrulewidth}{0.4pt}  % enable thin footer rule (0pt in preamble)
 
-	\tableofcontents
+	\begin{multicols}{2}
+		\small
+		\tableofcontents
+	\end{multicols}
 	\newpage
 
 	% ------------------------------------------------------------
-	% Main Chapters (Nachrichtentechnik 1)
+	% Teil I - Grundlagen
 	% ------------------------------------------------------------
-	\input{chapters/02_Klassifizierung/_Klassifizierung}         % 02 - Signal classification
-	\input{chapters/03_Signale/_Signale}                         % 03 - Signals
-	\input{chapters/04_Fourier/_fourier}                         % 04 - Fourier analysis
-	\input{chapters/05_LTI/_LTI}                                 % 05 - LTI systems
-	\input{chapters/06_amplitudenmodulation/_amplitudenmodulation} % 06 - Amplitude modulation
-	\input{chapters/07_digsig/_digsig}                           % 07 - Digital signals
-	\input{chapters/08_digsigtransmit/_digsigtransmit}           % 08 - Digital signal transmission
+	\part{Grundlagen}
+	\input{chapters/03_Signale/_Signale}                         % Signals
+	\input{chapters/04_Fourier/_fourier}                         % Fourier analysis
+	\input{chapters/05_LTI/_LTI}                                 % LTI systems
+	\newpage
+
+	% ------------------------------------------------------------
+	% Teil II - Analoge Modulation
+	% ------------------------------------------------------------
+	\part{Analoge Modulation}
+	\input{chapters/06_amplitudenmodulation/_amplitudenmodulation}
+
+	% ------------------------------------------------------------
+	% Teil III - Digitale Übertragung
+	% ------------------------------------------------------------
+	\part{Digitale Übertragung}
+	\input{chapters/07_digsig/_digsig}                           % Digital signals
+	\input{chapters/08_digsigtransmit/_digsigtransmit}           % Digital signal transmission
+	\newpage
+
+	% ------------------------------------------------------------
+	% Anhang
+	% ------------------------------------------------------------
+	\part{Anhang}
+	\input{chapters/02_Klassifizierung/_Klassifizierung}         % Classification of systems
+
 	% ------------------------------------------------------------
 	% Reference Table (Landscape)
 	% ------------------------------------------------------------
 	\begin{landscape}
 		\section{Fancy Tabelle}
-		\includegraphics{chapters/figures/fancytabelle.pdf}
+		\includegraphics[width=\linewidth,height=.9\textwidth,keepaspectratio]{chapters/figures/fancytabelle.pdf}
 	\end{landscape}
 	
 	% ------------------------------------------------------------
@@ -57,7 +79,9 @@
 	% ------------------------------------------------------------
 	\section{Idiotenseite}
 	\input{idiotenseite/elektrotechnik/subsections/signalformen}
+	\titlespacing*{\subsection}{0pt}{0.3em}{0.3em}% tighter bars: trigo fits on one page
 	\input{idiotenseite/trigo/trigoInclude}
+	\titlespacing*{\subsection}{0pt}{1.2em}{0.6em}% back to the preamble values
 	\input{idiotenseite/diverses/subsections/kurven}
 	\input{idiotenseite/elektrotechnik/subsections/zeitabhaengigeGroesse}
 

@@ -70,6 +70,10 @@ $$ \boxed{ h(t) \, \laplace \, H(s) } $$
 Das Ausgangssignal berechnet sich als: 
 $$ \boxed{ y(t) = h(t) * x(t) \, \laplace \, Y(s) = H(s) \cdot X(s) } $$
 
+\fcolorbox{blue}{white}{\parbox{0.97\columnwidth}{
+$H(s) = \frac{Y(s)}{X(s)}$ gilt nur für Anfangswerte $= 0$ (System in Ruhe). \\
+Mit Anfangswerten: $Y(s) = H(s) \cdot X(s) + Y_{\text{frei}}(s)$ \quad ($Y_{\text{frei}}$ aus $y(0)$, $\dot{y}(0)$)}}
+
 
 \subsubsection{Zusammenhang Impulsantwort \& Einheitssprungantwort}
 

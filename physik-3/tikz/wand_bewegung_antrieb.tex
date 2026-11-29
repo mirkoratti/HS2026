@@ -1,0 +1,47 @@
+% Reflexion an der Wand (Z_2 = unendlich), Momentaufnahme beim Aufprall
+% links: Bewegung (r = -1, Summe an der Wand 0)   rechts: Antrieb (r = +1, Summe 2 h)
+% h(x) = exp(-((x+0.6)/0.8)^2),  r(x) = +/- exp(-((x-0.6)/0.8)^2)
+\begin{tikzpicture}[>=Latex, x=1cm, y=0.85cm,
+    h/.style={red!80!black, thick},
+    r/.style={green!50!black, thick},
+    s/.style={purple, densely dashed, very thick},
+    smooth, samples=100, font=\footnotesize]
+
+  % ---- links: Bewegung ----
+  \begin{scope}
+    \fill[gray!35] (0,-1.1) rectangle (0.9,1.5);
+    \draw[gray] (-3,0) -- (0,0);
+    \draw[thick] (0,-1.1) -- (0,1.5);
+    \draw[h] plot[domain=-3:0] (\x, {exp(-((\x+0.6)/0.8)^2)});
+    \draw[r] plot[domain=-3:0] (\x, {-exp(-((\x-0.6)/0.8)^2)});
+    \draw[s] plot[domain=-3:0] (\x, {exp(-((\x+0.6)/0.8)^2) - exp(-((\x-0.6)/0.8)^2)});
+    \draw[h, ->] (-2.9,0.7) -- (-2.2,0.7) node[midway, above] {h};
+    \draw[r, <-] (-2.9,-0.7) -- (-2.2,-0.7) node[midway, below] {r};
+    \draw[red!80!black, fill=white] (0,0.5698) circle (1.8pt);
+    \draw[green!50!black, fill=white] (0,-0.5698) circle (1.8pt);
+    \fill[purple] (0,0) circle (2.2pt);
+    \node[anchor=west] at (0.08,0) {$0$};
+    \node[anchor=south] at (-1.05,1.6) {\textbf{Bewegung} $\xi, v, i$};
+    \node[anchor=north, align=center] at (-1.05,-1.2) {Phasensprung:\\al muro si cancella};
+  \end{scope}
+
+  % ---- rechts: Antrieb ----
+  \begin{scope}[shift={(4.7,0)}]
+    \fill[gray!35] (0,-1.1) rectangle (0.9,1.5);
+    \draw[gray] (-3,0) -- (0,0);
+    \draw[thick] (0,-1.1) -- (0,1.5);
+    \draw[h] plot[domain=-3:0] (\x, {exp(-((\x+0.6)/0.8)^2)});
+    \draw[r] plot[domain=-3:0] (\x, {exp(-((\x-0.6)/0.8)^2)});
+    \draw[s] plot[domain=-3:0] (\x, {exp(-((\x+0.6)/0.8)^2) + exp(-((\x-0.6)/0.8)^2)});
+    \draw[h, ->] (-2.9,0.7) -- (-2.2,0.7) node[midway, above] {h};
+    \draw[r, <-] (-2.9,-0.5) -- (-2.2,-0.5) node[midway, below] {r};
+    \draw[red!80!black, fill=white] (0,0.5698) circle (1.8pt);
+    \fill[purple] (0,1.1396) circle (2.2pt);
+    \node[anchor=west] at (0.08,1.14) {$2\times$};
+    \node[anchor=south] at (-1.05,1.6) {\textbf{Antrieb} $p, U, E$};
+    \node[anchor=north, align=center] at (-1.05,-1.2) {kein Phasensprung:\\al muro si accumula};
+  \end{scope}
+
+  \node[anchor=north, font=\scriptsize] at (1.3,-2.15)
+    {\textcolor{red!80!black}{h} einfallend \quad \textcolor{green!50!black}{r} reflektiert \quad \textcolor{purple}{h+r} Summe \quad grau: Wand ($Z_2 = \infty$)};
+\end{tikzpicture}

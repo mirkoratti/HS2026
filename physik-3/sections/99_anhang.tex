@@ -150,6 +150,43 @@ Differenz und Produkt $\rightarrow$ $u$ fällt weg:
 $$ \boxed{ v = \frac{L\,(t_2 - t_1)}{2\,t_1 t_2 \cos\alpha} } $$
 
 
+\subsection{Dünne Schichten (Interferenz in Reflexion)}\label{DuenneSchichten}
+
+\begin{minipage}[c]{0.42\columnwidth}
+    \resizebox{\linewidth}{!}{\input{tikz/duenne_schicht.tex}}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.55\columnwidth}
+    Winkel in der Schicht:
+    $$ \sin\beta = \frac{n_1}{n_2}\,\sin\alpha $$
+    Gangunterschied:
+    $$ \boxed{ \Delta = 2\, n_2\, d \cos\beta } $$
+\end{minipage}
+
+\smallskip
+\textbf{Phasensprünge zählen:} Sprung, wenn der $n$ dahinter grösser ist \\
+(oben: $n_2 > n_1$\,? \quad unten: $n_3 > n_2$\,?)
+
+\renewcommand{\arraystretch}{1.5}
+\begin{center}
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Sprünge} & \textbf{Auslöschung}                            & \textbf{Verstärkung}                            \\
+        \midrule
+        $1$              & $\Delta = m\,\lambda$                           & $\Delta = \left(m+\tfrac{1}{2}\right)\lambda$ \\
+        $0$ oder $2$     & $\Delta = \left(m+\tfrac{1}{2}\right)\lambda$ & $\Delta = m\,\lambda$                           \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+\renewcommand{\arraystretch}{1}
+
+$$ d = \frac{\Delta}{2\, n_2 \cos\beta} \qquad\qquad m = 0, 1, 2, \ldots $$
+
+{\small \textrightarrow\ minimale Dicke: kleinstes $m$ mit $d > 0$ \\
+\textrightarrow\ senkrechter Einfall: $\cos\beta = 1$ \\
+\textrightarrow\ $\lambda$: Wellenlänge in Luft / Vakuum}
+
+
 \subsection{Trigonometrie}
 
 \begingroup

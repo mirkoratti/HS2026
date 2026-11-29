@@ -1,131 +1,125 @@
-\subsection{Fourierreihe S.23}
+\subsection{Fourierreihe S. 23}
+Die Fourierreihe funktioniert nur mit \textbf{periodischen} Signalen.
 
-Fourierreihe funktioniert nur mit \textbf{periodischen} Signalen.
-
-\begin{table}[H]
-	\setcellgapes{6pt}
-	\begin{tabularx}{\textwidth}{|Y|Y|Y|}
-		\hline
-		\gape{\textbf{Trigonometrische Form}} &
-		\gape{\textbf{Harmonische Form}} &
-		\gape{\textbf{Komplexe Form}} \\
-		\hline
-		\gape{$\displaystyle x(t)=\frac{a_{0}}{2}+\sum_{n=1}^{\infty}a_{n}\cos(n\omega_{0}t)+b_{n}\sin(n\omega_{0}t)$} &
-		\gape{$\displaystyle x(t)=A_{0}+\sum_{n=1}^{\infty}A_{n}\cos(n\omega_{0}t+\varphi_{n})$} &
-		\gape{$\displaystyle x(t)=\sum_{n=-\infty}^{\infty}c_{n}e^{jn\omega_{0}t}$} \\
-		\hline
-		\gape{$\displaystyle \omega_{0}=\frac{2\pi}{T}$} &
-		\gape{$\displaystyle \omega_{0}=\frac{2\pi}{T}$} &
-		\gape{$\displaystyle \omega_{0}=\frac{2\pi}{T}$} \\
-		\hline
-		\gape{$\displaystyle a_{0}=\frac{2}{T}\cdot\int_{0}^{T}x(t)\diff t$} &
-		\gape{$\displaystyle A_{0}=\frac{a_{0}}{2}$} &
-		\gape{$\displaystyle c_{n}=\frac{1}{T}\cdot\int_{0}^{T}x(t)\cdot e^{-jn\omega_{0}t}\diff t$} \\
-		\hline
-		\gape{$\displaystyle a_{n}=\frac{2}{T}\cdot\int_{0}^{T}x(t)\cdot\cos(n\omega_{0}t)\diff t$} &
-		\gape{$\displaystyle A_{n}=\sqrt{a_{n}^{2}+b_{n}^{2}}$} &
-		\gape{$\displaystyle c_{n}=\frac{a_{n}-jb_{n}}{2}$} \\
-		\hline
-		\gape{$\displaystyle b_{n}=\frac{2}{T}\cdot\int_{0}^{T}x(t)\cdot\sin(n\omega_{0}t)\diff t$} &
-		\gape{$\displaystyle \varphi_{n}=\arg\left(a_{n}-jb_{n}\right)$} &
-		\gape{$\displaystyle c_{-n}=\frac{a_{n}+jb_{n}}{2}$} \\
-		\hline
-	\end{tabularx}
-\end{table}
-
-\subsubsection{Koeffizienten berechnen}
-\begin{center}
-\efbox[linecolor=red, leftline=true, rightline=true, topline=true, bottomline=true]{
-	\begin{tabular}{p{8cm}p{8cm}}
-		$a_n = c_n + \bar{c_n} = 2\Re(c_n) = A_n \cos(\varphi_n)$ &
-		$b_n = j(c_n - \bar{c_n})= -2\Im(c_n) = -A_n \sin(\varphi_n)$ \\
-		$c_n = \frac{a_n-jb_n}{2} = \frac{A_n}{2} e^{j\varphi_n} = \frac{1}{T}F(n \omega_0)$ &
-		$c_{-n} = \overline{c_n} = \frac{a_n+jb_n}{2} = \frac{A_n}{2} e^{-j\varphi_n}$ \\
-		$A_n = 2|c_n| = \sqrt{a_n^2+b_n^2}$ & $\varphi_n =  \arg(c_n)$ oder unten $\downarrow$\\
-\end{tabular}}
-\end{center}
-\begin{center}
-{\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}c l l@{}}
-	\textbf{Grösse} & \textbf{Bedeutung} & \textbf{Einheit} \\
+\medskip
+{\setcellgapes{5pt}\makegapedcells
+\noindent\begin{tabular}{|>{\centering\arraybackslash}p{.39\linewidth}|>{\centering\arraybackslash}p{.27\linewidth}|>{\centering\arraybackslash}p{.27\linewidth}|}
 	\hline
-	$T$ & periodo del segnale & s \\
-	$\omega_0$ & Grundkreisfrequenz: $\omega_0 = 2\pi/T$ & rad/s \\
-	$n$ & numero dell'armonica, frequenza $n\omega_0$ & -- \\
-	$a_n$, $b_n$ & parti coseno e seno (reali) & come $x$ \\
-	$A_0 = c_0$ & Gleichanteil, valore medio (può essere negativo) & come $x$ \\
-	$A_n$ & ampiezza dell'armonica $n \geq 1$, mai negativa & come $x$ \\
-	$\varphi_n$ & fase dell'armonica $n$ & rad \\
-	$c_n$, $c_{-n}$ & coefficienti complessi ($x$ reale: coniugati) & come $x$ \\
-	$F(\omega)$ & Fouriertransformierte di un solo periodo & come $x \cdot$ s \\
+	\textbf{Trigonometrische Form} & \textbf{Harmonische Form} & \textbf{Komplexe Form} \\ \hline
+	$\displaystyle x(t)=\frac{a_{0}}{2}+\sum_{n=1}^{\infty}a_{n}\cos(n\omega_{0}t)+b_{n}\sin(n\omega_{0}t)$ &
+	$\displaystyle x(t)=A_{0}+\sum_{n=1}^{\infty}A_{n}\cos(n\omega_{0}t+\varphi_{n})$ &
+	$\displaystyle x(t)=\sum_{n=-\infty}^{\infty}c_{n}e^{jn\omega_{0}t}$ \\ \hline
+	\multicolumn{3}{|c|}{$\displaystyle \omega_{0}=\frac{2\pi}{T}$ \quad (für alle drei Formen)} \\ \hline
+	$\displaystyle a_{0}=\frac{2}{T}\int_{0}^{T}x(t)\diff t$ &
+	$\displaystyle A_{0}=\frac{a_{0}}{2}$ &
+	$\displaystyle c_{n}=\frac{1}{T}\int_{0}^{T}x(t)\, e^{-jn\omega_{0}t}\diff t$ \\ \hline
+	$\displaystyle a_{n}=\frac{2}{T}\int_{0}^{T}x(t)\cos(n\omega_{0}t)\diff t$ &
+	$\displaystyle A_{n}=\sqrt{a_{n}^{2}+b_{n}^{2}}$ &
+	$\displaystyle c_{n}=\frac{a_{n}-jb_{n}}{2}$ \\ \hline
+	$\displaystyle b_{n}=\frac{2}{T}\int_{0}^{T}x(t)\sin(n\omega_{0}t)\diff t$ &
+	$\displaystyle \varphi_{n}=\arg\left(a_{n}-jb_{n}\right)$ &
+	$\displaystyle c_{-n}=\frac{a_{n}+jb_{n}}{2}$ \\ \hline
 \end{tabular}}
+
+\subsubsection{Koeffizienten umrechnen}
+{\renewcommand{\arraystretch}{2.1}
+\noindent\begin{tabularx}{\linewidth}{@{}l X l X@{}}
+	$a_n$ & $\displaystyle = c_n + \overline{c_n} = 2\Re(c_n) = A_n \cos(\varphi_n)$ &
+	$b_n$ & $\displaystyle = j(c_n - \overline{c_n})= -2\Im(c_n) = -A_n \sin(\varphi_n)$ \\
+	$c_n$ & $\displaystyle = \frac{a_n-jb_n}{2} = \frac{A_n}{2}\, e^{j\varphi_n} = \frac{1}{T}F(n \omega_0)$ &
+	$c_{-n}$ & $\displaystyle = \overline{c_n} = \frac{a_n+jb_n}{2} = \frac{A_n}{2}\, e^{-j\varphi_n}$ \\
+	$A_n$ & $\displaystyle = 2|c_n| = \sqrt{a_n^2+b_n^2}$ &
+	$\varphi_n$ & $\displaystyle = \arg(c_n)$ \quad oder Tabelle unten \\ \hline
+\end{tabularx}}
 
 \smallskip
-\textcolor{red}{\textbf{Achtung Skript:}} i suoi $u_n$, $v_n$ sono i nostri $a_n$, $b_n$.
-I suoi $a_n$, $b_n$ sono Re e Im di $c_n$, cioè $u_n/2$ e $-v_n/2$.
-\end{center}
-\textbf{Berechnung von $\varphi_n$ aus $a_n$ und $b_n$}\\
-\begin{tabular}{p{4cm}p{4cm}p{3cm}p{3.5cm}}
-	$a_n> 0:$ & $\varphi_n = -\arctan(\frac{b_n}{a_n})$ &
-	$a_n<0:$ &	$\varphi_n = -\arctan(\frac{b_n}{a_n}) + \pi$\\
-	$a_n = 0 \wedge b_n > 0:$ &	$\varphi_n = -\frac{\pi}{2}$ &
-	$a_n = 0 \wedge b_n < 0:$ &	$\varphi_n = \frac{\pi}{2}$\\
-	$a_n = 0 \wedge b_n = 0:$ &	$\varphi_n = \text{nicht definiert}$
-\end{tabular}
+\noindent\begin{minipage}[t]{.4\linewidth}
+	\textbf{$\varphi_n$ aus $a_n$ und $b_n$}\\[2pt]
+	{\renewcommand{\arraystretch}{1.9}
+	\begin{tabular}{@{}l l@{}}
+		$a_n > 0$ & $\displaystyle \varphi_n = -\arctan\left(\frac{b_n}{a_n}\right)$ \\
+		$a_n < 0$ & $\displaystyle \varphi_n = -\arctan\left(\frac{b_n}{a_n}\right) + \pi$ \\
+		$a_n = 0,\; b_n > 0$ & $\displaystyle \varphi_n = -\frac{\pi}{2}$ \\
+		$a_n = 0,\; b_n < 0$ & $\displaystyle \varphi_n = +\frac{\pi}{2}$ \\
+		$a_n = 0,\; b_n = 0$ & $\varphi_n$ nicht definiert \\
+	\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.58\linewidth}
+	\begin{legende}
+		$T$ & periodo del segnale & s \\
+		$\omega_0$ & Grundkreisfrequenz: $\omega_0 = 2\pi/T$ & rad/s \\
+		$n$ & numero dell'armonica, frequenza $n\omega_0$ & -- \\
+		$a_n$, $b_n$ & parti coseno e seno (reali) & come $x$ \\
+		$A_0 = c_0$ & Gleichanteil, valore medio (può essere negativo) & come $x$ \\
+		$A_n$ & ampiezza dell'armonica $n \geq 1$, mai negativa & come $x$ \\
+		$\varphi_n$ & fase dell'armonica $n$ & rad \\
+		$c_n$, $c_{-n}$ & coefficienti complessi ($x$ reale: coniugati) & come $x$ \\
+		$F(\omega)$ & Fouriertransformierte di un solo periodo & come $x \cdot$ s \\
+	\end{legende}
+	\warn{\textbf{Achtung Skript:} i suoi $u_n$, $v_n$ sono i nostri $a_n$, $b_n$. I suoi $a_n$, $b_n$ sono Re e Im di $c_n$, cioè $u_n/2$ e $-v_n/2$.}
+\end{minipage}
 
 \subsubsection{Zweiseitiges Amplituden-/Phasendiagramm}
-Zwei Diagramme für Betrag $|c_n|$ und Winkel $\arg(c_n)$ in jedem Punkt $n\omega_0$, $n\in\mathbb{Z}$.
-Das einseitige Amplitudendiagramm ($A_n$, nur $n\geq 0$) wird auf beide Seiten aufgeteilt!
+Zwei Diagramme für Betrag $|c_n|$ und Winkel $\arg(c_n)$ in jedem Punkt $n\omega_0$, $n\in\mathbb{Z}$.\\
+Das einseitige Amplitudendiagramm ($A_n$, nur $n\geq 0$) wird auf \textbf{beide Seiten aufgeteilt}:\par
+{\centering\fml{|c_n| = \frac{A_{|n|}}{2}\;(n\neq 0), \qquad \arg(c_n) = \operatorname{sgn}(n)\cdot\varphi_{|n|}}\par}
 
-$$\arg(c_n) = \operatorname{sgn}(n)\cdot\varphi_{|n|}$$
-
-\begin{minipage}[t]{0.49\linewidth}
-\centering
+\noindent\begin{minipage}[t]{0.49\linewidth}
+	\centering
 	\input{chapters/04_Fourier/_amplituden_diagramm.tex}
 \end{minipage}
 
-\subsection{Symmetrie}
-Siehe auch Skript Seite 22\\
-\begin{tabular}{|p{4.3cm}|p{4.3cm}||p{4.4cm}|p{4.4cm}|}
+\subsection{Symmetrie S. 22}
+{\renewcommand{\arraystretch}{1.6}
+\noindent\begin{tabular}{|>{\centering\arraybackslash}p{.29\linewidth}|>{\centering\arraybackslash}p{.29\linewidth}||>{\centering\arraybackslash}p{.16\linewidth}|>{\centering\arraybackslash}p{.16\linewidth}|}
 	\hline
-	\textbf{gerade Funktion} & \textbf{ungerade Funktion} &
-	\textbf{Halbperiode 1} & \textbf{Halbperiode 2}\\
-	\hline
-	\includegraphics[width=3cm,trim=0 0 0 -5]{chapters/04_fourier/figures/gerade_funktion.png}&
-	\includegraphics[width=3cm]{chapters/04_fourier/figures/ungerade_funktion.png}&
-	\includegraphics[width=3cm]{chapters/04_fourier/figures/halbperiode_1.png}&   
-	\includegraphics[width=3cm]{chapters/04_fourier/figures/halbperiode_2.png}\\
-	\hline
-	Achsen-symmetrisch & Punkt-symmetrisch & & \\			
-	$f(-t)=f(t)$ & $f(-t)=-f(t)$ & $f(t)=f(t+T/2)$ & $f(t)=-f(t+T/2)$\\
-	\hline
-	$b_n=0$ & $a_n=0$ & $a_{2n+1}=0$ & $a_{2n}=0$\\
-	$a_n = \frac{4}{T} \int\limits_0^{\frac{T}{2}} f(t) \cdot \cos(n \omega_0
-	t) dt$ &
-	$b_n =  \frac{4}{T} \int\limits_0^{\frac{T}{2}} f(t) \cdot
-	\sin(n \omega_0 t) dt$ &
-	$b_{2n+1}=0$ & $b_{2n}=0$\\
-	\hline
-\end{tabular}
-
-\subsection{Rechtecksignale S.272}
-\boxedeq{\begin{split} a_n=\frac{2}{T}\int\limits_{-t_1/2}^{t_1/2}A\cos\left(\frac{2\pi n}{T}t\right)dt= \frac{2A}{\pi n}\sin\left(\frac{\pi t_1}{T}n\right) \end{split}}
-
-Für Verhältnisse $\frac{T}{ggT(t_1,T)}=n\in\mathbb{N}$ verschwinden die
-$n.$ Harmonische und deren Vielfache. (ggT = grösster gemeinsamer Teiler, für sehr wenig schlaue: Taschenrechner \textbf{ggT = gcd} ;-))\\
-{\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}c l l@{}}
-	\textbf{Grösse} & \textbf{Bedeutung} & \textbf{Einheit} \\
-	\hline
-	$A$ & altezza dell'impulso & come $x$ \\
-	$t_1$ & Einschaltzeit, durata dell'impulso & s \\
-	$\tau$ & Tastverhältnis: $\tau = t_1/T$ & -- \\
-\end{tabular}}\\[2pt]
-\textcolor{red}{\textbf{Achtung:}} nelle Korrespondenzen $\tau$ è una larghezza in secondi.\\
-\includegraphics[width=19cm]{chapters/04_fourier/figures/fourierreihe-rechteck.png}
+	\textbf{gerade Funktion} & \textbf{ungerade Funktion} & \textbf{Halbperiode 1} & \textbf{Halbperiode 2} \\ \hline
+	\includegraphics[height=2.2cm]{chapters/04_Fourier/figures/gerade_funktion.png} &
+	\includegraphics[height=2.2cm]{chapters/04_Fourier/figures/ungerade_funktion.png} &
+	\includegraphics[height=2.2cm]{chapters/04_Fourier/figures/halbperiode_1.png} &
+	\includegraphics[height=2.2cm]{chapters/04_Fourier/figures/halbperiode_2.png} \\ \hline
+	achsensymmetrisch & punktsymmetrisch & & \\
+	$f(-t)=f(t)$ & $f(-t)=-f(t)$ & $f(t)=f(t+T/2)$ & $f(t)=-f(t+T/2)$ \\ \hline
+	$b_n=0$ & $a_n=0$ & $a_{2n+1}=0$\newline $b_{2n+1}=0$ & $a_{2n}=0$\newline $b_{2n}=0$ \\
+	$\displaystyle a_n = \frac{4}{T} \int_0^{T/2} f(t) \cos(n \omega_0 t)\diff t$ &
+	$\displaystyle b_n = \frac{4}{T} \int_0^{T/2} f(t) \sin(n \omega_0 t)\diff t$ &
+	solo armoniche pari & solo armoniche dispari \\[6pt] \hline
+\end{tabular}}
 
 \subsection{Satz von Parseval S. 27}
-Die mittlere Leistung kann auch aus den komplexen Fourierkoeffizienten berechnet werden.
-\begin{equation*}
-	\overline{P_x} = \frac{1}{T} \int_{T}|x(t)|^2 dt = \sum_{n=-\infty}^{\infty} |c_n|^2 =\sum_{n=-\infty}^{\infty} |\frac{a_n-jb_n}{2}|^2
-\end{equation*}
+Die mittlere Leistung kann auch aus den komplexen Fourierkoeffizienten berechnet werden:\par
+{\centering\fml{\overline{P_x} = \frac{1}{T} \int_{T}|x(t)|^2 \diff t = \sum_{n=-\infty}^{\infty} |c_n|^2 =\sum_{n=-\infty}^{\infty} \left|\frac{a_n-jb_n}{2}\right|^2}\par}
+
+\subsection{Rechtecksignale S. 272}
+\noindent\begin{minipage}[c]{.55\linewidth}
+	\fml{a_n=\frac{2}{T}\int_{-t_1/2}^{t_1/2}A\cos\left(\frac{2\pi n}{T}t\right)\diff t= \frac{2A}{\pi n}\sin\left(\frac{\pi t_1}{T}\,n\right)}\\[6pt]
+	Verhältnis \quad $\displaystyle \frac{T}{\operatorname{ggT}(t_1,T)}=n\in\mathbb{N}$
+	\folge{die $n$-te Harmonische und ihre Vielfachen verschwinden}
+	\folge{ggT = grösster gemeinsamer Teiler, Taschenrechner: \texttt{gcd}}
+	\warn{\textbf{Achtung:} nelle Korrespondenzen $\tau$ è una larghezza in secondi.}
+\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}
+	\begin{legende}
+		$A$ & altezza dell'impulso & come $x$ \\
+		$t_1$ & Einschaltzeit, durata dell'impulso & s \\
+		$\tau$ & Tastverhältnis: $\tau = t_1/T$ & -- \\
+	\end{legende}
+\end{minipage}
+
+\noindent	\begin{tikzpicture}
+		\begin{axis}[width=.5\linewidth,height=4cm,ymin=-.3,ymax=.75,xmin=.5,xmax=10.7,xtick={1,...,10},ytick={-.2,0,.2,.4,.6},
+			tick label style={font=\tiny},axis lines=middle,axis line style={-latex},ylabel={$a_n$},xlabel={$n$},
+			every axis y label/.style={at={(current axis.above origin)},anchor=south},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			title={\small $t_1/T=1/2$, \; $A=1$},title style={at={(.7,.88)}}]
+			\addplot[ycomb,accent2,thick,mark=*,mark size=1.3pt,samples at={1,...,10}] {2/(pi*x)*sin(deg(pi*x/2))};
+		\end{axis}
+	\end{tikzpicture}\hfill	\begin{tikzpicture}
+		\begin{axis}[width=.5\linewidth,height=4cm,ymin=-.3,ymax=.75,xmin=.5,xmax=10.7,xtick={1,...,10},ytick={-.2,0,.2,.4,.6},
+			tick label style={font=\tiny},axis lines=middle,axis line style={-latex},ylabel={$a_n$},xlabel={$n$},
+			every axis y label/.style={at={(current axis.above origin)},anchor=south},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			title={\small $t_1/T=1/4$, \; $A=1$},title style={at={(.7,.88)}}]
+			\addplot[ycomb,accent2,thick,mark=*,mark size=1.3pt,samples at={1,...,10}] {2/(pi*x)*sin(deg(pi*x/4))};
+		\end{axis}
+	\end{tikzpicture}

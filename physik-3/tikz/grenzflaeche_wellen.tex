@@ -1,0 +1,61 @@
+% Welle an der Grenzfläche, Z_2 = 2 Z_1: r = -1/3, t = 2/3, u_2 = u_1/2
+% Drei Zeitpunkte nebeneinander, alle Anteile auf derselben Nulllinie
+\begin{tikzpicture}[>=Latex, x=0.5cm, y=1cm,
+    h/.style={blue!70!black, densely dashed, thick},
+    r/.style={red!80!black, densely dashed, thick},
+    t/.style={green!50!black, densely dashed, thick},
+    s/.style={black, line width=1.3pt},
+    smooth, samples=70, font=\footnotesize]
+
+  \foreach \ox/\lab in {0/{$t_1$: Anlauf}, 7/{$t_2$: an der Grenze}, 14/{$t_3$: danach}} {
+    \begin{scope}[shift={(\ox,0)}]
+      \fill[gray!22] (0,-0.95) rectangle (3,1.05);
+      \draw[gray] (-3,0) -- (3,0);
+      \draw[thick] (0,-0.95) -- (0,1.05);
+      \node[anchor=south] at (0,1.1) {\lab};
+      \node[gray!50!black] at (-1.5,-0.78) {$Z_1$};
+      \node[gray!50!black] at (1.5,-0.78) {$Z_2$};
+    \end{scope}
+  }
+
+  % t1: Welle läuft auf die Grenze zu
+  \begin{scope}
+    \draw[h] plot[domain=-3:0] (\x, {exp(-((\x+1.8)/0.6)^2)});
+    \draw[s] plot[domain=-3:0] (\x, {exp(-((\x+1.8)/0.6)^2)});
+    \draw[->, blue!70!black, thick] (-1.0,0.75) -- (-0.3,0.75);
+    \node[blue!70!black] at (-2.7,0.8) {$\xi_h$};
+  \end{scope}
+
+  % t2: Mitte der Welle an der Grenze
+  \begin{scope}[shift={(7,0)}]
+    \draw[h] plot[domain=-3:0] (\x, {exp(-(\x/0.6)^2)});
+    \draw[r] plot[domain=-3:0] (\x, {-0.3333*exp(-(\x/0.6)^2)});
+    \draw[t] plot[domain=0:3]  (\x, {0.6667*exp(-(2*\x/0.6)^2)});
+    \draw[s] plot[domain=-3:0] (\x, {0.6667*exp(-(\x/0.6)^2)});
+    \draw[s] plot[domain=0:3]  (\x, {0.6667*exp(-(2*\x/0.6)^2)});
+    \fill (0,0.6667) circle (2.4pt);
+    \node[blue!70!black] at (-1.6,0.8) {$\xi_h$};
+    \node[red!80!black] at (-1.1,-0.35) {$\xi_r$};
+    \node[green!50!black] at (1.0,0.8) {$\xi_t$};
+  \end{scope}
+
+  % t3: nach der Grenze
+  \begin{scope}[shift={(14,0)}]
+    \draw[r] plot[domain=-3:0] (\x, {-0.3333*exp(-((\x+1.8)/0.6)^2)});
+    \draw[t] plot[domain=0:3]  (\x, {0.6667*exp(-((2*\x-1.8)/0.6)^2)});
+    \draw[s] plot[domain=-3:0] (\x, {-0.3333*exp(-((\x+1.8)/0.6)^2)});
+    \draw[s] plot[domain=0:3]  (\x, {0.6667*exp(-((2*\x-1.8)/0.6)^2)});
+    \draw[->, red!80!black, thick] (-1.0,0.35) -- (-1.7,0.35);
+    \draw[->, green!50!black, thick] (1.5,0.45) -- (2.2,0.45);
+    \node[red!80!black] at (-2.7,-0.35) {$\xi_r$};
+    \node[green!50!black] at (2.6,0.85) {$\xi_t$};
+  \end{scope}
+
+  % Legende
+  \begin{scope}[shift={(-3,-1.45)}, anchor=west]
+    \draw[h] (0,0) -- (1,0);   \node[anchor=west] at (1.1,0) {$\xi_h$ einfallend};
+    \draw[r] (5.6,0) -- (6.6,0);  \node[anchor=west] at (6.7,0) {$\xi_r$ reflektiert};
+    \draw[t] (11.2,0) -- (12.2,0); \node[anchor=west] at (12.3,0) {$\xi_t$ transmittiert};
+    \draw[s] (17.4,0) -- (18.4,0); \node[anchor=west] at (18.5,0) {reale Welle};
+  \end{scope}
+\end{tikzpicture}

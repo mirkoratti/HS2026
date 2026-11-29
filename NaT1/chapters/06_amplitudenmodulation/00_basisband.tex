@@ -1,0 +1,60 @@
+\section{Äquivalente Basisbanddarstellung}\label{sec:basisband}
+\textbf{Basisband:} ursprünglicher Frequenzbereich des Nachrichtensignals, typischerweise von \qty{0}{Hz} bis zur \textbf{Bandbreite} $B_m$. Das Übertragungsband liegt meist deutlich darüber.
+
+\subsection{Bandpasssignale S. 126}
+Ein Bandpasssignal kann als Basisbandsignal aufgefasst werden, das zur (positiven) Trägerfrequenz $+f_c$ hin verschoben wird.
+\par{\centering\fml{x_{BP}(t) = \Re\left\{x_{eq}(t) \cdot e^{j\omega_ct}\right\} = I(t)\cos(\omega_ct)-Q(t)\sin(\omega_ct)} \qquad \fml{x_{eq}(t) = I(t) +jQ(t) = |x_{eq}|\,e^{j\varphi}}\par}
+{\renewcommand{\arraystretch}{1.3}
+\noindent\begin{tabularx}{\linewidth}{@{}l X@{}}
+	$X_{BP}(\omega)$ \textbf{symmetrisch} zu $\omega_c$ & $\Rightarrow$ $x_{eq}(t)$ reell \\
+	$X_{BP}(\omega)$ \textbf{asymmetrisch} zu $\omega_c$ & $\Rightarrow$ $x_{eq}(t)$ komplex \\
+\end{tabularx}}
+\begin{legende}
+	$x_{eq}(t)$ & äquivalentes Basisbandsignal (komplexer Zeiger) & wie $x$ \\
+	$I(t)$, $Q(t)$ & Inphase- (horizontal), Quadraturkomponente (vertikal) & wie $x$ \\
+	$|x_{eq}|$, $\varphi = \arg x_{eq}$ & Umhüllende, Phase & wie $x$, rad \\
+\end{legende}
+\warn{\textbf{Achtung Skript S. 126:} scrive $x_{eq} = a(t) + jb(t)$, cioè $a = I$ e $b = Q$.}
+
+\subsection{Vom Träger zum Zeiger S. 53}
+\textbf{Idee:} la portante reale ad alta frequenza diventa un \textbf{komplexer Zeiger} $x_{eq}(t)$ che contiene solo ampiezza e fase $\Rightarrow$ si calcola solo col segnale lento. Nur für \textbf{reellwertige sinusförmige} Träger.
+
+\bildlinks[.3]{%
+	\begin{tikzpicture}[scale=1.55,font=\scriptsize]
+		\draw[-latex] (-1.2,0) -- (1.35,0) node[below]{Re};
+		\draw[-latex] (0,-1.2) -- (0,1.3) node[left]{Im};
+		\draw[gray!60] (0,0) circle (1);
+		\draw[-latex,thick] (0,0) -- (45:.55) node[above,inner sep=1pt]{$\tfrac12 e^{+j\omega_c t}$};
+		\draw[-latex,thick] (0,0) -- (-45:.55) node[below,inner sep=1pt]{$\tfrac12 e^{-j\omega_c t}$};
+		\draw[dashed,gray] (45:.55) -- ({2*.55*cos(45)},0) -- (-45:.55);
+		\draw[-latex,very thick,accent2] (0,0) -- ({2*.55*cos(45)},0);
+		\draw[-latex,gray] (35:.82) arc (35:60:.82) node[above right,inner sep=1pt,black]{$+\omega_c$};
+		\draw[-latex,gray] (-35:.82) arc (-35:-60:.82) node[below right,inner sep=1pt,black]{$-\omega_c$};
+		\node[accent2,above] at (1.05,0) {$\cos(\omega_c t)$};
+	\end{tikzpicture}}{%
+	\textbf{Zeigerdiagramm:} $e^{\pm j\omega_c t}$ kreisen auf dem Einheitskreis mit $\pm\omega_c$; zwei \textbf{gegenläufige} Zeiger, skaliert mit $\tfrac12$, ergeben den \textcolor{accent2}{Cosinus} (rein reell, die beiden Zeiger sind konjugiert-komplex).\\[3pt]
+	\textbf{Tre semplificazioni:}
+	\begin{steps}
+		\item \textbf{togli il Zeiger a $-\omega_c$}: è sempre il coniugato, nessuna info in più: $v(t)+v^*(t)=\Re\{2\,v(t)\}$, z.\,B.\ $\cos(\omega_c t) = \tfrac12 e^{+j\omega_c t} + \tfrac12 e^{-j\omega_c t} = \Re\{1\cdot e^{j\omega_c t}\}$
+		\item \textbf{non scrivere $\Re\{\cdot\}$}: sottinteso, si prende alla fine
+		\item \textbf{non scrivere $e^{+j\omega_c t}$}: rotazione nota e uguale per tutti, non cambia la \textbf{Umhüllende}
+	\end{steps}}
+
+\smallskip
+\noindent\begin{minipage}[c]{.44\linewidth}
+	\textbf{Träger $\rightarrow$ Zeiger:} \quad \fml{\cos(\omega_c t+\varphi)\;\rightarrow\; e^{j\varphi}}\\[4pt]
+	{\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}l|cccc@{}}
+		Träger & $\cos$ & $\sin$ & $-\cos$ & $-\sin$ \\ \hline
+		$x_{eq}$ & $1$ & $-j$ & $-1$ & $+j$ \\
+	\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.54\linewidth}
+	\textbf{Ortskurve} = alle Werte von $x_{eq}$ in der Ebene:\\[2pt]
+	{\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}l l l@{}}
+		AM & \textbf{Strecke} durch den Ursprung & nur $|x_{eq}|$ ändert (\ref{sec:am_ortskurve}) \\
+		PM / FM & \textbf{Kreisbogen} & nur $\varphi$ ändert (\ref{sec:wm_basisband}) \\
+		QAM & \textbf{ganze Ebene} & $I$, $Q$ unabhängig \\
+	\end{tabular}}
+\end{minipage}

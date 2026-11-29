@@ -1,0 +1,28 @@
+% Duenne Schicht: Reflexion oben (gruen) und unten (schwarz)
+% alpha = 50, beta = 31.4, d = 1.2
+\begin{tikzpicture}[>=Latex, thick, font=\footnotesize]
+  \fill[orange!15] (-1.3,-1.2) rectangle (2.7,0);
+  \draw[gray] (-1.3,0) -- (2.7,0);
+  \draw[gray] (-1.3,-1.2) -- (2.7,-1.2);
+
+  \draw[gray, thin, dashed] (1.465,0) -- (1.465,1.15);
+  \draw[gray, thin, dashed] (0,0.35) -- (0,-0.95);
+
+  \draw[->] (-1.07,0.9) -- (-0.45,0.378);
+  \draw (-0.45,0.378) -- (0,0) -- (0.733,-1.2) -- (1.465,0);
+  \draw[green!50!black, ->] (0.01,1.22) -- (0.7,0.642);
+  \draw[green!50!black] (0.7,0.642) -- (1.465,0);
+  \draw[->] (1.465,0) -- (2.54,0.9);
+  \draw[green!50!black, dashed, ->] (1.465,0) -- (2.54,0.9);
+
+  \draw[thin] (1.465,0.55) arc[start angle=90, end angle=140, radius=0.55];
+  \node at (1.22,0.75) {$\alpha$};
+  \draw[thin] (0,-0.55) arc[start angle=-90, end angle=-58.6, radius=0.55];
+  \node at (0.17,-0.78) {$\beta$};
+
+  \draw[<->, thin] (2.25,0) -- (2.25,-1.2) node[midway, right] {$d$};
+
+  \node[anchor=west] at (-1.3,0.22) {$n_1$};
+  \node[anchor=west] at (-1.3,-0.6) {$n_2$};
+  \node[anchor=west] at (-1.3,-1.45) {$n_3$};
+\end{tikzpicture}

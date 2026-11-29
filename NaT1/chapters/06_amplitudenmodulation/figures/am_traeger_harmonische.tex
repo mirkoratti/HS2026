@@ -1,0 +1,12 @@
+% Spektrum des modulierten Signals (nur omega > 0)
+% #1: Liste "Vielfaches von omega_c / Hoehe / Beschriftung", eine Kopie von M(omega) pro Eintrag
+\providecommand{\amtraegerspek}[1]{%
+	\begin{tikzpicture}[x=1.6cm,y=.75cm,font=\scriptsize,baseline=(current bounding box.center)]
+		\foreach \k/\h/\l in {#1}{
+			\fill[accent2!30] (\k-.3,0) -- (\k-.3,\h) -- (\k,0) -- (\k+.3,\h) -- (\k+.3,0) -- cycle;
+			\draw[accent2,thick] (\k-.3,0) -- (\k-.3,\h) -- (\k,0) -- (\k+.3,\h) -- (\k+.3,0);
+			\draw (\k,.08) -- (\k,-.08) node[below,inner sep=1pt]{\l};
+		}
+		\draw[-latex] (0,0) -- (3.75,0) node[below,inner sep=2pt]{$\omega$};
+		\draw[-latex] (0,0) -- (0,1.35) node[right,inner sep=2pt]{$|X_{Mod}(\omega)|$};
+	\end{tikzpicture}}

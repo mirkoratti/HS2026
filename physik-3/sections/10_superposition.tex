@@ -18,7 +18,7 @@ Das Superpositionsprinzip erlaubt die Darstellung von periodischen Wellen als ei
 
 Superposition von Wellen mit \textbf{unterschiedlichen} Frequenzen \textrightarrow\  Hörbar als ein \textquotesingle Flattern\textquotesingle
 
-$$ \boxed{f_{\text{Schwebung}} = f_2 - f_1 } $$
+$$ \boxed{f_{\text{Schwebung}} = |f_2 - f_1| } $$
 
 \begin{minipage}{0.48\columnwidth}
     $$ \xi_1 = A \cdot \sin(\omega_1 \, t) $$
@@ -46,6 +46,8 @@ Superposition von Wellen mit \textbf{gleichen} Frequenzen
     $$ \xi_1 = A \cdot \sin(\omega \, t - k \, r_1) $$
     $$ \xi_2 = A \cdot \sin(\omega \, t - k \, r_2) $$
     $$ \boxed{ \xi = 2 \, A \cdot \sin \left( \omega \, t - \frac{k (r_1 + r_2)}{2} \right) \,  \cos \left( \frac{k(r_2 - r_1)}{2}  \right) } $$
+    $$ \text{Amplitude: } \hat{\xi} = \left| 2 \, A \cdot \cos \left( \frac{k(r_2 - r_1)}{2} \right) \right| $$
+    \textcolor{red}{\textbf{Taschenrechner: Argument in RAD!}} \\
 
     \textrightarrow\  Der $\cos$-Term hängt nur vom Ort ab! \\
     \textrightarrow\  Es gibt \textbf{Orte}, an denen Welle sich auslöscht!
@@ -73,7 +75,7 @@ Ein Teil der Welle wird reflektiert und ein Teil wird transmittiert
 
 \smallskip
 
-\includegraphics[width=\columnwidth]{images/reflexion_transmission.png}
+\centerline{\resizebox{0.8\columnwidth}{!}{\input{tikz/grenzflaeche_wellen.tex}}}
 
 \medskip
 \paragraph{Physikalische Bedingung}
@@ -94,17 +96,22 @@ $$ \xi_1(0) = \xi_2(0) \qquad \qquad \dot{\xi}_1(0) = \dot{\xi}_2(0) $$
         \boxed{ R = \left(  \frac{Z_1 - Z_2}{Z_1 + Z_2}  \right)^2  } \qquad
         \boxed{ T = \frac{ 4 \cdot Z_1 \cdot Z_2}{(Z_1 + Z_2)^2}   }
     \]
-    $$ \boxed{ \sqrt{R} = \frac{Z_1 - Z_2}{Z_1 + Z_2} = \frac{u_R}{u_H}  =\frac{A_R}{A_H} = \frac{p_R}{p_H} = \ldots } $$
-    $$ \boxed{ \frac{2 \cdot Z_2}{Z_1 + Z_2} = \frac{u_T}{u_H} = \frac{A_T}{A_H} = \frac{p_T}{p_H} = \ldots } $$
+    \[
+        \boxed{ r = \frac{Z_1 - Z_2}{Z_1 + Z_2} = \frac{v_R}{v_H} = \frac{A_R}{A_H} }
+    \]
+    \[
+        \boxed{ t = 1 + r = \frac{2 \cdot Z_1}{Z_1 + Z_2} }
+    \]
+    {\centering Gilt für $\xi$ (auch $v$, $i$). Fall prüfen: bei $p$, $U$, $E$ $\Rightarrow$ $Z_1 \leftrightarrow Z_2$ \par}
 \end{minipage}
 
 \renewcommand{\arraystretch}{1.1}
 \begin{ctabular}{clc}
     $R$     & Reflexionskoeffizient                 & $[R] = 1$                                                                                     \\
     $T$     & Transmissionskoeffizient              & $[T] = 1 $                                                                                    \\
-    $u_H$   & Geschwindigkeit hinlaufende Welle     & $[u_H] = \frac{\meter}{\second}$                                                              \\
-    $u_R$   & Geschwindigkeit reflektierte Welle    & $[u_R] = \frac{\meter}{\second}$                                                              \\
-    $u_T$   & Geschwindigkeit transmittierte Welle  & $[u_T] = \frac{\meter}{\second}$                                                              \\
+    $r$     & Amplitudenverhältnis reflektiert, $R = r^2$   & $[r] = 1$                                                                                 \\
+    $t$     & Amplitudenverhältnis transmittiert, $t = 1 + r$ & $[t] = 1$                                                                                 \\
+    $v_H, v_R, v_T$ & Schnelle (hinlaufend, reflektiert, transmittiert) & $[v] = \frac{\meter}{\second}$                                            \\
     $p_H$   & Druck hinlaufende Welle               & $[p_H] = \pascal$                                                                             \\
     $p_R$   & Druck reflektiert Welle               & $[p_R] = \pascal$                                                                             \\
     $p_T$   & Druck transmittierte Welle            & $[p_T] = \pascal$                                                                             \\
@@ -118,22 +125,14 @@ $$ \xi_1(0) = \xi_2(0) \qquad \qquad \dot{\xi}_1(0) = \dot{\xi}_2(0) $$
 
 \subsubsection{Phasensprünge bei Reflexionen}
 
-\begin{minipage}{0.4\columnwidth}
-    \includegraphics[width=0.9\columnwidth]{images/reflexion_phasensprung.png}
-\end{minipage}
-\hfill
-\begin{minipage}{0.58\columnwidth}
-    Reflexion an 'dichtem' Material \\
-    \textrightarrow\  \textbf{Phasensprung}
+\centerline{\resizebox{0.75\columnwidth}{!}{\input{tikz/phasensprung.tex}}}
 
-    \medskip
-    dicht: $n_2 > n_1$ \\
-    \textbf{kleinere} Wellengeschwindigkeit, \textbf{grösserer} Wellenwiderstand
-
-    \medskip
-    Reflexion an 'dünnem' Material\\
-    \textrightarrow\  \textbf{kein Phasensprung}
-\end{minipage}
+\smallskip
+\begin{center}
+    $n_2 > n_1$ entspricht $Z_2 < Z_1$ \\
+    E-Feld verhält sich wie Schalldruck \\
+    (bei $\xi$, $v$ umgekehrt)
+\end{center}
 
 
 \subsection{Anwendung: Elektromagnetische Wellen}
@@ -149,7 +148,7 @@ $$ \xi_1(0) = \xi_2(0) \qquad \qquad \dot{\xi}_1(0) = \dot{\xi}_2(0) $$
 \end{minipage}
 
 \begin{minipage}{0.48\columnwidth}
-    $$ \boxed{ I_r = \frac{Z_2 - Z_1}{Z_1 + Z_2} \, I_h } $$
+    $$ \boxed{ I_r = - \frac{Z_2 - Z_1}{Z_1 + Z_2} \, I_h } $$
 \end{minipage}
 \hfill
 \begin{minipage}{0.48\columnwidth}
@@ -159,7 +158,7 @@ $$ \xi_1(0) = \xi_2(0) \qquad \qquad \dot{\xi}_1(0) = \dot{\xi}_2(0) $$
 \medskip
 
 
-\paragraph{Kabel mit kurzgeschlossenem Ende $\boldsymbol{Z_2 = 0}$}
+\textbf{Kabel mit kurzgeschlossenem Ende $\boldsymbol{Z_2 = 0}$}
 
 \begin{minipage}{0.3\columnwidth}
     $$ U_r = - U_h $$
@@ -172,7 +171,7 @@ $$ \xi_1(0) = \xi_2(0) \qquad \qquad \dot{\xi}_1(0) = \dot{\xi}_2(0) $$
 \medskip
 
 
-\paragraph{Kabel mit offenem Ende $\boldsymbol{Z_2 = \infty}$}
+\textbf{Kabel mit offenem Ende $\boldsymbol{Z_2 = \infty}$}
 
 \begin{minipage}{0.3\columnwidth}
     $$ I_r = - I_h $$ 
@@ -197,7 +196,7 @@ $$ \xi_1(0) = \xi_2(0) \qquad \qquad \dot{\xi}_1(0) = \dot{\xi}_2(0) $$
 \subsubsection{Elektromagnetische Wellen in homogenem Milieu}
 
 \[
-    \boxed{ Z = \frac{E}{H} = \sqrt{ \frac{\mu_r \mu_0}{\varepsilon_r \varepsilon_0}} = \sqrt{\frac{\mu_r}{\varepsilon_r}} Z_0 = Z_0 \frac{c}{n}} \qquad 
+    \boxed{ Z = \frac{E}{H} = \sqrt{ \frac{\mu_r \mu_0}{\varepsilon_r \varepsilon_0}} = \sqrt{\frac{\mu_r}{\varepsilon_r}} Z_0 = \frac{Z_0}{n} \;\; (\mu_r = 1)} \qquad
     \boxed{ R = \left(  \frac{Z_1 - Z_2}{Z_1 + Z_2}  \right)^2 =  \left(  \frac{n_1 - n_2}{n_1 + n_2}  \right)^2 }
 \]
 

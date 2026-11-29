@@ -1,11 +1,12 @@
 \section{Anhang}
 \textbf{Baudrate:} $f_{\rm Baud} = \frac{1}{100\mu s} = 10'000$ Baud. \quad
-\textbf{Bitrate:} parallel (8 Bit) $80'000$ Bit/s, seriell $10'000$ Bit/s.
+\textbf{Bitrate:} parallel (8 Bit) $80'000$ Bit/s, seriell $10'000$ Bit/s.\\
+\textbf{Baudrate vs. Bitrate:} Baudrate = Symbole/s, Bitrate $= f_{\rm Baud}\cdot\log_2 M$ ($M$ Stufen pro Symbol); beim UART ist $M=2$, also Baud = Bit/s. Nutzdatenrate $<$ Bitrate (Start-, Parity-, Stoppbits).
 
 \vspace{0.5em}
 \noindent\textbf{Frequenzabweichung:} \\
-Damit die Funktion gewährleistet werden kann, darf bei der Übertragung eines Frames die maximale Abweichung höchstens 1 Bitbreite betragen.
-$$ f_{c,i} = \left(1 \pm \frac{\Delta t_{\rm max}}{t_{\rm max}}\right) * f_{2,i} = \left(1 \pm \frac{1 \text{ Bit}}{2 \cdot \text{Framelänge}}\right) * f_{c,i} $$
+Damit die Funktion gewährleistet werden kann, darf bei der Übertragung eines Frames die maximale Abweichung höchstens $\tfrac12$ Bitbreite betragen.
+$$ \frac{\Delta t_{\rm max}}{t_{\rm Bit}} = \pm\frac{1 \text{ Bit}}{2 \cdot \text{Framelänge}} \qquad f_{2} = \left(1 \pm \frac{1 \text{ Bit}}{2 \cdot \text{Framelänge}}\right) \cdot f_{1} $$
 
 \vspace{0.5em}
 \subsection{Oversampling: Voraussetzungen}
